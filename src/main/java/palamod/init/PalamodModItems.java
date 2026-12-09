@@ -704,6 +704,11 @@ public class PalamodModItems {
 	public static final DeferredItem<Item> PALAMOD_ONBOARDING_BOOK;
 	public static final DeferredItem<Item> TEMPORARYSPIDERWEB;
 	public static final DeferredItem<Item> POISONOUSWEB;
+	public static final DeferredItem<Item> CREATIFARMOR_HELMET;
+	public static final DeferredItem<Item> CREATIFARMOR_CHESTPLATE;
+	public static final DeferredItem<Item> CREATIFARMOR_LEGGINGS;
+	public static final DeferredItem<Item> CREATIFARMOR_BOOTS;
+	public static final DeferredItem<Item> CREATIFINGOT;
 	static {
 		PALADIUM_INGOT = REGISTRY.register("paladium_ingot", PaladiumIngotItem::new);
 		PALADIUM_ORE = block(PalamodModBlocks.PALADIUM_ORE);
@@ -1367,6 +1372,11 @@ public class PalamodModItems {
 		PALAMOD_ONBOARDING_BOOK = REGISTRY.register("palamod_onboarding_book", PalamodonboardingbookItem::new);
 		TEMPORARYSPIDERWEB = block(PalamodModBlocks.TEMPORARYSPIDERWEB);
 		POISONOUSWEB = block(PalamodModBlocks.POISONOUSWEB);
+		CREATIFARMOR_HELMET = REGISTRY.register("creatifarmor_helmet", CreatifarmorItem.Helmet::new);
+		CREATIFARMOR_CHESTPLATE = REGISTRY.register("creatifarmor_chestplate", CreatifarmorItem.Chestplate::new);
+		CREATIFARMOR_LEGGINGS = REGISTRY.register("creatifarmor_leggings", CreatifarmorItem.Leggings::new);
+		CREATIFARMOR_BOOTS = REGISTRY.register("creatifarmor_boots", CreatifarmorItem.Boots::new);
+		CREATIFINGOT = REGISTRY.register("creatifingot", CreatifingotItem::new);
 	}
 
 	// Start of user code block custom items

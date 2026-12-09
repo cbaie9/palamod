@@ -1,6 +1,10 @@
 package palamod.block;
 
+import palamod.world.inventory.SafeguiMenu;
+
 import palamod.procedures.Megasafechest_openProcedure;
+
+import palamod.init.PalamodModMenus;
 
 import palamod.block.entity.MegasafechestBlockEntity;
 
@@ -19,7 +23,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-public class MegasafechestBlock extends Block implements EntityBlock {
+public class MegasafechestBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public MegasafechestBlock() {
 		super(BlockBehaviour.Properties.of().strength(10f, 1000f).instrument(NoteBlockInstrument.BASEDRUM));
 	}
@@ -42,6 +46,11 @@ public class MegasafechestBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return SafeguiMenu.class;
 	}
 
 	@Override

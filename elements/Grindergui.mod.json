@@ -1,5 +1,5 @@
 {
-  "_fv": 89,
+  "_fv": 92,
   "_type": "gui",
   "definition": {
     "type": 1,
@@ -260,10 +260,10 @@
     ],
     "onOpen": "Grinderadvancementreq",
     "gridSettings": {
-      "sx": 40,
-      "sy": 18,
-      "ox": 12,
-      "oy": 15,
+      "spacingX": 9,
+      "spacingY": 9,
+      "offsetX": 0,
+      "offsetY": 0,
       "snapOnGrid": false
     }
   }

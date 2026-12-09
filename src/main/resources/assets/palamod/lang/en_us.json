@@ -1818,5 +1818,12 @@
   "block.palamod.temporaryspiderweb": "Temporary spider web",
   "block.palamod.temporaryspiderweb.description_0": "Disapear 4s after being placed, useful for slowing down entities",
   "block.palamod.poisonousweb": "Poisonous web",
-  "block.palamod.poisonousweb.description_0": "Inflige damage to player who collide with this block"
+  "block.palamod.poisonousweb.description_0": "Inflige damage to player who collide with this block",
+  "item.palamod.creatifarmor_chestplate": "Plastron Creatifarmor",
+  "item.palamod.creatifarmor_helmet": "Casque en Creatifarmor",
+  "item.palamod.creatifarmor_boots": "Bottes en Creatifarmor",
+  "item.palamod.creatifarmor_leggings": "Jambières de Creatifarmor",
+  "item.palamod.creatifingot": "Creatifingot",
+  "gamerule.palamoddebuglogs.description": "Show debug log from palamod",
+  "gamerule.palamoddebuglogs": "Palamod debug loggs"
 }

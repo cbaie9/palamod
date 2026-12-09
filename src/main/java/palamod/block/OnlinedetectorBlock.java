@@ -5,6 +5,8 @@ import palamod.world.inventory.OnlinedetectorguiMenu;
 import palamod.procedures.OnlinedetectorsetupProcedure;
 import palamod.procedures.OnlinedetectorprocessProcedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.OnlinedetectorBlockEntity;
 
 import net.minecraft.world.phys.BlockHitResult;
@@ -30,7 +32,7 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-public class OnlinedetectorBlock extends Block implements EntityBlock {
+public class OnlinedetectorBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public OnlinedetectorBlock() {
 		super(BlockBehaviour.Properties.of().strength(1.5f, 10f).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM));
 	}
@@ -72,6 +74,11 @@ public class OnlinedetectorBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return OnlinedetectorguiMenu.class;
 	}
 
 	@Override

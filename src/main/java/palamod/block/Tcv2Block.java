@@ -5,6 +5,8 @@ import palamod.world.inventory.GrinderguiMenu;
 import palamod.procedures.Grinder_resetProcedure;
 import palamod.procedures.Gcodev6Procedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.Tcv2BlockEntity;
 
 import net.minecraft.world.phys.BlockHitResult;
@@ -38,7 +40,7 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-public class Tcv2Block extends Block implements EntityBlock {
+public class Tcv2Block extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
 	public Tcv2Block() {
@@ -118,6 +120,11 @@ public class Tcv2Block extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return GrinderguiMenu.class;
 	}
 
 	@Override

@@ -94,8 +94,13 @@ public class EndiumchestguiMenu extends AbstractContainerMenu implements Palamod
 			} else {
 				boundBlockEntity = this.world.getBlockEntity(pos);
 				if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
-					this.internal = new InvWrapper(baseContainerBlockEntity);
-					this.bound = true;
+					if (this.world.getBlockState(pos).getBlock() instanceof PalamodModMenus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == EndiumchestguiMenu.class) {
+						this.internal = new InvWrapper(baseContainerBlockEntity);
+						this.bound = true;
+					} else if (baseContainerBlockEntity.getContainerSize() > 25) {
+						this.internal = new InvWrapper(baseContainerBlockEntity);
+						this.bound = true;
+					}
 				}
 			}
 		}

@@ -2,6 +2,8 @@ package palamod.block;
 
 import palamod.world.inventory.LuckyguiMenu;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.LuckyblockBlockEntity;
 
 import net.minecraft.world.phys.BlockHitResult;
@@ -23,7 +25,7 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-public class LuckyblockBlock extends Block implements EntityBlock {
+public class LuckyblockBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public LuckyblockBlock() {
 		super(BlockBehaviour.Properties.of().strength(1f, 10f).requiresCorrectToolForDrops());
 	}
@@ -51,6 +53,11 @@ public class LuckyblockBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return LuckyguiMenu.class;
 	}
 
 	@Override

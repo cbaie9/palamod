@@ -6,6 +6,8 @@ import palamod.procedures.OpencobblebreakerProcedure;
 import palamod.procedures.CobblebreakersetupProcedure;
 import palamod.procedures.CobblebreakerprocessProcedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.CobblebreakerserverBlockEntity;
 
 import net.minecraft.world.phys.BlockHitResult;
@@ -32,7 +34,7 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-public class CobblebreakerserverBlock extends Block implements EntityBlock {
+public class CobblebreakerserverBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public CobblebreakerserverBlock() {
 		super(BlockBehaviour.Properties.of().strength(2f, 10f).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM));
 	}
@@ -82,6 +84,11 @@ public class CobblebreakerserverBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return CobbleakerserverMenu.class;
 	}
 
 	@Override

@@ -4,6 +4,8 @@ import palamod.world.inventory.EndiumchestguiMenu;
 
 import palamod.procedures.SetversionendiumProcedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.Endiumchestv2BlockEntity;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -40,7 +42,7 @@ import io.netty.buffer.Unpooled;
 
 import com.google.common.collect.ImmutableMap;
 
-public class Endiumchestv2Block extends Block implements EntityBlock {
+public class Endiumchestv2Block extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	private final ImmutableMap<BlockState, VoxelShape> shapes = this.makeShapes();
 
@@ -121,6 +123,11 @@ public class Endiumchestv2Block extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return EndiumchestguiMenu.class;
 	}
 
 	@Override

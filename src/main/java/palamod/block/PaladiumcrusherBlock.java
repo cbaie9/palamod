@@ -6,6 +6,8 @@ import palamod.procedures.CrushernbtsetupProcedure;
 import palamod.procedures.Crusherluncherv2Procedure;
 import palamod.procedures.CraftableToolTipTextProcedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.PaladiumcrusherBlockEntity;
 
 import net.neoforged.api.distmarker.OnlyIn;
@@ -48,7 +50,7 @@ import java.util.List;
 
 import io.netty.buffer.Unpooled;
 
-public class PaladiumcrusherBlock extends Block implements EntityBlock {
+public class PaladiumcrusherBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
 	public PaladiumcrusherBlock() {
@@ -128,6 +130,11 @@ public class PaladiumcrusherBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return CrusherguiMenu.class;
 	}
 
 	@Override

@@ -3,6 +3,8 @@
  */
 package palamod.init;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -48,7 +50,11 @@ public class PalamodModBiomes {
 			Holder<DimensionType> dimensionType = levelStem.type();
 			if (dimensionType.is(BuiltinDimensionTypes.NETHER) || dimensionType.is(BuiltinDimensionTypes.OVERWORLD)) {
 				if (levelStem.generator() instanceof NoiseBasedChunkGenerator noiseGenerator) {
-					((PalamodModNoiseGeneratorSettings) (Object) noiseGenerator.generatorSettings().value()).setpalamodDimensionTypeReference(dimensionType);
+					if ((Object) noiseGenerator.generatorSettings().value() instanceof PalamodModNoiseGeneratorSettings settings) {
+						settings.setpalamodDimensionTypeReference(dimensionType);
+					} else {
+						PalamodMod.LOGGER.error("NoiseGeneratorSettings mixin of palamod was not applied, custom biomes may not generate properly");
+					}
 				}
 			}
 		}

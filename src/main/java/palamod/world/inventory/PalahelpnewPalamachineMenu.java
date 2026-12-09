@@ -84,8 +84,13 @@ public class PalahelpnewPalamachineMenu extends AbstractContainerMenu implements
 			} else {
 				boundBlockEntity = this.world.getBlockEntity(pos);
 				if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
-					this.internal = new InvWrapper(baseContainerBlockEntity);
-					this.bound = true;
+					if (this.world.getBlockState(pos).getBlock() instanceof PalamodModMenus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == PalahelpnewPalamachineMenu.class) {
+						this.internal = new InvWrapper(baseContainerBlockEntity);
+						this.bound = true;
+					} else if (baseContainerBlockEntity.getContainerSize() > 15) {
+						this.internal = new InvWrapper(baseContainerBlockEntity);
+						this.bound = true;
+					}
 				}
 			}
 		}

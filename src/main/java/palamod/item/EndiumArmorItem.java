@@ -60,7 +60,7 @@ public abstract class EndiumArmorItem extends ArmorItem {
 
 	public static class Helmet extends EndiumArmorItem {
 		public Helmet() {
-			super(ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(400)).fireResistant());
+			super(ArmorItem.Type.HELMET, new Item.Properties().fireResistant().durability(ArmorItem.Type.HELMET.getDurability(400)));
 		}
 
 		@Override
@@ -87,7 +87,7 @@ public abstract class EndiumArmorItem extends ArmorItem {
 
 	public static class Chestplate extends EndiumArmorItem {
 		public Chestplate() {
-			super(ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(400)).fireResistant());
+			super(ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant().durability(ArmorItem.Type.CHESTPLATE.getDurability(400)));
 		}
 
 		@Override
@@ -114,7 +114,7 @@ public abstract class EndiumArmorItem extends ArmorItem {
 
 	public static class Leggings extends EndiumArmorItem {
 		public Leggings() {
-			super(ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(400)).fireResistant());
+			super(ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant().durability(ArmorItem.Type.LEGGINGS.getDurability(400)));
 		}
 
 		@Override
@@ -141,7 +141,7 @@ public abstract class EndiumArmorItem extends ArmorItem {
 
 	public static class Boots extends EndiumArmorItem {
 		public Boots() {
-			super(ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(400)).fireResistant());
+			super(ArmorItem.Type.BOOTS, new Item.Properties().fireResistant().durability(ArmorItem.Type.BOOTS.getDurability(400)));
 		}
 
 		@Override

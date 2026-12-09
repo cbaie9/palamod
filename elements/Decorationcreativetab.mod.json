@@ -1,9 +1,10 @@
 {
-  "_fv": 89,
+  "_fv": 92,
   "_type": "tab",
   "definition": {
     "name": "Palamod : Decoration tab",
     "icon": "CUSTOM:Ostrya_woodPlanks",
-    "showSearch": false
+    "showSearch": false,
+    "hideTitle": false
   }
 }

@@ -1811,5 +1811,16 @@
   "block.palamod.temporaryspiderweb": "Toile d'araignée temporaire",
   "block.palamod.temporaryspiderweb.description_0": "Disparait 4s après avoir été placé, utile pour ralentir les entités",
   "block.palamod.poisonousweb": "Toile toxique",
-  "block.palamod.poisonousweb.description_0": "Inflige des dégâts aux joueurs qui entrent en collision avec ce bloc"
+  "block.palamod.poisonousweb.description_0": "Inflige des dégâts aux joueurs qui entrent en collision avec ce bloc",
+  "gui.palamod.authsafegui.code_check": "",
+  "gui.palamod.adminshopmenu.slider_suffix": "",
+  "gui.palamod.golemtreec.golem_v_farmer1": "",
+  "gui.palamod.factionhomegui.label_empty": "",
+  "item.palamod.creatifarmor_chestplate": "Plastron Creatifarmor",
+  "item.palamod.creatifarmor_helmet": "Casque en Creatifarmor",
+  "item.palamod.creatifarmor_boots": "Bottes en Creatifarmor",
+  "item.palamod.creatifarmor_leggings": "Jambières de Creatifarmor",
+  "item.palamod.creatifingot": "Creatifingot",
+  "gamerule.palamoddebuglogs.description": "Show debug log from palamod",
+  "gamerule.palamoddebuglogs": "Palamod debug loggs"
 }

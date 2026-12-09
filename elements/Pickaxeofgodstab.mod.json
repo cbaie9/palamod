@@ -1,9 +1,10 @@
 {
-  "_fv": 89,
+  "_fv": 92,
   "_type": "tab",
   "definition": {
     "name": "Palamod : Pickaxe of gods",
     "icon": "CUSTOM:Pickaxeofthegodslv1",
-    "showSearch": false
+    "showSearch": false,
+    "hideTitle": false
   }
 }

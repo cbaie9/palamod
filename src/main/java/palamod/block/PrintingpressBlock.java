@@ -1,7 +1,11 @@
 package palamod.block;
 
+import palamod.world.inventory.TypesettingtablestorageMenu;
+
 import palamod.procedures.PrintingpresssetupProcedure;
 import palamod.procedures.PrintingpressprocessProcedure;
+
+import palamod.init.PalamodModMenus;
 
 import palamod.block.entity.PrintingpressBlockEntity;
 
@@ -34,7 +38,7 @@ import net.minecraft.core.BlockPos;
 
 import java.util.List;
 
-public class PrintingpressBlock extends Block implements EntityBlock {
+public class PrintingpressBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public PrintingpressBlock() {
 		super(BlockBehaviour.Properties.of().sound(SoundType.ANVIL).strength(2f, 10f).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 	}
@@ -85,6 +89,11 @@ public class PrintingpressBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return TypesettingtablestorageMenu.class;
 	}
 
 	@Override

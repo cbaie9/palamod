@@ -84,8 +84,13 @@ public class TypesettingtablestorageMenu extends AbstractContainerMenu implement
 			} else {
 				boundBlockEntity = this.world.getBlockEntity(pos);
 				if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
-					this.internal = new InvWrapper(baseContainerBlockEntity);
-					this.bound = true;
+					if (this.world.getBlockState(pos).getBlock() instanceof PalamodModMenus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == TypesettingtablestorageMenu.class) {
+						this.internal = new InvWrapper(baseContainerBlockEntity);
+						this.bound = true;
+					} else if (baseContainerBlockEntity.getContainerSize() > 0) {
+						this.internal = new InvWrapper(baseContainerBlockEntity);
+						this.bound = true;
+					}
 				}
 			}
 		}

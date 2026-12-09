@@ -6,6 +6,8 @@ import palamod.procedures.SpawncontrollertickProcedure;
 import palamod.procedures.DebugcheckstructurespawnercontrollerProcedure;
 import palamod.procedures.CraftableToolTipTextProcedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.SpawncontrollerBlockEntity;
 
 import net.neoforged.api.distmarker.OnlyIn;
@@ -47,7 +49,7 @@ import java.util.List;
 
 import io.netty.buffer.Unpooled;
 
-public class SpawncontrollerBlock extends Block implements EntityBlock {
+public class SpawncontrollerBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public SpawncontrollerBlock() {
 		super(BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(1f, 10f).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false).instrument(NoteBlockInstrument.BASEDRUM));
 	}
@@ -120,6 +122,11 @@ public class SpawncontrollerBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return SpawncontrollerguiMenu.class;
 	}
 
 	@Override

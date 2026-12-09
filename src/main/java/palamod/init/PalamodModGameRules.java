@@ -25,6 +25,7 @@ public class PalamodModGameRules {
 	public static GameRules.Key<GameRules.BooleanValue> JOBS_LEVEL_BASE;
 	public static GameRules.Key<GameRules.IntegerValue> BASE_JOB_LEVEL_MULTIPLIER;
 	public static GameRules.Key<GameRules.IntegerValue> DEFAULT_FIGHTING_TIME;
+	public static GameRules.Key<GameRules.BooleanValue> PALAMODDEBUGLOGS;
 
 	@SubscribeEvent
 	public static void registerGameRules(FMLCommonSetupEvent event) {
@@ -42,5 +43,6 @@ public class PalamodModGameRules {
 		JOBS_LEVEL_BASE = GameRules.register("jobsLevelBase", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
 		BASE_JOB_LEVEL_MULTIPLIER = GameRules.register("baseJobLevelMultiplier", GameRules.Category.PLAYER, GameRules.IntegerValue.create(1000));
 		DEFAULT_FIGHTING_TIME = GameRules.register("defaultFightingTime", GameRules.Category.PLAYER, GameRules.IntegerValue.create(400));
+		PALAMODDEBUGLOGS = GameRules.register("palamoddebuglogs", GameRules.Category.UPDATES, GameRules.BooleanValue.create(false));
 	}
 }

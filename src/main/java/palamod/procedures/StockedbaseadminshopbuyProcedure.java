@@ -122,6 +122,7 @@ public class StockedbaseadminshopbuyProcedure {
 			num = 2.5;
 		} else if (itemstack.getItem() == Items.COCOA_BEANS) {
 			num = 75;
+		} else if (itemstack.getItem() == PalamodModItems.DISC_FUZEIII.get() || itemstack.getItem() == PalamodModItems.DISC_ANTI_FUZE.get() || itemstack.getItem() == PalamodModItems.DISC_ROULETTE_PALADIENNE.get()) {
 		} else {
 			num = 0;
 		}

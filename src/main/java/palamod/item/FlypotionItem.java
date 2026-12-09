@@ -24,12 +24,10 @@ public class FlypotionItem extends Item {
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
+		ItemStack usedItemstack = itemstack.copy();
 		ItemStack retval = new ItemStack(Items.GLASS_BOTTLE);
 		super.finishUsingItem(itemstack, world, entity);
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
-		FseffectEffectStartedappliedProcedure.execute(world, x, y, z, entity);
+		FseffectEffectStartedappliedProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), entity);
 		if (itemstack.isEmpty()) {
 			return retval;
 		} else {

@@ -5,6 +5,8 @@ import palamod.world.inventory.DownloaderguiMenu;
 import palamod.procedures.DownloadersetupProcedure;
 import palamod.procedures.DownloaderprocessProcedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.DownloaderBlockEntity;
 
 import net.minecraft.world.phys.BlockHitResult;
@@ -30,7 +32,7 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-public class DownloaderBlock extends Block implements EntityBlock {
+public class DownloaderBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public DownloaderBlock() {
 		super(BlockBehaviour.Properties.of().strength(1.5f, 10f).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM));
 	}
@@ -72,6 +74,11 @@ public class DownloaderBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return DownloaderguiMenu.class;
 	}
 
 	@Override

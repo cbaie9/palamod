@@ -16,6 +16,7 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.registries.Registries;
@@ -134,5 +135,9 @@ public class PalamodModMenus {
 				return defaultValue;
 			}
 		}
+	}
+
+	public interface BoundBlock {
+		Class<? extends AbstractContainerMenu> getBoundMenuClass();
 	}
 }

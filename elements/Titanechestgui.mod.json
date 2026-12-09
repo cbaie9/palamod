@@ -1,5 +1,5 @@
 {
-  "_fv": 89,
+  "_fv": 92,
   "_type": "gui",
   "definition": {
     "type": 1,
@@ -2238,10 +2238,10 @@
     "onOpen": "PaladiumchestLorsDunClicDroitSurLeBloc",
     "onClosed": "PaladiumchestguiQuandLeGUIEstFerme",
     "gridSettings": {
-      "sx": 18,
-      "sy": 18,
-      "ox": 11,
-      "oy": 15,
+      "spacingX": 9,
+      "spacingY": 9,
+      "offsetX": 0,
+      "offsetY": 0,
       "snapOnGrid": false
     }
   }

@@ -84,8 +84,13 @@ public class PotgtranfertMenu extends AbstractContainerMenu implements PalamodMo
 			} else {
 				boundBlockEntity = this.world.getBlockEntity(pos);
 				if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
-					this.internal = new InvWrapper(baseContainerBlockEntity);
-					this.bound = true;
+					if (this.world.getBlockState(pos).getBlock() instanceof PalamodModMenus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == PotgtranfertMenu.class) {
+						this.internal = new InvWrapper(baseContainerBlockEntity);
+						this.bound = true;
+					} else if (baseContainerBlockEntity.getContainerSize() > 0) {
+						this.internal = new InvWrapper(baseContainerBlockEntity);
+						this.bound = true;
+					}
 				}
 			}
 		}
