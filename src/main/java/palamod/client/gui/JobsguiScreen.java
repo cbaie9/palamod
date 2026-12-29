@@ -38,8 +38,8 @@ public class JobsguiScreen extends AbstractContainerScreen<JobsguiMenu> implemen
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/jobsgui.png");
 	private static final Identifier SPRITE_0 = Identifier.parse("palamod:textures/screens/sprite_last_unlocked_miner.png");
 
-	public JobsguiScreen(JobsguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 350, 200);
+	public JobsguiScreen(JobsguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 350, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -60,6 +60,7 @@ public class JobsguiScreen extends AbstractContainerScreen<JobsguiMenu> implemen
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 350, 200, 350, 200);
 		if (IsgameclientsideProcedure.execute()) {
 			guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, this.leftPos + 10, this.topPos + 149, Mth.clamp((int) LastunlockedgetspriteProcedure.execute(entity) * 16, 0, 400), 0, 16, 16, 416, 16);

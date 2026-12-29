@@ -33,8 +33,8 @@ public class UploaderguipalahelpScreen extends AbstractContainerScreen<Uploaderg
 	private Button button_gui_example_wip;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/uploaderguipalahelp.png");
 
-	public UploaderguipalahelpScreen(UploaderguipalahelpMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 319, 200);
+	public UploaderguipalahelpScreen(UploaderguipalahelpMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 319, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -55,6 +55,7 @@ public class UploaderguipalahelpScreen extends AbstractContainerScreen<Uploaderg
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 319, 200, 319, 200);
 	}
 

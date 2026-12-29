@@ -1,5 +1,7 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -16,22 +18,36 @@ public class Crusherluncherv2Procedure {
 		file = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/defaultconfig/"), File.separator + "palamod-configuration-custom.json");
 		if (file.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_main_obj_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					main_obj = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					if (main_obj.get("Crusher-Custom").getAsBoolean()) {
+				}.read(file);
+				if (_fm_main_obj_read != null) {
+					main_obj = _fm_main_obj_read;
+					if (new Object() {
+						public boolean get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsBoolean();
+							} catch (Exception e) {
+								return false;
+							}
+						}
+					}.get(main_obj, "Crusher-Custom")) {
 						PaladiumcrusherV2customProcedure.execute(world, x, y, z);
 					} else {
 						PaladiumcrusherV2Procedure.execute(world, x, y, z);
 					}
-				} catch (IOException e) {
-					e.printStackTrace();
 				}
 			}
 		}

@@ -17,7 +17,7 @@ public class MvprocessProcedure {
 	public static void execute(Entity entity, ItemStack itemstack) {
 		if (entity == null)
 			return;
-		for (int index0 = 0; index0 < 64; index0++) {
+		for (int _i1 = 0; _i1 < 64; _i1++) {
 			if (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBooleanOr("powered", false) == true) {
 				if (hasEntityInInventory(entity, new ItemStack(PalamodModBlocks.SOFT_STONE.get()))) {
 					{
@@ -27,7 +27,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(PalamodModBlocks.COBBLED_SOFT_STONE.get());
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(PalamodModBlocks.COBBLED_SOFT_STONE.get()))) {
@@ -38,7 +38,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(PalamodModBlocks.SOFT_STONE.get());
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.SMOOTH_STONE))) {
@@ -49,7 +49,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.SMOOTH_STONE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.DEEPSLATE))) {
@@ -60,7 +60,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.DEEPSLATE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.COBBLED_DEEPSLATE))) {
@@ -71,7 +71,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.COBBLED_DEEPSLATE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.STONE))) {
@@ -82,7 +82,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.STONE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.COBBLESTONE))) {
@@ -93,7 +93,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.COBBLESTONE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.GRANITE))) {
@@ -104,7 +104,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.GRANITE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.DIORITE))) {
@@ -115,7 +115,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.DIORITE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.ANDESITE))) {
@@ -126,7 +126,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.ANDESITE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.BLACKSTONE))) {
@@ -137,7 +137,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.BLACKSTONE);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.BASALT))) {
@@ -148,7 +148,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.BASALT);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.NETHERRACK))) {
@@ -159,7 +159,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.NETHERRACK);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(Blocks.TUFF))) {
@@ -170,7 +170,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(Blocks.TUFF);
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(PalamodModBlocks.SOFT_STONE.get()))) {
@@ -181,7 +181,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(PalamodModBlocks.SOFT_STONE.get());
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if (hasEntityInInventory(entity, new ItemStack(PalamodModBlocks.COBBLED_SOFT_STONE.get()))) {
@@ -192,7 +192,7 @@ public class MvprocessProcedure {
 					}
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(PalamodModBlocks.COBBLED_SOFT_STONE.get());
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 				}
 				if ((itemstack.getItem() instanceof BlockItem _bi ? _bi.getBlock().defaultBlockState() : Blocks.AIR.defaultBlockState()).is(BlockTags.create(Identifier.parse("minecraft:mv_blocks")))) {

@@ -1,5 +1,7 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -28,18 +30,34 @@ public class DownloaderprocessProcedure {
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
 		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (getBlockNBTString(world, BlockPos.containing(x, y, z), "downloader_linked_account_uuid") + ".json"));
 		{
-			try {
-				BufferedReader bufferedReader = new BufferedReader(new FileReader(money));
-				StringBuilder jsonstringbuilder = new StringBuilder();
-				String line;
-				while ((line = bufferedReader.readLine()) != null) {
-					jsonstringbuilder.append(line);
+			com.google.gson.JsonObject _fm_main_read = new Object() {
+				public com.google.gson.JsonObject read(File _file) {
+					try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+						com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+						if (_element.isJsonObject())
+							return _element.getAsJsonObject();
+						if (_element.isJsonNull())
+							return new com.google.gson.JsonObject();
+						PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+					} catch (IOException | RuntimeException e) {
+						PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+					}
+					return null;
 				}
-				bufferedReader.close();
-				main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
+			}.read(money);
+			if (_fm_main_read != null) {
+				main = _fm_main_read;
 				if (getBlockNBTLogic(world, BlockPos.containing(x, y, z), "downloader_filter") && getBlockNBTLogic(world, BlockPos.containing(x, y, z), "downloader_state")
 						&& getBlockNBTLogic(world, BlockPos.containing(x, y, z), "downloader_linked")) {
-					if (main.get("money").getAsDouble() >= StockedbaseadminshopbuyProcedure.execute(itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy())
+					if (new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "money") >= StockedbaseadminshopbuyProcedure.execute(itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy())
 							&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).getCount() == 0 || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).getCount() < 64
 									&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem())) {
 						if (world instanceof ServerLevel _serverLevel) {
@@ -50,7 +68,15 @@ public class DownloaderprocessProcedure {
 								_container.setItem(1, _setstack);
 							}
 						}
-						main.addProperty("money", (main.get("money").getAsDouble() - StockedbaseadminshopbuyProcedure.execute(itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy())));
+						main.addProperty("money", (new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "money") - StockedbaseadminshopbuyProcedure.execute(itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy())));
 						if (!world.isClientSide()) {
 							BlockPos _bp = BlockPos.containing(x, y, z);
 							BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -74,19 +100,12 @@ public class DownloaderprocessProcedure {
 						}
 					}
 				}
-			} catch (IOException e) {
-				e.printStackTrace();
 			}
 		}
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(money);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(money, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + money, e);
 		}
 	}
 

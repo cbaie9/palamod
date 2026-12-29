@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:pickaxepaterncraft"
+        "recipes": "palamod:pickaxepaterncraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -234,7 +234,7 @@ public class FlowermachineprocessProcedure {
 							break;
 						}
 					}
-					for (int index1 = 0; index1 < 4; index1++) {
+					for (int _i1 = 0; _i1 < 4; _i1++) {
 						if (iloop == 0) {
 							set = flower1itelm.copy();
 						} else if (iloop == 1) {
@@ -353,7 +353,7 @@ public class FlowermachineprocessProcedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 			}

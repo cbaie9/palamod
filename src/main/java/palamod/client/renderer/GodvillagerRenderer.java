@@ -15,7 +15,6 @@ import net.minecraft.client.model.geom.ModelLayers;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class GodvillagerRenderer extends MobRenderer<GodvillagerEntity, VillagerRenderState, VillagerModel> {
-	private GodvillagerEntity entity = null;
 	private final Identifier entityTexture = Identifier.parse("palamod:textures/entities/santa-villager.png");
 
 	public GodvillagerRenderer(EntityRendererProvider.Context context) {
@@ -31,7 +30,6 @@ public class GodvillagerRenderer extends MobRenderer<GodvillagerEntity, Villager
 	@Override
 	public void extractRenderState(GodvillagerEntity entity, VillagerRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
-		this.entity = entity;
 		if (state instanceof HoldingEntityRenderState holdingState) {
 			this.itemModelResolver.updateForLiving(holdingState.heldItem, entity.getMainHandItem(), ItemDisplayContext.GROUND, entity);
 		}

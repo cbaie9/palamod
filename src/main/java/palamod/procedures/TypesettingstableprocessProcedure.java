@@ -27,6 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.Container;
+import net.minecraft.util.Prediction;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
@@ -142,7 +143,7 @@ public class TypesettingstableprocessProcedure {
 					if (entity instanceof Player _player) {
 						ItemStack _setstack = output_book.copy();
 						_setstack.setCount(1);
-						_player.getInventory().placeItemBackInInventory(_setstack);
+						_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 					}
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
@@ -182,7 +183,7 @@ public class TypesettingstableprocessProcedure {
 						if (entity instanceof Player _player) {
 							ItemStack _setstack = new ItemStack(PalamodModItems.PLATE.get()).copy();
 							_setstack.setCount(1);
-							_player.getInventory().placeItemBackInInventory(_setstack);
+							_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 						}
 						if (getBlockNBTLogic(world, BlockPos.containing(x, y, z), "book_loaded")) {
 							{
@@ -218,7 +219,7 @@ public class TypesettingstableprocessProcedure {
 						if (entity instanceof Player _player) {
 							ItemStack _setstack = output_book.copy();
 							_setstack.setCount(1);
-							_player.getInventory().placeItemBackInInventory(_setstack);
+							_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 						}
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
@@ -249,19 +250,19 @@ public class TypesettingstableprocessProcedure {
 					} else {
 						if (world instanceof ServerLevel _level)
 							_level.getServer().getCommands().performPrefixedCommand(
-									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 									("tellraw @s [\"\",{\"text\":\"[ Palamod ]\",\"color\":\"gold\"},{\"text\":\" : " + "" + Component.translatable("palamod.procedure.type_set3").getString() + "\",\"color\":\"dark_red\"}]"));
 					}
 				} else {
 					if (world instanceof ServerLevel _level)
 						_level.getServer().getCommands().performPrefixedCommand(
-								new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+								new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 								("tellraw @s [\"\",{\"text\":\"[ Palamod ]\",\"color\":\"gold\"},{\"text\":\" : " + "" + Component.translatable("palamod.procedure.type_set1").getString() + "\",\"color\":\"dark_red\"}]"));
 				}
 			} else {
 				if (world instanceof ServerLevel _level)
 					_level.getServer().getCommands().performPrefixedCommand(
-							new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+							new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 							("tellraw @s [\"\",{\"text\":\"[ Palamod ]\",\"color\":\"gold\"},{\"text\":\" : " + "" + Component.translatable("palamod.procedure.type_set2").getString() + "\",\"color\":\"dark_red\"}]"));
 			}
 		}

@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class BigdynamiteentityRenderer extends MobRenderer<BigdynamiteentityEntity, LivingEntityRenderState, ModelBIG_dynamite2> {
-	private BigdynamiteentityEntity entity = null;
 	private final Identifier entityTexture = Identifier.parse("palamod:textures/entities/pala_dyna.png");
 
 	public BigdynamiteentityRenderer(EntityRendererProvider.Context context) {
@@ -25,7 +24,6 @@ public class BigdynamiteentityRenderer extends MobRenderer<BigdynamiteentityEnti
 	@Override
 	public void extractRenderState(BigdynamiteentityEntity entity, LivingEntityRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
-		this.entity = entity;
 	}
 
 	@Override

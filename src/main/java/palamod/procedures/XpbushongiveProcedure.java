@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.util.Prediction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
@@ -52,7 +53,7 @@ public class XpbushongiveProcedure {
 		if (entity instanceof Player _player) {
 			ItemStack _setstack = new ItemStack(PalamodModItems.XP_BERRY.get()).copy();
 			_setstack.setCount(1);
-			_player.getInventory().placeItemBackInInventory(_setstack);
+			_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 		}
 		if (!world.isClientSide()) {
 			BlockPos _bp = BlockPos.containing(x, y, z);

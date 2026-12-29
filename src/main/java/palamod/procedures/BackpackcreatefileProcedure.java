@@ -1,13 +1,15 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.client.Minecraft;
 
 import java.io.IOException;
 import java.io.FileWriter;
@@ -28,52 +30,77 @@ public class BackpackcreatefileProcedure {
 		com.google.gson.JsonObject main_backpack_pala = new com.google.gson.JsonObject();
 		com.google.gson.JsonObject main_backpack_endium = new com.google.gson.JsonObject();
 		com.google.gson.JsonObject main_backpack_backup = new com.google.gson.JsonObject();
-		backpack = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backpack_1.json");
-		backpack_titane = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backpack_2.json");
-		backpack_paladium = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backpack_3.json");
-		backpack_endium = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backpack_4.json");
-		backpack_backup = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backup.json");
+		backpack = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backpack_1.json");
+		backpack_titane = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backpack_2.json");
+		backpack_paladium = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backpack_3.json");
+		backpack_endium = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backpack_4.json");
+		backpack_backup = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backup.json");
 		try {
-			backpack.getParentFile().mkdirs();
+			File _fmParentDir = backpack.getAbsoluteFile().getParentFile();
+			if (_fmParentDir != null)
+				_fmParentDir.mkdirs();
 			backpack.createNewFile();
-		} catch (IOException exception) {
-			exception.printStackTrace();
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to create file " + backpack, e);
 		}
 		try {
-			backpack_titane.getParentFile().mkdirs();
+			File _fmParentDir = backpack_titane.getAbsoluteFile().getParentFile();
+			if (_fmParentDir != null)
+				_fmParentDir.mkdirs();
 			backpack_titane.createNewFile();
-		} catch (IOException exception) {
-			exception.printStackTrace();
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to create file " + backpack_titane, e);
 		}
 		try {
-			backpack_paladium.getParentFile().mkdirs();
+			File _fmParentDir = backpack_paladium.getAbsoluteFile().getParentFile();
+			if (_fmParentDir != null)
+				_fmParentDir.mkdirs();
 			backpack_paladium.createNewFile();
-		} catch (IOException exception) {
-			exception.printStackTrace();
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to create file " + backpack_paladium, e);
 		}
 		try {
-			backpack_endium.getParentFile().mkdirs();
+			File _fmParentDir = backpack_endium.getAbsoluteFile().getParentFile();
+			if (_fmParentDir != null)
+				_fmParentDir.mkdirs();
 			backpack_endium.createNewFile();
-		} catch (IOException exception) {
-			exception.printStackTrace();
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to create file " + backpack_endium, e);
 		}
 		try {
-			backpack_backup.getParentFile().mkdirs();
+			File _fmParentDir = backpack_backup.getAbsoluteFile().getParentFile();
+			if (_fmParentDir != null)
+				_fmParentDir.mkdirs();
 			backpack_backup.createNewFile();
-		} catch (IOException exception) {
-			exception.printStackTrace();
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to create file " + backpack_backup, e);
 		}
-		for (int index0 = 0; index0 < 81; index0++) {
+		for (int _i1 = 0; _i1 < 81; _i1++) {
 			if (i >= 0 && i <= 8) {
 				main_backpack_ame.addProperty(("backpack_inv_" + i), (BuiltInRegistries.ITEM.getKey(Blocks.AIR.asItem()).toString()));
 				main_backpack_ame.addProperty(("backpack_num_" + i), 0);
@@ -93,55 +120,30 @@ public class BackpackcreatefileProcedure {
 			}
 			i = i + 1;
 		}
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(backpack);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main_backpack_ame));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(backpack, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_backpack_ame));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + backpack, e);
 		}
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(backpack_titane);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main_backpack_titane));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(backpack_titane, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_backpack_titane));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + backpack_titane, e);
 		}
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(backpack_paladium);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main_backpack_pala));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(backpack_paladium, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_backpack_pala));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + backpack_paladium, e);
 		}
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(backpack_endium);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main_backpack_endium));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(backpack_endium, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_backpack_endium));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + backpack_endium, e);
 		}
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(backpack_backup);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main_backpack_backup));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(backpack_backup, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_backpack_backup));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + backpack_backup, e);
 		}
 	}
 }

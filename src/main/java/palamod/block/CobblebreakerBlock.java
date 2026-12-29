@@ -6,6 +6,7 @@ import palamod.procedures.CraftableToolTipTextProcedure;
 import palamod.procedures.CobblebreakersetupProcedure;
 import palamod.procedures.CobblebreakerprocessProcedure;
 
+import palamod.init.PalamodModMenus;
 import palamod.init.PalamodModBlocks;
 
 import palamod.block.entity.CobblebreakerBlockEntity;
@@ -44,7 +45,7 @@ import java.util.function.Consumer;
 
 import io.netty.buffer.Unpooled;
 
-public class CobblebreakerBlock extends Block implements EntityBlock {
+public class CobblebreakerBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public CobblebreakerBlock(BlockBehaviour.Properties properties) {
 		super(properties.strength(2f, 10f).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM));
 	}
@@ -86,6 +87,11 @@ public class CobblebreakerBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return CobblebreakerguiMenu.class;
 	}
 
 	@Override

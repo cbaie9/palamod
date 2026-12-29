@@ -1,0 +1,12 @@
+{
+  "type": "palamod:structure_feature",
+  "structure": "palamod:donjon_1",
+  "random_rotation": true,
+  "random_mirror": true,
+  "ignored_blocks": "minecraft:structure_block",
+  "offset": [
+    0,
+    -30,
+    0
+  ]
+}

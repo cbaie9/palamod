@@ -696,6 +696,11 @@ public class PalamodModItems {
 	public static final DeferredItem<Item> PORTAL_BLOCK;
 	public static final DeferredItem<Item> KEY_PORTAL_BLOCK;
 	public static final DeferredItem<Item> HOOD_HELMET_ARMOR_HELMET;
+	public static final DeferredItem<Item> CREATIFARMOR_HELMET;
+	public static final DeferredItem<Item> CREATIFARMOR_CHESTPLATE;
+	public static final DeferredItem<Item> CREATIFARMOR_LEGGINGS;
+	public static final DeferredItem<Item> CREATIFARMOR_BOOTS;
+	public static final DeferredItem<Item> CREATIFINGOT;
 	static {
 		PALADIUM_INGOT = register("paladium_ingot", PaladiumIngotItem::new);
 		PALADIUM_ORE = block(PalamodModBlocks.PALADIUM_ORE);
@@ -1356,6 +1361,11 @@ public class PalamodModItems {
 		PORTAL_BLOCK = block(PalamodModBlocks.PORTAL_BLOCK, new Item.Properties().stacksTo(1));
 		KEY_PORTAL_BLOCK = block(PalamodModBlocks.KEY_PORTAL_BLOCK, new Item.Properties().stacksTo(1));
 		HOOD_HELMET_ARMOR_HELMET = register("hood_helmet_armor_helmet", HoodHelmetArmorItem.Helmet::new);
+		CREATIFARMOR_HELMET = register("creatifarmor_helmet", CreatifarmorItem.Helmet::new);
+		CREATIFARMOR_CHESTPLATE = register("creatifarmor_chestplate", CreatifarmorItem.Chestplate::new);
+		CREATIFARMOR_LEGGINGS = register("creatifarmor_leggings", CreatifarmorItem.Leggings::new);
+		CREATIFARMOR_BOOTS = register("creatifarmor_boots", CreatifarmorItem.Boots::new);
+		CREATIFINGOT = register("creatifingot", CreatifingotItem::new);
 	}
 
 	// Start of user code block custom items

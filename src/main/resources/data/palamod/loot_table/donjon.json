@@ -3,10 +3,12 @@
   "pools": [
     {
       "rolls": {
+        "type": "minecraft:uniform",
         "min": 1,
         "max": 10
       },
       "bonus_rolls": {
+        "type": "minecraft:uniform",
         "min": 1,
         "max": 5
       },
@@ -15,10 +17,11 @@
           "type": "minecraft:item",
           "name": "minecraft:rotten_flesh",
           "weight": 11,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 18
               }
@@ -29,10 +32,11 @@
           "type": "minecraft:item",
           "name": "palamod:erable_sappling",
           "weight": 9,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 4
               }
@@ -43,10 +47,11 @@
           "type": "minecraft:item",
           "name": "palamod:ostrya_sappling",
           "weight": 9,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 4
               }
@@ -57,10 +62,11 @@
           "type": "minecraft:item",
           "name": "palamod:judeecercis_sappling",
           "weight": 9,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 4
               }
@@ -71,10 +77,11 @@
           "type": "minecraft:item",
           "name": "palamod:jacaranda_sappling",
           "weight": 9,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 4
               }
@@ -85,10 +92,12 @@
     },
     {
       "rolls": {
+        "type": "minecraft:uniform",
         "min": 2,
         "max": 6
       },
       "bonus_rolls": {
+        "type": "minecraft:uniform",
         "min": 1,
         "max": 2
       },
@@ -97,9 +106,9 @@
           "type": "minecraft:item",
           "name": "palamod:paladium_ingot",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -108,9 +117,9 @@
           "type": "minecraft:item",
           "name": "palamod:titane_ingot",
           "weight": 2,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -119,9 +128,9 @@
           "type": "minecraft:item",
           "name": "palamod:amethyst_ingot",
           "weight": 3,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -130,9 +139,9 @@
           "type": "minecraft:item",
           "name": "minecraft:diamond",
           "weight": 4,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -141,9 +150,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
           "weight": 5,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -152,9 +161,9 @@
           "type": "minecraft:item",
           "name": "minecraft:gold_ingot",
           "weight": 6,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -163,6 +172,7 @@
     },
     {
       "rolls": {
+        "type": "minecraft:uniform",
         "min": 0,
         "max": 1
       },
@@ -171,9 +181,9 @@
           "type": "minecraft:item",
           "name": "palamod:mega_safe_chest",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -182,9 +192,9 @@
           "type": "minecraft:item",
           "name": "palamod:coloful_lamp",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]

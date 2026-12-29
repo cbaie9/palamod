@@ -2,12 +2,14 @@ package palamod.procedures;
 
 import palamod.network.PalamodModVariables;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerLevel;
 
 import java.io.IOException;
 import java.io.FileReader;
@@ -22,26 +24,43 @@ public class Clickergetnump4Procedure {
 		com.google.gson.JsonObject main_clicker_buildings = new com.google.gson.JsonObject();
 		double exit = 0;
 		double input = 0;
-		clicker_buildings = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\clicker\\" + entity.getUUID().toString()),
-				File.separator + "clicker_build.json");
+		clicker_buildings = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\clicker\\" + entity.getStringUUID()), File.separator + "clicker_build.json");
 		if (clicker_buildings.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(clicker_buildings));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_main_clicker_buildings_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					main_clicker_buildings = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					input = main_clicker_buildings.get(("building_p" + Math.round(PalamodModVariables.MapVariables.get(world).clicker_page) + "_n4")).getAsDouble();
-				} catch (IOException e) {
-					e.printStackTrace();
+				}.read(clicker_buildings);
+				if (_fm_main_clicker_buildings_read != null) {
+					main_clicker_buildings = _fm_main_clicker_buildings_read;
+					input = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main_clicker_buildings, ("building_p" + Math.round(PalamodModVariables.MapVariables.get(world).clicker_page) + "_n4"));
 				}
 			}
-			for (int index0 = 0; index0 < 10; index0++) {
+			for (int _i1 = 0; _i1 < 10; _i1++) {
 				if (9 >= input) {
 					break;
 				} else {

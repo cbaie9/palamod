@@ -38,15 +38,23 @@ public class Gcodev4customProcedure {
 		file = new File((FMLPaths.GAMEDIR.get().toString() + "/save/serverconfig/palamod/defaultconfig/s/"), File.separator + "palamod-configuration-custom.json");
 		if (file.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_main_obj_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					main_obj = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
+				}.read(file);
+				if (_fm_main_obj_read != null) {
+					main_obj = _fm_main_obj_read;
 					if (0 < getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gpala_num")) {
 						if (!world.isClientSide()) {
 							BlockPos _bp = BlockPos.containing(x, y, z);
@@ -63,10 +71,25 @@ public class Gcodev4customProcedure {
 					}
 					PalamodModVariables.g_num = getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum");
 					PalamodModVariables.Grinder_ingot = getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot");
-					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModItems.PALADIUM_INGOT.get()
-							&& main_obj.get("Grinder-Capacity").getAsDouble() > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
+					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModItems.PALADIUM_INGOT.get() && new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main_obj, "Grinder-Capacity") > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
 							&& (4 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot") || 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot"))) {
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= main_obj.get("Grinder-loading_time1").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time1")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -80,7 +103,7 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(3).shrink(1);
+									_container.removeItem(3, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR21 && _serverLevelGR21.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -110,10 +133,25 @@ public class Gcodev4customProcedure {
 							}
 						}
 					}
-					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_INGOT.get()
-							&& main_obj.get("Grinder-Capacity").getAsDouble() > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
+					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_INGOT.get() && new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main_obj, "Grinder-Capacity") > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
 							&& (4 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot") || 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot"))) {
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= main_obj.get("Grinder-loading_time1").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time1")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -127,7 +165,7 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(3).shrink(1);
+									_container.removeItem(3, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR38 && _serverLevelGR38.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -157,10 +195,25 @@ public class Gcodev4customProcedure {
 							}
 						}
 					}
-					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModBlocks.PALADIUM_BLOCK.get().asItem()
-							&& main_obj.get("Grinder-Capacity").getAsDouble() - 9 > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
+					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModBlocks.PALADIUM_BLOCK.get().asItem() && new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main_obj, "Grinder-Capacity") - 9 > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
 							&& (4 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot") || 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot"))) {
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= main_obj.get("Grinder-loading_time1").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time1")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -174,7 +227,7 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(3).shrink(1);
+									_container.removeItem(3, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR55 && _serverLevelGR55.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -204,10 +257,25 @@ public class Gcodev4customProcedure {
 							}
 						}
 					}
-					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModBlocks.PALADIUM_GREEN_BLOCK.get().asItem()
-							&& main_obj.get("Grinder-Capacity").getAsDouble() - 9 > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
+					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModBlocks.PALADIUM_GREEN_BLOCK.get().asItem() && new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main_obj, "Grinder-Capacity") - 9 > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
 							&& (4 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot") || 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot"))) {
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= main_obj.get("Grinder-loading_time1").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time1")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -221,7 +289,7 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(3).shrink(1);
+									_container.removeItem(3, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR72 && _serverLevelGR72.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -251,10 +319,25 @@ public class Gcodev4customProcedure {
 							}
 						}
 					}
-					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModItems.ENDIUM_INGOT.get()
-							&& main_obj.get("Grinder-Capacity").getAsDouble() - 9 > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
+					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModItems.ENDIUM_INGOT.get() && new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main_obj, "Grinder-Capacity") - 9 > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
 							&& (4 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot") || 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot"))) {
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= main_obj.get("Grinder-loading_time1").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time1")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -268,7 +351,7 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(3).shrink(1);
+									_container.removeItem(3, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR89 && _serverLevelGR89.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -298,10 +381,25 @@ public class Gcodev4customProcedure {
 							}
 						}
 					}
-					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModItems.ENDIUM_NUGGET.get()
-							&& main_obj.get("Grinder-Capacity").getAsDouble() > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
+					if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 3).copy()).getItem() == PalamodModItems.ENDIUM_NUGGET.get() && new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main_obj, "Grinder-Capacity") > getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gnum")
 							&& (4 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot") || 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot"))) {
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= main_obj.get("Grinder-loading_time1").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl1") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time1")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -315,7 +413,7 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(3).shrink(1);
+									_container.removeItem(3, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR106 && _serverLevelGR106.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -361,7 +459,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.PALADIUM_INGOT.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -398,7 +504,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_INGOT.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -435,7 +549,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.ENDIUM_NUGGET.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") == main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") == new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -501,7 +623,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModBlocks.PALADIUM_BLOCK.get().asItem() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -539,7 +669,15 @@ public class Gcodev4customProcedure {
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModBlocks.PALADIUM_GREEN_BLOCK.get().asItem()
 								&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64 || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)
 								&& 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") == main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") == new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -576,7 +714,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.ENDIUM_INGOT.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") == main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") == new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -642,7 +788,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.AXE_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -679,7 +833,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_AXE_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -716,7 +878,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.HEAD_ENDIUM_AXE.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -782,7 +952,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.PICKAXE_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -820,7 +998,15 @@ public class Gcodev4customProcedure {
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_PICKAXE_HEAD.get()
 								&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64 || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)
 								&& 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -857,7 +1043,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.HEAD_ENDIUM_PICKAXE.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -923,7 +1117,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.SHOVEL_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -961,7 +1163,15 @@ public class Gcodev4customProcedure {
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_SHOVEL_HEAD.get()
 								&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64 || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)
 								&& 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -998,7 +1208,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.ENDIUM_SHOVEL_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1066,7 +1284,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.SWORD_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1103,7 +1329,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_SWORD_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1140,7 +1374,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.HEAD_ENDIUM_SWORD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") == main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") == new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1208,7 +1450,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.HAMMER_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1246,7 +1496,15 @@ public class Gcodev4customProcedure {
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_HAMMER_HEAD.get()
 								&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64 || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)
 								&& 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1283,7 +1541,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.ENDIUM_HAMMER_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1351,7 +1617,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.BROADSWORD_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1389,7 +1663,15 @@ public class Gcodev4customProcedure {
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_BROADSWORD_HEAD.get()
 								&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64 || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)
 								&& 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1426,7 +1708,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.ENDIUM_BROADSWORD_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1494,7 +1784,15 @@ public class Gcodev4customProcedure {
 						}
 						if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.FASTSWORD_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 64
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 1 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1532,7 +1830,15 @@ public class Gcodev4customProcedure {
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.GREEN_PALADIUM_FASTSWORD_HEAD.get()
 								&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 63 || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)
 								&& 2 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1569,7 +1875,15 @@ public class Gcodev4customProcedure {
 							}
 						} else if (((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.ENDIUM_FASTSWORD_HEAD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() < 63
 								|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) && 3 == getBlockNBTNumber(world, BlockPos.containing(x, y, z), "g_ingot")) {
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Grinder-loading_time2")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1631,7 +1945,15 @@ public class Gcodev4customProcedure {
 							if (world instanceof Level _level)
 								_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 						}
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time2")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1653,13 +1975,13 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(1).shrink(1);
+									_container.removeItem(1, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(0).shrink(1);
+									_container.removeItem(0, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR673 && _serverLevelGR673.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1690,7 +2012,15 @@ public class Gcodev4customProcedure {
 							if (world instanceof Level _level)
 								_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 						}
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time2")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1712,13 +2042,13 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(1).shrink(1);
+									_container.removeItem(1, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(0).shrink(1);
+									_container.removeItem(0, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR690 && _serverLevelGR690.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1751,7 +2081,15 @@ public class Gcodev4customProcedure {
 							if (world instanceof Level _level)
 								_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 						}
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time2")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1773,13 +2111,13 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(1).shrink(1);
+									_container.removeItem(1, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(0).shrink(1);
+									_container.removeItem(0, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevelGR709 && _serverLevelGR709.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1812,7 +2150,15 @@ public class Gcodev4customProcedure {
 							if (world instanceof Level _level)
 								_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 						}
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time2")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1827,13 +2173,13 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(1).shrink(1);
+									_container.removeItem(1, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(0).shrink(1);
+									_container.removeItem(0, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
@@ -1887,7 +2233,15 @@ public class Gcodev4customProcedure {
 							if (world instanceof Level _level)
 								_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 						}
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time2")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1902,13 +2256,13 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(1).shrink(1);
+									_container.removeItem(1, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(0).shrink(1);
+									_container.removeItem(0, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
@@ -1961,7 +2315,15 @@ public class Gcodev4customProcedure {
 							if (world instanceof Level _level)
 								_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 						}
-						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= main_obj.get("Grinder-loading_time2").getAsDouble()) {
+						if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "gstate_cl2") >= new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time2")) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -1977,13 +2339,13 @@ public class Gcodev4customProcedure {
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(1).shrink(1);
+									_container.removeItem(1, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
 								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 								if (_be instanceof Container _container) {
-									_container.getItem(0).shrink(1);
+									_container.removeItem(0, 1);
 								}
 							}
 							if (world instanceof ServerLevel _serverLevel) {
@@ -2024,8 +2386,6 @@ public class Gcodev4customProcedure {
 						}
 					}
 					Gcodecustompt2Procedure.execute(world, x, y, z);
-				} catch (IOException e) {
-					e.printStackTrace();
 				}
 			}
 		}

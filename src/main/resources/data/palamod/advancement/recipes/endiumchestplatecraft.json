@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:endiumchestplatecraft"
+        "recipes": "palamod:endiumchestplatecraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

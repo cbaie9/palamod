@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.Mth;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.Minecraft;
@@ -32,12 +33,12 @@ public class Legendarystonefortune_processProcedure {
 			} else {
 				item = new ItemStack(Items.GOLD_INGOT).copy();
 			}
-			if (world.isClientSide())
-				Minecraft.getInstance().gameRenderer.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_FORTUNE.get()));
+			if (world.isClientSide() && Minecraft.getInstance().player != null)
+				Minecraft.getInstance().player.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_FORTUNE.get()));
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = item.copy();
 				_setstack.setCount(Mth.nextInt(RandomSource.create(), 10, 64));
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 			{
 				final String _tagName = "name";

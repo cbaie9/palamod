@@ -4,6 +4,7 @@ import palamod.world.inventory.PaladumfurnaceMenu;
 
 import palamod.procedures.PaladiumfurnaceprocessProcedure;
 
+import palamod.init.PalamodModMenus;
 import palamod.init.PalamodModBlocks;
 
 import palamod.block.entity.PaladiumfurnaceonBlockEntity;
@@ -45,7 +46,7 @@ import java.util.function.Consumer;
 
 import io.netty.buffer.Unpooled;
 
-public class PaladiumfurnaceonBlock extends Block implements EntityBlock {
+public class PaladiumfurnaceonBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public PaladiumfurnaceonBlock(BlockBehaviour.Properties properties) {
@@ -111,6 +112,11 @@ public class PaladiumfurnaceonBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return PaladumfurnaceMenu.class;
 	}
 
 	@Override

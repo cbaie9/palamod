@@ -22,8 +22,7 @@ public class FinfofacProcedure {
 		get_id = getBlockNBTNumber(world, new BlockPos(0, 9, 0), ("Faction_" + entity.getStringUUID()));
 		get_name = getBlockNBTString(world, new BlockPos(0, 9, 0), ("Faction_name_" + getBlockNBTNumber(world, new BlockPos(0, 9, 0), ("Faction_" + entity.getStringUUID()))));
 		if (world instanceof ServerLevel _level)
-			_level.getServer().getCommands().performPrefixedCommand(
-					new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 					("tellraw @p [\"\",{\"text\":\"[ Palamod ] :\",\"color\":\"dark_red\"},{\"text\":\"\\n\"},{\"text\":\"---------------------------------------\",\"color\":\"dark_green\"},{\"text\":\"\\n\"},{\"text\":\"Faction \",\"color\":\"aqua\"},{\"text\":\""
 							+ "" + get_name + "\",\"color\":\"gold\"},{\"text\":\"\\n\\n\"},{\"text\":\"Leader (uuid) : \",\"color\":\"aqua\"},{\"text\":\"" + getBlockNBTString(world, new BlockPos(0, 9, 0), ("Faction_leader_" + get_id))
 							+ "\",\"color\":\"gold\",\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"The leader of the faction\"}},{\"text\":\"\\n\"},{\"text\":\"Member in the faction : \",\"color\":\"aqua\"},{\"text\":\""

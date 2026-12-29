@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:compressed_titane_craft"
+        "recipes": "palamod:compressed_titane_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

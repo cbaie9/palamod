@@ -32,8 +32,8 @@ public class GuardianguiScreen extends AbstractContainerScreen<GuardianguiMenu> 
 	private static final Identifier BACKGROUND = Identifier.parse("palamod:textures/screens/guardiangui.png");
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/golem_blackground.png");
 
-	public GuardianguiScreen(GuardianguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 310, 200);
+	public GuardianguiScreen(GuardianguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 310, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -51,12 +51,16 @@ public class GuardianguiScreen extends AbstractContainerScreen<GuardianguiMenu> 
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 		if (GuardianentityproviderProcedure.execute(world, x, y, z) instanceof LivingEntity livingEntity) {
-			InventoryScreen.renderEntityInInventoryFollowsAngle(guiGraphics, this.leftPos + -945, this.topPos + -925, this.leftPos + 1055, this.topPos + 1075, 30, -livingEntity.getBbHeight() / (2.0f * livingEntity.getScale()), 0f, 0, livingEntity);
+			int halfWidth = Math.min(this.width, 2000) / 2;
+			int halfHeight = Math.min(this.height, 2000) / 2;
+			InventoryScreen.renderEntityInInventoryFollowsAngle(guiGraphics, this.leftPos + 55 - halfWidth, this.topPos + 75 - halfHeight, this.leftPos + 55 + halfWidth, this.topPos + 75 + halfHeight, 30,
+					-livingEntity.getBbHeight() / (2.0f * livingEntity.getScale()), 0f, 0, livingEntity);
 		}
 	}
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 21, this.topPos + 6, 0, 0, 64, 128, 64, 128);
 	}

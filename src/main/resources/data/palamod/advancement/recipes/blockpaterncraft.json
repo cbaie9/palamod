@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:blockpaterncraft"
+        "recipes": "palamod:blockpaterncraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

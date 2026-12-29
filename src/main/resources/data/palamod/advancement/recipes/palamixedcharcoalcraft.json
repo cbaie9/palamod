@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:palamixedcharcoalcraft"
+        "recipes": "palamod:palamixedcharcoalcraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

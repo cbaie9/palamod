@@ -2,6 +2,8 @@ package palamod.procedures;
 
 import palamod.init.PalamodModGameRules;
 
+import palamod.PalamodMod;
+
 import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -22,26 +24,42 @@ public class CrushercustominfoameProcedure {
 		file = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/defaultconfig/"), File.separator + "palamod-configuration-custom.json");
 		if (!file.exists()) {
 			try {
-				file.getParentFile().mkdirs();
+				File _fmParentDir = file.getAbsoluteFile().getParentFile();
+				if (_fmParentDir != null)
+					_fmParentDir.mkdirs();
 				file.createNewFile();
-			} catch (IOException exception) {
-				exception.printStackTrace();
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to create file " + file, e);
 			}
 		}
 		if (file.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_main_obj_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					main_obj = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					output = main_obj.get("Crusher-amethyst-input").getAsDouble();
-				} catch (IOException e) {
-					e.printStackTrace();
+				}.read(file);
+				if (_fm_main_obj_read != null) {
+					main_obj = _fm_main_obj_read;
+					output = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main_obj, "Crusher-amethyst-input");
 				}
 			}
 		}

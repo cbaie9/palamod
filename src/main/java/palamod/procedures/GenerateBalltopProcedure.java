@@ -62,27 +62,51 @@ public class GenerateBalltopProcedure {
 			money_folder_path = ReadMoneyFolderProcedure.execute();
 			balltop = ReadBalltopProcedure.execute();
 			{
-				File dir_files_ = new File(money_folder_path);
-				if (dir_files_.isDirectory())
-					for (File file : dir_files_.listFiles()) {
-						String stringiterator = file.getPath();
+				File[] _fmDirFiles = new File(money_folder_path).listFiles();
+				if (_fmDirFiles != null) {
+					for (File _fmDirFile : _fmDirFiles) {
+						String stringiterator = _fmDirFile.getPath();
 						active_player = "player_name";
 						PalamodMod.LOGGER.info(stringiterator);
 						active_money = 0;
 						active_file = new File(stringiterator);
 						{
-							try {
-								BufferedReader bufferedReader = new BufferedReader(new FileReader(active_file));
-								StringBuilder jsonstringbuilder = new StringBuilder();
-								String line;
-								while ((line = bufferedReader.readLine()) != null) {
-									jsonstringbuilder.append(line);
+							com.google.gson.JsonObject _fm_active_main_read = new Object() {
+								public com.google.gson.JsonObject read(File _file) {
+									try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+										com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+										if (_element.isJsonObject())
+											return _element.getAsJsonObject();
+										if (_element.isJsonNull())
+											return new com.google.gson.JsonObject();
+										PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+									} catch (IOException | RuntimeException e) {
+										PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+									}
+									return null;
 								}
-								bufferedReader.close();
-								active_main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
+							}.read(active_file);
+							if (_fm_active_main_read != null) {
+								active_main = _fm_active_main_read;
 								if (active_main.has("formatVer")) {
-									active_money = active_main.get("money").getAsDouble();
-									active_player = active_main.get("player_name").getAsString();
+									active_money = new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(active_main, "money");
+									active_player = new Object() {
+										public String get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsString();
+											} catch (Exception e) {
+												return "";
+											}
+										}
+									}.get(active_main, "player_name");
 									if (active_money > n1m) {
 										n5m = n4m;
 										n5pn = n4pn;
@@ -120,18 +144,19 @@ public class GenerateBalltopProcedure {
 										n5pn = active_player;
 									}
 								}
-							} catch (IOException e) {
-								e.printStackTrace();
 							}
 						}
 					}
+				}
 			}
 			if (!balltop.exists()) {
 				try {
-					balltop.getParentFile().mkdirs();
+					File _fmParentDir = balltop.getAbsoluteFile().getParentFile();
+					if (_fmParentDir != null)
+						_fmParentDir.mkdirs();
 					balltop.createNewFile();
-				} catch (IOException exception) {
-					exception.printStackTrace();
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to create file " + balltop, e);
 				}
 			}
 			balltop_main.addProperty("n1money", n1m);
@@ -144,15 +169,10 @@ public class GenerateBalltopProcedure {
 			balltop_main.addProperty("n4player", n4pn);
 			balltop_main.addProperty("n5money", n5m);
 			balltop_main.addProperty("n5player", n5pn);
-			{
-				com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-				try {
-					FileWriter fileWriter = new FileWriter(balltop);
-					fileWriter.write(mainGSONBuilderVariable.toJson(balltop_main));
-					fileWriter.close();
-				} catch (IOException exception) {
-					exception.printStackTrace();
-				}
+			try (FileWriter _fmJsonWriter = new FileWriter(balltop, java.nio.charset.StandardCharsets.UTF_8)) {
+				_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(balltop_main));
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to write JSON file " + balltop, e);
 			}
 		}
 	}

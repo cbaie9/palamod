@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:paladiumhoecraft"
+        "recipes": "palamod:paladiumhoecraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

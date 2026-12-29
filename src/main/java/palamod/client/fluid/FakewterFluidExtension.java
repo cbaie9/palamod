@@ -70,7 +70,7 @@ public class FakewterFluidExtension {
 				Entity entity = camera.entity();
 				Level world = entity.level();
 				fogData.environmentalStart = 0f;
-				fogData.environmentalEnd = Math.min(48f, renderDistance);
+				fogData.environmentalEnd = Math.min(48f, renderDistance * 16);
 			}
 		}, PalamodModFluidTypes.FAKE_WATER_TYPE);
 	}

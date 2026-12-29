@@ -32,61 +32,61 @@ public class JobsfilecreateautorepairProcedure {
 			cache = ReadcacheProcedure.execute(entity);
 			if (!cache.exists()) {
 				try {
-					cache.getParentFile().mkdirs();
+					File _fmParentDir = cache.getAbsoluteFile().getParentFile();
+					if (_fmParentDir != null)
+						_fmParentDir.mkdirs();
 					cache.createNewFile();
-				} catch (IOException exception) {
-					exception.printStackTrace();
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to create file " + cache, e);
 				}
 				main.addProperty("last_block_state", (-1));
 				main.addProperty("block", (BuiltInRegistries.BLOCK.getKey(Blocks.AIR).toString()));
-				{
-					com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-					try {
-						FileWriter fileWriter = new FileWriter(cache);
-						fileWriter.write(mainGSONBuilderVariable.toJson(main));
-						fileWriter.close();
-					} catch (IOException exception) {
-						exception.printStackTrace();
-					}
+				try (FileWriter _fmJsonWriter = new FileWriter(cache, java.nio.charset.StandardCharsets.UTF_8)) {
+					_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to write JSON file " + cache, e);
 				}
 			} else {
 				{
-					try {
-						BufferedReader bufferedReader = new BufferedReader(new FileReader(cache));
-						StringBuilder jsonstringbuilder = new StringBuilder();
-						String line;
-						while ((line = bufferedReader.readLine()) != null) {
-							jsonstringbuilder.append(line);
+					com.google.gson.JsonObject _fm_main_cache_read = new Object() {
+						public com.google.gson.JsonObject read(File _file) {
+							try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+								com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+								if (_element.isJsonObject())
+									return _element.getAsJsonObject();
+								if (_element.isJsonNull())
+									return new com.google.gson.JsonObject();
+								PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+							} catch (IOException | RuntimeException e) {
+								PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+							}
+							return null;
 						}
-						bufferedReader.close();
-						main_cache = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
+					}.read(cache);
+					if (_fm_main_cache_read != null) {
+						main_cache = _fm_main_cache_read;
 						if (!main_cache.has("last_block_state")) {
 							main.addProperty("last_block_state", (-1));
 						}
 						if (!main_cache.has("block")) {
 							main.addProperty("block", (BuiltInRegistries.BLOCK.getKey(Blocks.AIR).toString()));
 						}
-					} catch (IOException e) {
-						e.printStackTrace();
 					}
 				}
-				{
-					com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-					try {
-						FileWriter fileWriter = new FileWriter(cache);
-						fileWriter.write(mainGSONBuilderVariable.toJson(main));
-						fileWriter.close();
-					} catch (IOException exception) {
-						exception.printStackTrace();
-					}
+				try (FileWriter _fmJsonWriter = new FileWriter(cache, java.nio.charset.StandardCharsets.UTF_8)) {
+					_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to write JSON file " + cache, e);
 				}
 			}
 			if (!jobs.exists()) {
 				try {
-					jobs.getParentFile().mkdirs();
+					File _fmParentDir = jobs.getAbsoluteFile().getParentFile();
+					if (_fmParentDir != null)
+						_fmParentDir.mkdirs();
 					jobs.createNewFile();
-				} catch (IOException exception) {
-					exception.printStackTrace();
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to create file " + jobs, e);
 				}
 				main.addProperty("multi_exp", ((world instanceof ServerLevel _serverLevelGR17 ? _serverLevelGR17.getGameRules().get(PalamodModGameRules.JOBS_XP_BASE_MULTIPLIER.get()) : 0) / 100d));
 				main.addProperty("next_level_miner", 480);
@@ -111,32 +111,35 @@ public class JobsfilecreateautorepairProcedure {
 				main.addProperty("xpstreak_alchi", 0);
 				main.addProperty("last_unlocked_lvl", 0);
 				main.addProperty("last_unlocked_type", 0);
-				{
-					com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-					try {
-						FileWriter fileWriter = new FileWriter(jobs);
-						fileWriter.write(mainGSONBuilderVariable.toJson(main));
-						fileWriter.close();
-					} catch (IOException exception) {
-						exception.printStackTrace();
-					}
+				try (FileWriter _fmJsonWriter = new FileWriter(jobs, java.nio.charset.StandardCharsets.UTF_8)) {
+					_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to write JSON file " + jobs, e);
 				}
 			} else {
 				{
-					try {
-						BufferedReader bufferedReader = new BufferedReader(new FileReader(jobs));
-						StringBuilder jsonstringbuilder = new StringBuilder();
-						String line;
-						while ((line = bufferedReader.readLine()) != null) {
-							jsonstringbuilder.append(line);
+					com.google.gson.JsonObject _fm_main_read = new Object() {
+						public com.google.gson.JsonObject read(File _file) {
+							try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+								com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+								if (_element.isJsonObject())
+									return _element.getAsJsonObject();
+								if (_element.isJsonNull())
+									return new com.google.gson.JsonObject();
+								PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+							} catch (IOException | RuntimeException e) {
+								PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+							}
+							return null;
 						}
-						bufferedReader.close();
-						main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
+					}.read(jobs);
+					if (_fm_main_read != null) {
+						main = _fm_main_read;
 						if (!main.has("multi_exp")) {
 							main.addProperty("multi_exp", ((world instanceof ServerLevel _serverLevelGR43 ? _serverLevelGR43.getGameRules().get(PalamodModGameRules.JOBS_XP_BASE_MULTIPLIER.get()) : 0) / 100d));
 						}
 						jobs_name = "miner";
-						for (int index0 = 0; index0 < 4; index0++) {
+						for (int _i1 = 0; _i1 < 4; _i1++) {
 							if (!main.has(("next_level_" + jobs_name))) {
 								main.addProperty(("next_level_" + jobs_name), 480);
 							}
@@ -167,19 +170,12 @@ public class JobsfilecreateautorepairProcedure {
 						if (!main.has("last_unlocked_type")) {
 							main.addProperty("last_unlocked_type", 0);
 						}
-					} catch (IOException e) {
-						e.printStackTrace();
 					}
 				}
-				{
-					com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-					try {
-						FileWriter fileWriter = new FileWriter(jobs);
-						fileWriter.write(mainGSONBuilderVariable.toJson(main));
-						fileWriter.close();
-					} catch (IOException exception) {
-						exception.printStackTrace();
-					}
+				try (FileWriter _fmJsonWriter = new FileWriter(jobs, java.nio.charset.StandardCharsets.UTF_8)) {
+					_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to write JSON file " + jobs, e);
 				}
 			}
 		}

@@ -21,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.component.DataComponents;
@@ -73,7 +74,7 @@ public class PortaldropprocessProcedure {
 					type_input = "erable";
 				}
 			}
-			for (int index0 = 0; index0 < 4; index0++) {
+			for (int _i1 = 0; _i1 < 4; _i1++) {
 				if (loop == 0) {
 					active = PalamodModBlocks.AMETHYST_PORTALBLOCK.get().defaultBlockState();
 					type = "jacaranda";
@@ -97,6 +98,34 @@ public class PortaldropprocessProcedure {
 				} else {
 					break;
 				}
+				int horizontalRadiusHemiBot = (int) 5 - 1;
+				int verticalRadiusHemiBot = (int) 2;
+				int yIterationsHemiBot = verticalRadiusHemiBot;
+				for (int i = -yIterationsHemiBot; i <= 0; i++) {
+					if (i == -verticalRadiusHemiBot) {
+						continue;
+					}
+					for (int xi = -horizontalRadiusHemiBot; xi <= horizontalRadiusHemiBot; xi++) {
+						for (int zi = -horizontalRadiusHemiBot; zi <= horizontalRadiusHemiBot; zi++) {
+							double distanceSq = (xi * xi) / (double) (horizontalRadiusHemiBot * horizontalRadiusHemiBot) + (i * i) / (double) (verticalRadiusHemiBot * verticalRadiusHemiBot)
+									+ (zi * zi) / (double) (horizontalRadiusHemiBot * horizontalRadiusHemiBot);
+							if (distanceSq <= 1.0) {
+								if (active.getBlock() == (world.getBlockState(BlockPos.containing(x + xi, y + i, z + zi))).getBlock()) {
+									x_core = x + xi;
+									y_core = y + i;
+									z_core = z + zi;
+									pass = true;
+									if (world instanceof ServerLevel _serverLevelGR25 && _serverLevelGR25.getGameRules().get(PalamodModGameRules.PALAMODDEBUGLOG.get())) {
+										PalamodMod.LOGGER.debug(("Core(portal) :  x : " + x_core + " y : " + y_core + " z : " + z_core + "\n" + level_required + " - " + limit_to_result + "\n" + "Active :" + active));
+									}
+								}
+								if (pass) {
+									break;
+								}
+							}
+						}
+					}
+				}
 				if (pass) {
 					break;
 				}
@@ -105,7 +134,7 @@ public class PortaldropprocessProcedure {
 			PalamodMod.LOGGER.info(type_input);
 			PalamodMod.LOGGER.info(type);
 			if (pass) {
-				if (level_alchi >= level_required || !(world instanceof ServerLevel _serverLevelGR21 && _serverLevelGR21.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
+				if (level_alchi >= level_required || !(world instanceof ServerLevel _serverLevelGR28 && _serverLevelGR28.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
 					if (getBlockNBTLogic(world, BlockPos.containing(x_core, y_core, z_core), "portal_powered") && (type_input).equals(type)) {
 						if (!world.isClientSide()) {
 							BlockPos _bp = BlockPos.containing(x_core, y_core, z_core);
@@ -194,7 +223,7 @@ public class PortaldropprocessProcedure {
 								if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.ENDIUM_POLLEN.get()))) {
 									if (entity instanceof Player _player) {
 										ItemStack _stktoremove = new ItemStack(PalamodModItems.ENDIUM_POLLEN.get());
-										_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+										_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 									}
 									if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.ENDIUM_POLLEN.get()))) {
 										if (!world.isClientSide()) {
@@ -209,7 +238,7 @@ public class PortaldropprocessProcedure {
 										}
 										if (entity instanceof Player _player) {
 											ItemStack _stktoremove = new ItemStack(PalamodModItems.ENDIUM_POLLEN.get());
-											_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+											_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 										}
 										if (world instanceof ServerLevel _level) {
 											ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(PalamodModItems.ENDIUM_NUGGET.get()));
@@ -220,7 +249,7 @@ public class PortaldropprocessProcedure {
 										if (entity instanceof Player _player) {
 											ItemStack _setstack = new ItemStack(PalamodModItems.ENDIUM_POLLEN.get()).copy();
 											_setstack.setCount(1);
-											_player.getInventory().placeItemBackInInventory(_setstack);
+											_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 										}
 										MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.portal.need_pollen").getString());
 										break;

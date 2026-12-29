@@ -17,7 +17,7 @@ import net.minecraft.core.BlockPos;
 
 public class FakewterBlock extends LiquidBlock {
 	public FakewterBlock(BlockBehaviour.Properties properties) {
-		super(PalamodModFluids.FAKE_WATER.get(), properties.mapColor(MapColor.WATER).strength(100f).noCollision().noLootTable().liquid().pushReaction(PushReaction.DESTROY).sound(SoundType.EMPTY).replaceable());
+		super(PalamodModFluids.FAKE_WATER.get(), properties.mapColor(MapColor.WATER).strength(100f).noCollision().noLootTable().liquid().pushReaction(PushReaction.POPPED).sound(SoundType.EMPTY).replaceable());
 	}
 
 	@Override

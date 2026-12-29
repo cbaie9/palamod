@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,11 +23,11 @@ import net.minecraft.core.BlockPos;
 
 import java.util.function.Consumer;
 
-public class GreenpaladumexcatorItem extends ShovelItem {
+public class GreenpaladumexcatorItem extends Item {
 	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4999, 18f, 0, 23, TagKey.create(Registries.ITEM, Identifier.parse("palamod:green_paladum_excavator_repair_items")));
 
 	public GreenpaladumexcatorItem(Item.Properties properties) {
-		super(TOOL_MATERIAL, 2f, -3.1f, properties);
+		super(properties.shovel(TOOL_MATERIAL, 2f, -3.1f));
 	}
 
 	@Override

@@ -26,8 +26,8 @@ public class StockhdvScreen extends AbstractContainerScreen<StockhdvMenu> implem
 	private Button button_quit_admin_panel;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/stockhdv.png");
 
-	public StockhdvScreen(StockhdvMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 425, 240);
+	public StockhdvScreen(StockhdvMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 425, 240);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -48,6 +48,7 @@ public class StockhdvScreen extends AbstractContainerScreen<StockhdvMenu> implem
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 425, 240, 425, 240);
 	}
 

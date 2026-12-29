@@ -5,25 +5,20 @@ import palamod.procedures.ErablesapdropProcedure;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.ColorParticleOption;
-import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
 public class Erable_LeavesBlock extends UntintedParticleLeavesBlock {
 	public Erable_LeavesBlock(BlockBehaviour.Properties properties) {
-		super(0f, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, -9229268), properties.sound(SoundType.GRASS).strength(0.2f).noOcclusion().ignitedByLava().isSuffocating((bs, br, bp) -> false).isViewBlocking((bs, br, bp) -> false));
-	}
-
-	@Override
-	public int getFlammability(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
-		return 30;
+		super(0f, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, -9229268), AmbientLeavesBlockSoundPlayer.noAmbientSound(),
+				properties.sound(SoundType.GRASS).strength(0.2f).noOcclusion().ignitedByLava().isSuffocating((bs, br, bp) -> false).isViewBlocking((bs, br, bp, aabb) -> false));
 	}
 
 	@Override

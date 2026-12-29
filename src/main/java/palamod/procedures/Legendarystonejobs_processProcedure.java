@@ -2,7 +2,10 @@ package palamod.procedures;
 
 import palamod.init.PalamodModItems;
 
+import palamod.PalamodMod;
+
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.ItemStack;
@@ -48,17 +51,41 @@ public class Legendarystonejobs_processProcedure {
 					jobs_string = "alchi";
 				}
 				{
-					try {
-						BufferedReader bufferedReader = new BufferedReader(new FileReader(jobs));
-						StringBuilder jsonstringbuilder = new StringBuilder();
-						String line;
-						while ((line = bufferedReader.readLine()) != null) {
-							jsonstringbuilder.append(line);
+					com.google.gson.JsonObject _fm_main_read = new Object() {
+						public com.google.gson.JsonObject read(File _file) {
+							try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+								com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+								if (_element.isJsonObject())
+									return _element.getAsJsonObject();
+								if (_element.isJsonNull())
+									return new com.google.gson.JsonObject();
+								PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+							} catch (IOException | RuntimeException e) {
+								PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+							}
+							return null;
 						}
-						bufferedReader.close();
-						main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-						rd_amount = main.get("multi_exp").getAsDouble() * Mth.nextInt(RandomSource.create(), 1, 20) * 300;
-						if (world.getGameTime() > main.get(("xpstreak_time_" + jobs_string)).getAsDouble()) {
+					}.read(jobs);
+					if (_fm_main_read != null) {
+						main = _fm_main_read;
+						rd_amount = new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "multi_exp") * Mth.nextInt(RandomSource.create(), 1, 20) * 300;
+						if ((world instanceof Level _level7 ? _level7.getDefaultClockTime() : 0) > new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, ("xpstreak_time_" + jobs_string))) {
 							main.addProperty(("xpstreak_" + jobs_string), 0);
 						}
 						if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY)
@@ -78,33 +105,57 @@ public class Legendarystonejobs_processProcedure {
 								CustomData.update(DataComponents.CUSTOM_DATA, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY), tag -> tag.putDouble(_tagName, _tagValue));
 							}
 						} else {
-							main.addProperty(("xp_" + jobs_string), (rd_amount * main.get("multi_exp").getAsDouble() + main.get(("xp_" + jobs_string)).getAsDouble()));
+							main.addProperty(("xp_" + jobs_string), (rd_amount * new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main, "multi_exp") + new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main, ("xp_" + jobs_string))));
 						}
-						main.addProperty(("xpstreak_" + jobs_string), (rd_amount + main.get(("xpstreak_" + jobs_string)).getAsDouble()));
-						main.addProperty(("xpstreak_time_" + jobs_string), (world.getGameTime() + 80));
+						main.addProperty(("xpstreak_" + jobs_string), (rd_amount + new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, ("xpstreak_" + jobs_string))));
+						main.addProperty(("xpstreak_time_" + jobs_string), ((world instanceof Level _level29 ? _level29.getDefaultClockTime() : 0) + 80));
 						if (entity instanceof ServerPlayer _player)
-							_player.sendSystemMessage(Component.literal((Component.translatable("palamod.procedure.jobswin1").getString() + "" + (rd_amount + main.get(("xpstreak_" + jobs_string)).getAsDouble())
-									+ Component.translatable("palamod.procedure.jobswin2lg_jobs").getString())), true);
-					} catch (IOException e) {
-						e.printStackTrace();
+							_player.sendSystemMessage(Component.literal((Component.translatable("palamod.procedure.jobswin1").getString() + "" + (rd_amount + new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main, ("xpstreak_" + jobs_string))) + Component.translatable("palamod.procedure.jobswin2lg_jobs").getString())), true);
 					}
 				}
-				{
-					com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-					try {
-						FileWriter fileWriter = new FileWriter(jobs);
-						fileWriter.write(mainGSONBuilderVariable.toJson(main));
-						fileWriter.close();
-					} catch (IOException exception) {
-						exception.printStackTrace();
-					}
+				try (FileWriter _fmJsonWriter = new FileWriter(jobs, java.nio.charset.StandardCharsets.UTF_8)) {
+					_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to write JSON file " + jobs, e);
 				}
 			} else {
 				if (entity instanceof Player _player)
 					_player.giveExperiencePoints((int) Math.pow(Mth.nextInt(RandomSource.create(), 1, 10), 5));
 			}
-			if (world.isClientSide())
-				Minecraft.getInstance().gameRenderer.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_JOBS.get()));
+			if (world.isClientSide() && Minecraft.getInstance().player != null)
+				Minecraft.getInstance().player.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_JOBS.get()));
 			{
 				final String _tagName = "name";
 				final String _tagValue = (new ItemStack(PalamodModItems.LEGENDARY_STONE_JOBS.get()).getDisplayName().getString());

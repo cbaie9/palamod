@@ -31,8 +31,8 @@ public class GamblelingjobsjetonScreen extends AbstractContainerScreen<Gamblelin
 	private ImageButton imagebutton_arrow_back_true_1;
 	private ImageButton imagebutton_close_gui_nohover;
 
-	public GamblelingjobsjetonScreen(GamblelingjobsjetonMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 400, 215);
+	public GamblelingjobsjetonScreen(GamblelingjobsjetonMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 400, 215);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -62,6 +62,7 @@ public class GamblelingjobsjetonScreen extends AbstractContainerScreen<Gamblelin
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 	}
 
 	@Override

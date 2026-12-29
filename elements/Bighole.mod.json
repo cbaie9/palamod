@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "enchantment",
   "definition": {
     "name": "Big hole ",
@@ -19,6 +19,7 @@
     "isTreasureEnchantment": true,
     "isCurse": true,
     "canGenerateInLootTables": false,
-    "canVillagerTrade": false
+    "canVillagerTrade": false,
+    "effectsxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"enchantment_effects_start\" deletable=\"false\" x=\"40\" y=\"80\"></block></xml>"
   }
 }

@@ -46,17 +46,41 @@ public class SpawnCommandProcedure {
 		if (0 == (entity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(PalamodModAttributes.IS_FIGHTING) ? _livingEntity2.getAttribute(PalamodModAttributes.IS_FIGHTING).getBaseValue() : 0)) {
 			if (home.exists()) {
 				{
-					try {
-						BufferedReader bufferedReader = new BufferedReader(new FileReader(home));
-						StringBuilder jsonstringbuilder = new StringBuilder();
-						String line;
-						while ((line = bufferedReader.readLine()) != null) {
-							jsonstringbuilder.append(line);
+					com.google.gson.JsonObject _fm_main_read = new Object() {
+						public com.google.gson.JsonObject read(File _file) {
+							try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+								com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+								if (_element.isJsonObject())
+									return _element.getAsJsonObject();
+								if (_element.isJsonNull())
+									return new com.google.gson.JsonObject();
+								PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+							} catch (IOException | RuntimeException e) {
+								PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+							}
+							return null;
 						}
-						bufferedReader.close();
-						main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-						if (!(main.get("dim_id").getAsString()).equals("" + entity.level().dimension())) {
-							if (("" + Level.OVERWORLD).equals(main.get("dim_id").getAsString())) {
+					}.read(home);
+					if (_fm_main_read != null) {
+						main = _fm_main_read;
+						if (!(new Object() {
+							public String get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsString();
+								} catch (Exception e) {
+									return "";
+								}
+							}
+						}.get(main, "dim_id")).equals("" + entity.level().dimension())) {
+							if (("" + Level.OVERWORLD).equals(new Object() {
+								public String get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsString();
+									} catch (Exception e) {
+										return "";
+									}
+								}
+							}.get(main, "dim_id"))) {
 								if (entity instanceof ServerPlayer _player && _player.level() instanceof ServerLevel _serverLevel) {
 									ResourceKey<Level> destinationType = Level.OVERWORLD;
 									if (_player.level().dimension() == destinationType)
@@ -72,7 +96,15 @@ public class SpawnCommandProcedure {
 									}
 								}
 								dim_check = true;
-							} else if (("" + Level.NETHER).equals(main.get("dim_id").getAsString())) {
+							} else if (("" + Level.NETHER).equals(new Object() {
+								public String get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsString();
+									} catch (Exception e) {
+										return "";
+									}
+								}
+							}.get(main, "dim_id"))) {
 								if (entity instanceof ServerPlayer _player && _player.level() instanceof ServerLevel _serverLevel) {
 									ResourceKey<Level> destinationType = Level.NETHER;
 									if (_player.level().dimension() == destinationType)
@@ -88,7 +120,15 @@ public class SpawnCommandProcedure {
 									}
 								}
 								dim_check = true;
-							} else if (("" + Level.END).equals(main.get("dim_id").getAsString())) {
+							} else if (("" + Level.END).equals(new Object() {
+								public String get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsString();
+									} catch (Exception e) {
+										return "";
+									}
+								}
+							}.get(main, "dim_id"))) {
 								if (entity instanceof ServerPlayer _player && _player.level() instanceof ServerLevel _serverLevel) {
 									ResourceKey<Level> destinationType = Level.END;
 									if (_player.level().dimension() == destinationType)
@@ -115,9 +155,33 @@ public class SpawnCommandProcedure {
 								BacklogOnCustomTpProcedure.execute(x, y, z, entity);
 								{
 									Entity _ent = entity;
-									double _tx = main.get("spawn_x").getAsDouble();
-									double _ty = main.get("spawn_y").getAsDouble();
-									double _tz = main.get("spawn_z").getAsDouble();
+									double _tx = (new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(main, "spawn_x"));
+									double _ty = (new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(main, "spawn_y"));
+									double _tz = (new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(main, "spawn_z"));
 									_ent.teleportTo(_tx, _ty, _tz);
 									if (_ent instanceof ServerPlayer _serverPlayer)
 										_serverPlayer.connection.teleport(_tx, _ty, _tz, _ent.getYRot(), _ent.getXRot());
@@ -128,11 +192,9 @@ public class SpawnCommandProcedure {
 						} else {
 							if (world instanceof ServerLevel _level)
 								_level.getServer().getCommands().performPrefixedCommand(
-										new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+										new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 										"tellraw @p [\"\",{\"text\":\"[ \",\"color\":\"dark_red\"},{\"text\":\"Palamod\",\"color\":\"gold\"},{\"text\":\" ]\",\"color\":\"dark_red\"},{\"text\":\" : The dimension where the spawn is doesn't support switching dimension, if this is a problem report to your adminstrator\",\"color\":\"gold\"}]");
 						}
-					} catch (IOException e) {
-						e.printStackTrace();
 					}
 				}
 			} else {

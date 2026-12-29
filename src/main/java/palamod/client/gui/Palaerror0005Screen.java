@@ -29,8 +29,8 @@ public class Palaerror0005Screen extends AbstractContainerScreen<Palaerror0005Me
 	private Button button_quit;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/palaerror_0005.png");
 
-	public Palaerror0005Screen(Palaerror0005Menu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 180, 80);
+	public Palaerror0005Screen(Palaerror0005Menu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 180, 80);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -51,6 +51,7 @@ public class Palaerror0005Screen extends AbstractContainerScreen<Palaerror0005Me
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 180, 80, 180, 80);
 	}
 

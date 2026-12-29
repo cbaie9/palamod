@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:paladium_portal_key_craft"
+        "recipes": "palamod:paladium_portal_key_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -21,8 +21,8 @@ public class Legendarystoneinvisible_processProcedure {
 		if (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("cooldown", 0) == 0 || entity instanceof Player _plr2 && _plr2.gameMode() == GameType.CREATIVE) {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 9000, 1, false, false));
-			if (world.isClientSide())
-				Minecraft.getInstance().gameRenderer.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_INVISIBLE.get()));
+			if (world.isClientSide() && Minecraft.getInstance().player != null)
+				Minecraft.getInstance().player.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_INVISIBLE.get()));
 			{
 				final String _tagName = "name";
 				final String _tagValue = (new ItemStack(PalamodModItems.LEGENDARY_STONE_INVISIBLE.get()).getDisplayName().getString());

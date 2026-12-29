@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class Dankaroctest1Renderer extends MobRenderer<Dankaroctest1Entity, LivingEntityRenderState, ModelDancarok_V1_Converted> {
-	private Dankaroctest1Entity entity = null;
 	private final Identifier entityTexture = Identifier.parse("palamod:textures/entities/danka2.png");
 
 	public Dankaroctest1Renderer(EntityRendererProvider.Context context) {
@@ -25,7 +24,6 @@ public class Dankaroctest1Renderer extends MobRenderer<Dankaroctest1Entity, Livi
 	@Override
 	public void extractRenderState(Dankaroctest1Entity entity, LivingEntityRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
-		this.entity = entity;
 	}
 
 	@Override

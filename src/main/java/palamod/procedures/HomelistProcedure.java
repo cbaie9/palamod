@@ -1,5 +1,7 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.phys.Vec3;
@@ -26,38 +28,52 @@ public class HomelistProcedure {
 		String folder = "";
 		double cycle_loop = 0;
 		double lvl = 0;
-		folder = FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/home/" + entity.getUUID().toString();
+		folder = FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/home/" + entity.getStringUUID();
 		if (!("null").equals(folder)) {
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"tellraw @p [{\"text\":\"[ Palamod ] :\",\"color\":\"dark_red\"},{\"text\":\" Home list\",\"color\":\"dark_green\"}]");
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"tellraw @p [\"\",{\"text\":\"-------------------------------\",\"color\":\"dark_green\"},{\"text\":\"\"}]");
 			{
-				File dir_files_ = new File(folder);
-				if (dir_files_.isDirectory())
-					for (File file : dir_files_.listFiles()) {
-						String stringiterator = file.getPath();
+				File[] _fmDirFiles = new File(folder).listFiles();
+				if (_fmDirFiles != null) {
+					for (File _fmDirFile : _fmDirFiles) {
+						String stringiterator = _fmDirFile.getPath();
 						home = new File(stringiterator);
 						{
-							try {
-								BufferedReader bufferedReader = new BufferedReader(new FileReader(home));
-								StringBuilder jsonstringbuilder = new StringBuilder();
-								String line;
-								while ((line = bufferedReader.readLine()) != null) {
-									jsonstringbuilder.append(line);
+							com.google.gson.JsonObject _fm_main_read = new Object() {
+								public com.google.gson.JsonObject read(File _file) {
+									try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+										com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+										if (_element.isJsonObject())
+											return _element.getAsJsonObject();
+										if (_element.isJsonNull())
+											return new com.google.gson.JsonObject();
+										PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+									} catch (IOException | RuntimeException e) {
+										PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+									}
+									return null;
 								}
-								bufferedReader.close();
-								main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
+							}.read(home);
+							if (_fm_main_read != null) {
+								main = _fm_main_read;
 								if (main.has("deleted")) {
-									if (!main.get("deleted").getAsBoolean()) {
+									if (!new Object() {
+										public boolean get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsBoolean();
+											} catch (Exception e) {
+												return false;
+											}
+										}
+									}.get(main, "deleted")) {
 										cycle_loop = cycle_loop + 1;
 										if (world instanceof ServerLevel _level)
 											_level.getServer().getCommands().performPrefixedCommand(
-													new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+													new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 													("tellraw @p [\"\",{\"text\":\"Home N\u00B0" + "" + Math.round(cycle_loop) + " - \\u0020\",\"color\":\"aqua\"},{\"text\":\"" + home.getName().replace(".json", "")
 															+ " \\u0020 \\u0020\",\"color\":\"dark_green\"},{\"text\":\"[TP]\",\"color\":\"gold\",\"clickEvent\":{\"action\":\"suggest_command\",\"value\":\"/home " + home.getName().replace(".json", "")
 															+ "\"}},{\"text\":\" \",\"color\":\"gold\"},{\"text\":\"[INFO]\",\"color\":\"gold\",\"clickEvent\":{\"action\":\"suggest_command\",\"value\":\"/home info "
@@ -66,24 +82,20 @@ public class HomelistProcedure {
 															+ home.getName().replace(".json", "") + "\"}}]"));
 									}
 								}
-							} catch (IOException e) {
-								e.printStackTrace();
 							}
 						}
 					}
+				}
 			}
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						("tellraw @p [{\"text\":\"" + "" + Math.round(cycle_loop) + "\",\"color\":\"dark_green\"},{\"text\":\" were home found\",\"color\":\"aqua\"},{\"text\":\"\"}]"));
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"tellraw @p [\"\",{\"text\":\"-------------------------------\",\"color\":\"dark_green\"},{\"text\":\"\"}]");
 		} else {
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"tellraw @p [\"\",{\"text\":\"An exepected error has happened, please report this to Palamod Renew developper\",\"color\":\"dark_green\"},{\"text\":\"\"}]");
 		}
 	}

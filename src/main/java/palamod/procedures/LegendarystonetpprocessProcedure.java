@@ -26,8 +26,8 @@ public class LegendarystonetpprocessProcedure {
 		if (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("cooldown", 0) == 0 || entity instanceof Player _plr2 && _plr2.gameMode() == GameType.CREATIVE) {
 			x = Mth.nextInt(RandomSource.create(), -1000000, 100000);
 			z = Mth.nextInt(RandomSource.create(), -1000000, 100000);
-			if (world.isClientSide())
-				Minecraft.getInstance().gameRenderer.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_TELEPORTATION.get()));
+			if (world.isClientSide() && Minecraft.getInstance().player != null)
+				Minecraft.getInstance().player.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_TELEPORTATION.get()));
 			{
 				Entity _ent = entity;
 				double _tx = x;

@@ -2,6 +2,8 @@ package palamod.procedures;
 
 import palamod.init.PalamodModItems;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -30,32 +32,64 @@ public class PaladiumcrusherV2customProcedure {
 		file = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/defaultconfig/"), File.separator + "palamod-configuration-custom.json");
 		if (!file.exists()) {
 			try {
-				file.getParentFile().mkdirs();
+				File _fmParentDir = file.getAbsoluteFile().getParentFile();
+				if (_fmParentDir != null)
+					_fmParentDir.mkdirs();
 				file.createNewFile();
-			} catch (IOException exception) {
-				exception.printStackTrace();
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to create file " + file, e);
 			}
 		}
 		if (file.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_main_obj_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					main_obj = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					if (main_obj.get("Crusher-Custom").getAsBoolean()) {
+				}.read(file);
+				if (_fm_main_obj_read != null) {
+					main_obj = _fm_main_obj_read;
+					if (new Object() {
+						public boolean get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsBoolean();
+							} catch (Exception e) {
+								return false;
+							}
+						}
+					}.get(main_obj, "Crusher-Custom")) {
 						if (!getBlockNBTLogic(world, BlockPos.containing(x, y, z), "crusher_setup")) {
 							CrushernbtsetupProcedure.execute(world, x, y, z);
 						}
 						if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == PalamodModItems.PALADIUM_MIXED_CHARCOAL.get()
-								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == PalamodModItems.ORANGEBLUE.get()
-								&& getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_num_endium") < main_obj.get("Crusher-endium-input").getAsDouble()
-								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 64 - main_obj.get("Crusher-endium-output").getAsDouble()
-										|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.ENDIUM_NUGGET.get() || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)) {
+								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == PalamodModItems.ORANGEBLUE.get() && getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_num_endium") < new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_obj, "Crusher-endium-input") && (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 64 - new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_obj, "Crusher-endium-output") || (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.ENDIUM_NUGGET.get()
+										|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -67,7 +101,15 @@ public class PaladiumcrusherV2customProcedure {
 								if (world instanceof Level _level)
 									_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 							}
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_state") >= main_obj.get("Crusher-loading_time1").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_state") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Crusher-loading_time1")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -81,13 +123,13 @@ public class PaladiumcrusherV2customProcedure {
 								if (world instanceof ServerLevel _serverLevel) {
 									BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 									if (_be instanceof Container _container) {
-										_container.getItem(0).shrink(1);
+										_container.removeItem(0, 1);
 									}
 								}
 								if (world instanceof ServerLevel _serverLevel) {
 									BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 									if (_be instanceof Container _container) {
-										_container.getItem(1).shrink(1);
+										_container.removeItem(1, 1);
 									}
 								}
 								if (!world.isClientSide()) {
@@ -125,10 +167,24 @@ public class PaladiumcrusherV2customProcedure {
 							}
 						}
 						if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == PalamodModItems.TITANE_MIXED_COAL.get()
-								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == PalamodModItems.KIWANO.get()
-								&& getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_num_paladium") < main_obj.get("Crusher-paladium-input").getAsDouble()
-								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 64 - main_obj.get("Crusher-paladium-output").getAsDouble()
-										|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.PALADIUM_INGOT.get() || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)) {
+								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == PalamodModItems.KIWANO.get() && getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_num_paladium") < new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_obj, "Crusher-paladium-input") && (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 64 - new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_obj, "Crusher-paladium-output") || (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.PALADIUM_INGOT.get()
+										|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -140,7 +196,15 @@ public class PaladiumcrusherV2customProcedure {
 								if (world instanceof Level _level)
 									_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 							}
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_state") >= main_obj.get("Crusher-loading_time1").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_state") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Crusher-loading_time1")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -154,13 +218,13 @@ public class PaladiumcrusherV2customProcedure {
 								if (world instanceof ServerLevel _serverLevel) {
 									BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 									if (_be instanceof Container _container) {
-										_container.getItem(0).shrink(1);
+										_container.removeItem(0, 1);
 									}
 								}
 								if (world instanceof ServerLevel _serverLevel) {
 									BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 									if (_be instanceof Container _container) {
-										_container.getItem(1).shrink(1);
+										_container.removeItem(1, 1);
 									}
 								}
 								if (!world.isClientSide()) {
@@ -198,10 +262,24 @@ public class PaladiumcrusherV2customProcedure {
 							}
 						}
 						if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == PalamodModItems.AMETHYST_MIXEDCOAL.get()
-								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == PalamodModItems.CHERVIL.get()
-								&& getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_num_titane") < main_obj.get("Crusher-titane-input").getAsDouble()
-								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 64 - main_obj.get("Crusher-titane-output").getAsDouble()
-										|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.TITANE_INGOT.get() || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)) {
+								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == PalamodModItems.CHERVIL.get() && getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_num_titane") < new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_obj, "Crusher-titane-input") && (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 64 - new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_obj, "Crusher-titane-output") || (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.TITANE_INGOT.get()
+										|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -213,7 +291,15 @@ public class PaladiumcrusherV2customProcedure {
 								if (world instanceof Level _level)
 									_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 							}
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_state") >= main_obj.get("Crusher-loading_time1").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_state") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Crusher-loading_time1")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -227,13 +313,13 @@ public class PaladiumcrusherV2customProcedure {
 								if (world instanceof ServerLevel _serverLevel) {
 									BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 									if (_be instanceof Container _container) {
-										_container.getItem(0).shrink(1);
+										_container.removeItem(0, 1);
 									}
 								}
 								if (world instanceof ServerLevel _serverLevel) {
 									BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 									if (_be instanceof Container _container) {
-										_container.getItem(1).shrink(1);
+										_container.removeItem(1, 1);
 									}
 								}
 								if (!world.isClientSide()) {
@@ -272,10 +358,24 @@ public class PaladiumcrusherV2customProcedure {
 							}
 						}
 						if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == PalamodModItems.GOLD_MIXEDCOAL.get()
-								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == PalamodModItems.EGGPLANT.get()
-								&& getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_num_amethyst") < main_obj.get("Crusher-amethyst-input").getAsDouble()
-								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 64 - main_obj.get("Crusher-amethyst-output").getAsDouble()
-										|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.AMETHYST_INGOT.get() || itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)) {
+								&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == PalamodModItems.EGGPLANT.get() && getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_num_amethyst") < new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_obj, "Crusher-amethyst-input") && (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 64 - new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_obj, "Crusher-amethyst-output") || (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == PalamodModItems.AMETHYST_INGOT.get()
+										|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0)) {
 							if (!world.isClientSide()) {
 								BlockPos _bp = BlockPos.containing(x, y, z);
 								BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -287,7 +387,15 @@ public class PaladiumcrusherV2customProcedure {
 								if (world instanceof Level _level)
 									_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 							}
-							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_state") >= main_obj.get("Crusher-loading_time1").getAsDouble()) {
+							if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "crusher_state") >= new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main_obj, "Crusher-loading_time1")) {
 								if (!world.isClientSide()) {
 									BlockPos _bp = BlockPos.containing(x, y, z);
 									BlockEntity _blockEntity = world.getBlockEntity(_bp);
@@ -301,13 +409,13 @@ public class PaladiumcrusherV2customProcedure {
 								if (world instanceof ServerLevel _serverLevel) {
 									BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 									if (_be instanceof Container _container) {
-										_container.getItem(0).shrink(1);
+										_container.removeItem(0, 1);
 									}
 								}
 								if (world instanceof ServerLevel _serverLevel) {
 									BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 									if (_be instanceof Container _container) {
-										_container.getItem(1).shrink(1);
+										_container.removeItem(1, 1);
 									}
 								}
 								if (!world.isClientSide()) {
@@ -370,8 +478,6 @@ public class PaladiumcrusherV2customProcedure {
 							}
 						}
 					}
-				} catch (IOException e) {
-					e.printStackTrace();
 				}
 			}
 		}

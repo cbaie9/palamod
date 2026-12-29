@@ -1,5 +1,9 @@
 package palamod.block;
 
+import palamod.world.inventory.StockhdvMenu;
+
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.NbtblockBlockEntity;
 
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -16,7 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-public class NbtblockBlock extends Block implements EntityBlock {
+public class NbtblockBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public NbtblockBlock(BlockBehaviour.Properties properties) {
 		super(properties.strength(-1, 3600000).instrument(NoteBlockInstrument.BASEDRUM));
 	}
@@ -25,6 +29,11 @@ public class NbtblockBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return StockhdvMenu.class;
 	}
 
 	@Override

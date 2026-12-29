@@ -2,6 +2,8 @@ package palamod.block;
 
 import palamod.world.inventory.AlchemycreatorguiMenu;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.Alchimet1BlockEntity;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -41,7 +43,7 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-public class Alchimet1Block extends Block implements SimpleWaterloggedBlock, EntityBlock {
+public class Alchimet1Block extends Block implements SimpleWaterloggedBlock, EntityBlock, PalamodModMenus.BoundBlock {
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	private static final VoxelShape SHAPE = Shapes.or(box(0, 0, 0, 16, 11, 16), box(0, 11, 0, 4, 14, 6));
 
@@ -121,6 +123,11 @@ public class Alchimet1Block extends Block implements SimpleWaterloggedBlock, Ent
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return AlchemycreatorguiMenu.class;
 	}
 
 	@Override

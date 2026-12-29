@@ -16,8 +16,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.BlockTransformers;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.ItemStack;
@@ -29,18 +31,23 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.BlockTransformer;
+import net.minecraft.core.Registry;
 import net.minecraft.core.BlockPos;
 
 import javax.annotation.Nullable;
 
 import java.util.function.Consumer;
+import java.util.List;
 
 @EventBusSubscriber
 public class Pickaxeofthegodslv2Item extends Item {
@@ -64,12 +71,24 @@ public class Pickaxeofthegodslv2Item extends Item {
 
 	@Override
 	public boolean canPerformAction(ItemInstance stack, ItemAbility toolAction) {
-		return ItemAbilities.DEFAULT_AXE_ACTIONS.contains(toolAction) || ItemAbilities.DEFAULT_HOE_ACTIONS.contains(toolAction) || ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(toolAction) || toolAction == ItemAbilities.SWORD_SWEEP;
+		return toolAction == ItemAbilities.SHOVEL_DOUSE || toolAction == ItemAbilities.SWORD_SWEEP;
 	}
 
 	@Override
 	public float getDestroySpeed(ItemStack itemstack, BlockState blockstate) {
 		return 4f;
+	}
+
+	@Override
+	public InteractionResult useOn(UseOnContext context) {
+		Registry<BlockTransformer> transformers = context.getLevel().registryAccess().lookupOrThrow(Registries.BLOCK_TRANSFORMER);
+		InteractionResult result = InteractionResult.PASS;
+		for (ResourceKey<BlockTransformer> transformer : List.of(BlockTransformers.AXE, BlockTransformers.HOE, BlockTransformers.SHOVEL)) {
+			result = transformers.getOrThrow(transformer).value().transformBlock(context);
+			if (result != InteractionResult.PASS)
+				break;
+		}
+		return result;
 	}
 
 	@Override

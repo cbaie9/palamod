@@ -1,9 +1,10 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "tab",
   "definition": {
     "name": "Palamod : Base claim",
     "icon": "CUSTOM:Renforcedobsidian",
-    "showSearch": false
+    "showSearch": false,
+    "hideTitle": false
   }
 }

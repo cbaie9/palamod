@@ -28,13 +28,15 @@ public class AdshoppreviewamountbaseProcedure {
 		n2 = 1;
 		n = Math.round(Math.abs(parseDouble((entity instanceof Player _entity0 && _entity0.containerMenu instanceof PalamodModMenus.MenuAccessor _menu0) ? _menu0.getMenuState(0, "number_buy", "") : "")));
 		main = new Object() {
-			public com.google.gson.JsonObject parse(String rawJson) {
+			public com.google.gson.JsonObject parse(String _rawJson) {
 				try {
-					return new com.google.gson.Gson().fromJson(rawJson, com.google.gson.JsonObject.class);
+					com.google.gson.JsonObject _json = new com.google.gson.Gson().fromJson(_rawJson, com.google.gson.JsonObject.class);
+					if (_json != null)
+						return _json;
 				} catch (Exception e) {
-					PalamodMod.LOGGER.error(e);
-					return new com.google.gson.Gson().fromJson("{}", com.google.gson.JsonObject.class);
+					PalamodMod.LOGGER.error("Failed to parse JSON", e);
 				}
+				return new com.google.gson.JsonObject();
 			}
 		}.parse("{}");
 		if (n != 0) {

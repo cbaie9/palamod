@@ -26,8 +26,8 @@ public class GodvillagerguiScreen extends AbstractContainerScreen<Godvillagergui
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/godvillagergui.png");
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/arrow_1red_new.png");
 
-	public GodvillagerguiScreen(GodvillagerguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 200, 170);
+	public GodvillagerguiScreen(GodvillagerguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 200, 170);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -48,6 +48,7 @@ public class GodvillagerguiScreen extends AbstractContainerScreen<Godvillagergui
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 200, 170, 200, 170);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 75, this.topPos + 47, 0, 0, 48, 20, 48, 20);
 	}

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:jacaranda_fence_recipe"
+        "recipes": "palamod:jacaranda_fence_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

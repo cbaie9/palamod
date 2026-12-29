@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:grindercasingcraft"
+        "recipes": "palamod:grindercasingcraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

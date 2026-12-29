@@ -54,7 +54,8 @@ public class TankbreakpreloaddataProcedure {
 			final double _tagValue = (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "stock"));
 			CustomData.update(DataComponents.CUSTOM_DATA, output, tag -> tag.putDouble(_tagName, _tagValue));
 		}
-		entity.getPersistentData().put("tank_preload", (CompoundTag) ItemStack.OPTIONAL_CODEC.encode(output, NbtOps.INSTANCE, new CompoundTag()).result().orElseGet(CompoundTag::new));
+		Entity _entity14 = entity;
+		_entity14.getPersistentData().put("tank_preload", (CompoundTag) ItemStack.OPTIONAL_CODEC.encode(output, _entity14.registryAccess().createSerializationContext(NbtOps.INSTANCE), new CompoundTag()).result().orElseGet(CompoundTag::new));
 	}
 
 	private static String getBlockNBTString(LevelAccessor world, BlockPos pos, String tag) {

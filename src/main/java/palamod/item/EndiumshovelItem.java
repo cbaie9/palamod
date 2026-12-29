@@ -5,7 +5,6 @@ import palamod.procedures.ExcavatorprocessamethystProcedure;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,11 +14,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.BlockPos;
 
-public class EndiumshovelItem extends ShovelItem {
+public class EndiumshovelItem extends Item {
 	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4999, 36f, 0, 14, TagKey.create(Registries.ITEM, Identifier.parse("palamod:endium_shovel_repair_items")));
 
 	public EndiumshovelItem(Item.Properties properties) {
-		super(TOOL_MATERIAL, 4f, -3.5f, properties.fireResistant());
+		super(properties.shovel(TOOL_MATERIAL, 4f, -3.5f).fireResistant());
 	}
 
 	@Override

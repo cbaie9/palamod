@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:erable_stairs_recipe"
+        "recipes": "palamod:erable_stairs_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

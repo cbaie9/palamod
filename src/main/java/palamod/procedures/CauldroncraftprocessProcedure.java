@@ -66,10 +66,35 @@ public class CauldroncraftprocessProcedure {
 			PalamodMod.LOGGER.info(("drop        :" + itemstack));
 		}
 		if ((entity instanceof ServerPlayer || entity instanceof Player) && itemstack.is(ItemTags.create(Identifier.parse("palamod:cauldron_craft")))) {
+			int horizontalRadiusHemiBot = (int) 3 - 1;
+			int verticalRadiusHemiBot = (int) 3;
+			int yIterationsHemiBot = verticalRadiusHemiBot;
+			for (int i = -yIterationsHemiBot; i <= 0; i++) {
+				if (i == -verticalRadiusHemiBot) {
+					continue;
+				}
+				for (int xi = -horizontalRadiusHemiBot; xi <= horizontalRadiusHemiBot; xi++) {
+					for (int zi = -horizontalRadiusHemiBot; zi <= horizontalRadiusHemiBot; zi++) {
+						double distanceSq = (xi * xi) / (double) (horizontalRadiusHemiBot * horizontalRadiusHemiBot) + (i * i) / (double) (verticalRadiusHemiBot * verticalRadiusHemiBot)
+								+ (zi * zi) / (double) (horizontalRadiusHemiBot * horizontalRadiusHemiBot);
+						if (distanceSq <= 1.0) {
+							if (PalamodModBlocks.CAULDRON_CORE.get() == (world.getBlockState(BlockPos.containing(x + xi, y + i, z + zi))).getBlock()) {
+								x_core = x + xi;
+								y_core = y + i;
+								z_core = z + zi;
+								pass = getBlockNBTLogic(world, BlockPos.containing(x + xi, y + i, z_core), "cauldron_open");
+								if (world instanceof ServerLevel _serverLevelGR19 && _serverLevelGR19.getGameRules().get(PalamodModGameRules.PALAMODDEBUGLOG.get())) {
+									PalamodMod.LOGGER.info(("Core :  x : " + x_core + " y : " + y_core + " z : " + z_core));
+								}
+							}
+						}
+					}
+				}
+			}
 			if (pass) {
 				tank1_type = "None";
 				tank2_type = "None";
-				if (world instanceof ServerLevel _serverLevelGR13 && _serverLevelGR13.getGameRules().get(PalamodModGameRules.PALAMODDEBUGLOG.get())) {
+				if (world instanceof ServerLevel _serverLevelGR22 && _serverLevelGR22.getGameRules().get(PalamodModGameRules.PALAMODDEBUGLOG.get())) {
 					PalamodMod.LOGGER.info("core found");
 					PalamodMod.LOGGER.info(("core found" + itemstack + "\n" + "setup : " + getBlockNBTLogic(world, BlockPos.containing(x_core, y_core, z_core), "cauldron_open") + "\n"
 							+ itemstack.is(ItemTags.create(Identifier.parse("palamod:modded_flowers"))) + itemstack.is(ItemTags.create(Identifier.parse("palamod:vanilla_flowers")))));
@@ -78,19 +103,19 @@ public class CauldroncraftprocessProcedure {
 				if (itemstack.is(ItemTags.create(Identifier.parse("palamod:modded_flowers")))) {
 					if (world instanceof ServerLevel _level)
 						_level.getServer().getCommands().performPrefixedCommand(
-								new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+								new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 								"kill @e[type=minecraft:item,distance=..5]");
 					res = true;
 				} else if (itemstack.is(ItemTags.create(Identifier.parse("palamod:vanilla_flowers")))) {
 					if (world instanceof ServerLevel _level)
 						_level.getServer().getCommands().performPrefixedCommand(
-								new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+								new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 								"kill @e[type=minecraft:item,distance=..5]");
 					res = true;
 				} else if (Blocks.GLOWSTONE.asItem() == itemstack.getItem()) {
 					if (world instanceof ServerLevel _level)
 						_level.getServer().getCommands().performPrefixedCommand(
-								new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+								new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 								"kill @e[type=minecraft:item,distance=..5]");
 					res = true;
 				} else if (itemstack.getItem() == PalamodModItems.GLUEBALL_PATTERN.get()) {
@@ -127,7 +152,7 @@ public class CauldroncraftprocessProcedure {
 					}
 					jobs_alchi = GetleveljobsProcedure.execute(world, entity, "alchi");
 					PalamodMod.LOGGER.info(("jobs acr for player : " + entity.getDisplayName().getString() + ", level alchi : " + jobs_alchi));
-					if (!(world instanceof ServerLevel _serverLevelGR63 && _serverLevelGR63.getGameRules().get(PalamodModGameRules.LOCKEDCRAFT.get()))) {
+					if (!(world instanceof ServerLevel _serverLevelGR72 && _serverLevelGR72.getGameRules().get(PalamodModGameRules.LOCKEDCRAFT.get()))) {
 						jobs_alchi = 9999;
 					}
 					if (!("None").equals(tank1_type) || !("None").equals(tank2_type)) {
@@ -419,13 +444,13 @@ public class CauldroncraftprocessProcedure {
 					}
 				} else if (PalamodModBlocks.ENDIUM_FLOWER.get().asItem() == itemstack.getItem() || PalamodModBlocks.ENDIUM_FLOWER_ON.get().asItem() == itemstack.getItem()) {
 					jobs_alchi = GetleveljobsProcedure.execute(world, entity, "alchi");
-					if (!(world instanceof ServerLevel _serverLevelGR112 && _serverLevelGR112.getGameRules().get(PalamodModGameRules.LOCKEDCRAFT.get()))) {
+					if (!(world instanceof ServerLevel _serverLevelGR121 && _serverLevelGR121.getGameRules().get(PalamodModGameRules.LOCKEDCRAFT.get()))) {
 						jobs_alchi = 9999;
 					}
 					if (jobs_alchi >= 20) {
 						if (world instanceof ServerLevel _level)
 							_level.getServer().getCommands().performPrefixedCommand(
-									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 									"kill @e[type=minecraft:item,distance=..5]");
 						res = true;
 					}
@@ -438,7 +463,7 @@ public class CauldroncraftprocessProcedure {
 					PalamodMod.queueServerWork(3, () -> {
 						if (world instanceof ServerLevel _level)
 							_level.getServer().getCommands().performPrefixedCommand(
-									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 									"kill @e[type=minecraft:item,distance=..5]");
 						PalamodMod.queueServerWork(1, () -> {
 							CauldroncraftresultProcedure.execute(world, x, y, z, entity, itemstack, new ItemStack(PalamodModBlocks.NBT_BLOCK.get()));

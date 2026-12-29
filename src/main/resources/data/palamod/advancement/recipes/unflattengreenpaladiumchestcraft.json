@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:unflattengreenpaladiumchestcraft"
+        "recipes": "palamod:unflattengreenpaladiumchestcraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

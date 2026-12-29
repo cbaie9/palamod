@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "armor",
   "definition": {
     "enableHelmet": true,
@@ -84,6 +84,7 @@
     "knockbackResistance": 0.0,
     "equipSound": "item.armor.equip_leather",
     "repairItems": [],
-    "rarity": "COMMON"
+    "rarity": "COMMON",
+    "attributeModifiers": []
   }
 }

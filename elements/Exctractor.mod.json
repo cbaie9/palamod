@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "block",
   "definition": {
     "texture": "exctrator",
@@ -14,6 +14,7 @@
     "enablePitch": false,
     "emissiveRendering": false,
     "displayFluidOverlay": false,
+    "multipartModel": false,
     "states": [
       {
         "texture": "blank",
@@ -379,6 +380,7 @@
     "tickRandomly": false,
     "isReplaceable": false,
     "canProvidePower": false,
+    "forceRedstoneConductor": false,
     "emittedRedstonePower": {
       "fixedValue": 15.0
     },
@@ -401,8 +403,8 @@
     "jumpFactor": 1.0,
     "reactionToPushing": "DESTROY",
     "isNotColidable": false,
-    "isCustomSoundType": false,
     "soundOnStep": "STONE",
+    "isCustomSoundType": false,
     "breakSound": "",
     "fallSound": "",
     "hitSound": "",

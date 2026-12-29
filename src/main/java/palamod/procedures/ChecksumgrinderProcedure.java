@@ -1,10 +1,12 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerLevel;
 
 import java.io.IOException;
 import java.io.FileReader;
@@ -19,30 +21,83 @@ public class ChecksumgrinderProcedure {
 		boolean Grinder_valid = false;
 		File file = new File("");
 		com.google.gson.JsonObject main_obj = new com.google.gson.JsonObject();
-		file = new File((FMLPaths.GAMEDIR.get().toString() + "/saves/" + (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName())
-				+ "/serverconfig/"), File.separator + "palamod-configuration-custom.json");
+		file = new File((FMLPaths.GAMEDIR.get().toString() + "/saves/" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "/serverconfig/"), File.separator + "palamod-configuration-custom.json");
 		if (!file.exists()) {
 			try {
-				file.getParentFile().mkdirs();
+				File _fmParentDir = file.getAbsoluteFile().getParentFile();
+				if (_fmParentDir != null)
+					_fmParentDir.mkdirs();
 				file.createNewFile();
-			} catch (IOException exception) {
-				exception.printStackTrace();
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to create file " + file, e);
 			}
 		}
 		if (file.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_main_obj_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					main_obj = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					if (main_obj.get("Grinder-Custom").getAsBoolean()) {
-						if (0 < main_obj.get("Grinder-Capacity").getAsDouble() && 0 < main_obj.get("Grinder-loading_time1").getAsDouble() && 0 < main_obj.get("Grinder-loading_time2").getAsDouble()
-								&& 0 < main_obj.get("Grinder-loading_time3").getAsDouble()) {
+				}.read(file);
+				if (_fm_main_obj_read != null) {
+					main_obj = _fm_main_obj_read;
+					if (new Object() {
+						public boolean get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsBoolean();
+							} catch (Exception e) {
+								return false;
+							}
+						}
+					}.get(main_obj, "Grinder-Custom")) {
+						if (0 < new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-Capacity") && 0 < new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time1") && 0 < new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time2") && 0 < new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main_obj, "Grinder-loading_time3")) {
 							Grinder_valid = true;
 						} else {
 							Grinder_valid = false;
@@ -50,8 +105,6 @@ public class ChecksumgrinderProcedure {
 					} else {
 						valid = true;
 					}
-				} catch (IOException e) {
-					e.printStackTrace();
 				}
 			}
 		}

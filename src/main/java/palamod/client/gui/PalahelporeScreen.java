@@ -41,8 +41,8 @@ public class PalahelporeScreen extends AbstractContainerScreen<PalahelporeMenu> 
 	private static final Identifier IMAGE_8 = Identifier.parse("palamod:textures/screens/mid_gray_line.png");
 	private static final Identifier IMAGE_9 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
 
-	public PalahelporeScreen(PalahelporeMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 300, 220);
+	public PalahelporeScreen(PalahelporeMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 300, 220);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -63,6 +63,7 @@ public class PalahelporeScreen extends AbstractContainerScreen<PalahelporeMenu> 
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 300, 220, 300, 220);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 9, this.topPos + 155, 0, 0, 16, 16, 16, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 10, this.topPos + 77, 0, 0, 16, 16, 16, 16);

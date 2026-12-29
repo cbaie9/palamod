@@ -1,5 +1,7 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.entity.Entity;
@@ -15,13 +17,15 @@ public class OpenProcedure {
 		File money = new File("");
 		File jobs = new File("");
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
-		jobs = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/jobs/"), File.separator + (entity.getUUID().toString() + ".json"));
+		jobs = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/jobs/"), File.separator + (entity.getStringUUID() + ".json"));
 		if (!jobs.exists()) {
 			try {
-				jobs.getParentFile().mkdirs();
+				File _fmParentDir = jobs.getAbsoluteFile().getParentFile();
+				if (_fmParentDir != null)
+					_fmParentDir.mkdirs();
 				jobs.createNewFile();
-			} catch (IOException exception) {
-				exception.printStackTrace();
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to create file " + jobs, e);
 			}
 			main.addProperty("next_level_miner", 50);
 			main.addProperty("next_level_farmer", 480);
@@ -43,15 +47,10 @@ public class OpenProcedure {
 			main.addProperty("xpstreak_hunter", 0);
 			main.addProperty("xpstreak_time_alchi", 0);
 			main.addProperty("xpstreak_alchi", 0);
-			{
-				com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-				try {
-					FileWriter fileWriter = new FileWriter(jobs);
-					fileWriter.write(mainGSONBuilderVariable.toJson(main));
-					fileWriter.close();
-				} catch (IOException exception) {
-					exception.printStackTrace();
-				}
+			try (FileWriter _fmJsonWriter = new FileWriter(jobs, java.nio.charset.StandardCharsets.UTF_8)) {
+				_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to write JSON file " + jobs, e);
 			}
 		}
 	}

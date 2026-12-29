@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:spawnerupgradespeedcraft"
+        "recipes": "palamod:spawnerupgradespeedcraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

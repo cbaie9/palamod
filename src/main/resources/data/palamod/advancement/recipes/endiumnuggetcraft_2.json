@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:endiumnuggetcraft_2"
+        "recipes": "palamod:endiumnuggetcraft_2"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -5,6 +5,8 @@ import palamod.world.inventory.OnlinedetectorguiMenu;
 import palamod.procedures.OnlinedetectorsetupProcedure;
 import palamod.procedures.OnlinedetectorprocessProcedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.OnlinedetectoronBlockEntity;
 
 import net.minecraft.world.phys.BlockHitResult;
@@ -31,7 +33,7 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-public class OnlinedetectoronBlock extends Block implements EntityBlock {
+public class OnlinedetectoronBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public OnlinedetectoronBlock(BlockBehaviour.Properties properties) {
 		super(properties.strength(1.5f, 10f).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM));
 	}
@@ -47,7 +49,7 @@ public class OnlinedetectoronBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
+	protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
 		return true;
 	}
 
@@ -88,6 +90,11 @@ public class OnlinedetectoronBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return OnlinedetectorguiMenu.class;
 	}
 
 	@Override

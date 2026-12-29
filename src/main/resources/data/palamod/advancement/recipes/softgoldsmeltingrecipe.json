@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:soft_gold_smelting_recipe"
+        "recipes": "palamod:soft_gold_smelting_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

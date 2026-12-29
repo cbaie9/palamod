@@ -33,8 +33,8 @@ public class OnlinedetectorguiScreen extends AbstractContainerScreen<Onlinedetec
 	private Button button_detect;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/onlinedetectorgui.png");
 
-	public OnlinedetectorguiScreen(OnlinedetectorguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 150, 60);
+	public OnlinedetectorguiScreen(OnlinedetectorguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 150, 60);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -60,6 +60,7 @@ public class OnlinedetectorguiScreen extends AbstractContainerScreen<Onlinedetec
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 150, 60, 150, 60);
 	}
 
@@ -92,7 +93,7 @@ public class OnlinedetectorguiScreen extends AbstractContainerScreen<Onlinedetec
 	@Override
 	public void init() {
 		super.init();
-		player_name = new EditBox(this.font, this.leftPos + 5, this.topPos + 17, 135, 18, Component.translatable("gui.palamod.onlinedetectorgui.player_name"));
+		player_name = new EditBox(this.font, this.leftPos + 4, this.topPos + 16, 137, 20, Component.translatable("gui.palamod.onlinedetectorgui.player_name"));
 		player_name.setMaxLength(8192);
 		player_name.setResponder(content -> {
 			if (!menuStateUpdateActive)

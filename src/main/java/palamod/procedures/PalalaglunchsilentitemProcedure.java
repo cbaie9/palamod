@@ -18,7 +18,7 @@ public class PalalaglunchsilentitemProcedure {
 		if (world instanceof ServerLevel _level && _level.getServer() != null) {
 			Optional<CommandFunction<CommandSourceStack>> _fopt = _level.getServer().getFunctions().get(Identifier.parse("palamod:palalag_item"));
 			if (_fopt.isPresent())
-				_level.getServer().getFunctions().execute(_fopt.get(), new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null));
+				_level.getServer().getFunctions().execute(_fopt.get(), new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()));
 		}
 	}
 }

@@ -37,35 +37,45 @@ public class NewadminshopsellProcedure {
 		fac_v = StockedbaseadminshopsellProcedure.execute(item);
 		n = Math.round(Math.abs(parseDouble((entity instanceof Player _entity0 && _entity0.containerMenu instanceof PalamodModMenus.MenuAccessor _menu0) ? _menu0.getMenuState(0, "number_buy", "") : "")));
 		main = new Object() {
-			public com.google.gson.JsonObject parse(String rawJson) {
+			public com.google.gson.JsonObject parse(String _rawJson) {
 				try {
-					return new com.google.gson.Gson().fromJson(rawJson, com.google.gson.JsonObject.class);
+					com.google.gson.JsonObject _json = new com.google.gson.Gson().fromJson(_rawJson, com.google.gson.JsonObject.class);
+					if (_json != null)
+						return _json;
 				} catch (Exception e) {
-					PalamodMod.LOGGER.error(e);
-					return new com.google.gson.Gson().fromJson("{}", com.google.gson.JsonObject.class);
+					PalamodMod.LOGGER.error("Failed to parse JSON", e);
 				}
+				return new com.google.gson.JsonObject();
 			}
 		}.parse("{}");
-		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getUUID().toString() + ".json"));
+		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
 		{
-			try {
-				BufferedReader bufferedReader = new BufferedReader(new FileReader(money));
-				StringBuilder jsonstringbuilder = new StringBuilder();
-				String line;
-				while ((line = bufferedReader.readLine()) != null) {
-					jsonstringbuilder.append(line);
+			com.google.gson.JsonObject _fm_main_read = new Object() {
+				public com.google.gson.JsonObject read(File _file) {
+					try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+						com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+						if (_element.isJsonObject())
+							return _element.getAsJsonObject();
+						if (_element.isJsonNull())
+							return new com.google.gson.JsonObject();
+						PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+					} catch (IOException | RuntimeException e) {
+						PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+					}
+					return null;
 				}
-				bufferedReader.close();
-				main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
+			}.read(money);
+			if (_fm_main_read != null) {
+				main = _fm_main_read;
 				if (n == 0) {
 					if (entity instanceof Player _player)
 						_player.closeContainer();
 					if (entity instanceof ServerPlayer _player)
 						_player.sendSystemMessage(Component.literal((Component.translatable("palamod.adminshop_sell_1").getString())), false);
 				}
-				if (entity.getCapability(Capabilities.Item.ENTITY, null) instanceof ResourceHandler<ItemResource> _resourceHandler) {
-					for (int _idx = 0; _idx < _resourceHandler.size(); _idx++) {
-						ItemStack itemstackiterator = ItemUtil.getStack(_resourceHandler, _idx);
+				if (entity.getCapability(Capabilities.Item.ENTITY, null) instanceof ResourceHandler<ItemResource> _resourceHandlerIter) {
+					for (int _idx = 0; _idx < _resourceHandlerIter.size(); _idx++) {
+						ItemStack itemstackiterator = ItemUtil.getStack(_resourceHandlerIter, _idx);
 						if (itemstackiterator.getItem() == item.getItem()) {
 							n2 = n2 + itemstackiterator.getCount();
 						}
@@ -74,16 +84,32 @@ public class NewadminshopsellProcedure {
 				if (((entity instanceof Player _entity13 && _entity13.containerMenu instanceof PalamodModMenus.MenuAccessor _menu13) ? _menu13.getMenuState(0, "number_buy", "") : "").toLowerCase().contains("max")) {
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = item;
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), (int) n2, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, (int) n2, _player.inventoryMenu.getCraftSlots());
 					}
-					main.addProperty("money", (main.get("money").getAsDouble() + n2 * fac_v));
+					main.addProperty("money", (new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "money") + n2 * fac_v));
 					if (entity instanceof ServerPlayer _player)
 						_player.sendSystemMessage(Component.literal((Component.translatable("palamod.adminshop_sell_2").getString() + " " + n2 + " " + Component.translatable("palamod.adminshop_sell_3").getString())), false);
 				} else if (n <= n2) {
-					main.addProperty("money", (main.get("money").getAsDouble() + n * fac_v));
+					main.addProperty("money", (new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "money") + n * fac_v));
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = item;
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), (int) n, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, (int) n, _player.inventoryMenu.getCraftSlots());
 					}
 					if (entity instanceof ServerPlayer _player)
 						_player.sendSystemMessage(Component.literal((Component.translatable("palamod.adminshop_sell_2").getString() + " " + n + " " + Component.translatable("palamod.adminshop_sell_3").getString())), false);
@@ -93,19 +119,12 @@ public class NewadminshopsellProcedure {
 					if (entity instanceof ServerPlayer _player)
 						_player.sendSystemMessage(Component.literal((Component.translatable("palamod.adminshop_sell_4").getString())), false);
 				}
-			} catch (IOException e) {
-				e.printStackTrace();
 			}
 		}
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(money);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(money, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + money, e);
 		}
 	}
 

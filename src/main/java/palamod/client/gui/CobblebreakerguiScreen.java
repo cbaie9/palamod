@@ -35,8 +35,8 @@ public class CobblebreakerguiScreen extends AbstractContainerScreen<Cobblebreake
 	private static final Identifier IMAGE_8 = Identifier.parse("palamod:textures/screens/upgrade_cobblebreaker.png");
 	private static final Identifier SPRITE_0 = Identifier.parse("palamod:textures/screens/arrow_down_sprite16.png");
 
-	public CobblebreakerguiScreen(CobblebreakerguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 180);
+	public CobblebreakerguiScreen(CobblebreakerguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 180);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -57,6 +57,7 @@ public class CobblebreakerguiScreen extends AbstractContainerScreen<Cobblebreake
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 176, 180, 176, 180);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 18, this.topPos + 53, 0, 0, 16, 16, 16, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 39, this.topPos + 53, 0, 0, 16, 16, 16, 16);

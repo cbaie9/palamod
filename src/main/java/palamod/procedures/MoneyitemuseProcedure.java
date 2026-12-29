@@ -3,6 +3,8 @@ package palamod.procedures;
 import palamod.init.PalamodModItems;
 import palamod.init.PalamodModGameRules;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -49,7 +51,7 @@ public class MoneyitemuseProcedure {
 		com.google.gson.JsonObject main_money = new com.google.gson.JsonObject();
 		File money = new File("");
 		if (!(world instanceof ServerLevel _serverLevelGR0 && _serverLevelGR0.getGameRules().get(PalamodModGameRules.DISABLEJOBSGAMERULE.get()))) {
-			money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getUUID().toString() + ".json"));
+			money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
 			if (money.exists()) {
 				if (PalamodModItems.MONEY_ITEM.get() == itemstack.getItem() || PalamodModItems.MONEY_1K.get() == itemstack.getItem()) {
 					if (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBooleanOr("Is_pname", false)) {
@@ -57,33 +59,42 @@ public class MoneyitemuseProcedure {
 							if (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBooleanOr("destri_money", false)) {
 								if (entity instanceof Player _player) {
 									ItemStack _stktoremove = itemstack;
-									_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+									_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 								}
 							}
 							{
-								try {
-									BufferedReader bufferedReader = new BufferedReader(new FileReader(money));
-									StringBuilder jsonstringbuilder = new StringBuilder();
-									String line;
-									while ((line = bufferedReader.readLine()) != null) {
-										jsonstringbuilder.append(line);
+								com.google.gson.JsonObject _fm_main_money_read = new Object() {
+									public com.google.gson.JsonObject read(File _file) {
+										try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+											com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+											if (_element.isJsonObject())
+												return _element.getAsJsonObject();
+											if (_element.isJsonNull())
+												return new com.google.gson.JsonObject();
+											PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+										} catch (IOException | RuntimeException e) {
+											PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+										}
+										return null;
 									}
-									bufferedReader.close();
-									main_money = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-									main_money.addProperty("money", (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("Money_amount", 0) + main_money.get("money").getAsDouble()));
-								} catch (IOException e) {
-									e.printStackTrace();
+								}.read(money);
+								if (_fm_main_money_read != null) {
+									main_money = _fm_main_money_read;
+									main_money.addProperty("money", (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("Money_amount", 0) + new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(main_money, "money")));
 								}
 							}
-							{
-								com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-								try {
-									FileWriter fileWriter = new FileWriter(money);
-									fileWriter.write(mainGSONBuilderVariable.toJson(main_money));
-									fileWriter.close();
-								} catch (IOException exception) {
-									exception.printStackTrace();
-								}
+							try (FileWriter _fmJsonWriter = new FileWriter(money, java.nio.charset.StandardCharsets.UTF_8)) {
+								_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_money));
+							} catch (IOException e) {
+								PalamodMod.LOGGER.error("Failed to write JSON file " + money, e);
 							}
 						} else {
 							if (entity instanceof ServerPlayer _player)
@@ -93,33 +104,42 @@ public class MoneyitemuseProcedure {
 						if (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBooleanOr("destri_money", false)) {
 							if (world instanceof ServerLevel _level)
 								_level.getServer().getCommands().performPrefixedCommand(
-										new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+										new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 										"kill @e[limit=1,sort=nearest,distance=1..5,type=item]");
 						}
 						{
-							try {
-								BufferedReader bufferedReader = new BufferedReader(new FileReader(money));
-								StringBuilder jsonstringbuilder = new StringBuilder();
-								String line;
-								while ((line = bufferedReader.readLine()) != null) {
-									jsonstringbuilder.append(line);
+							com.google.gson.JsonObject _fm_main_money_read = new Object() {
+								public com.google.gson.JsonObject read(File _file) {
+									try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+										com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+										if (_element.isJsonObject())
+											return _element.getAsJsonObject();
+										if (_element.isJsonNull())
+											return new com.google.gson.JsonObject();
+										PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+									} catch (IOException | RuntimeException e) {
+										PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+									}
+									return null;
 								}
-								bufferedReader.close();
-								main_money = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-								main_money.addProperty("money", (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("Money_amount", 0) + main_money.get("money").getAsDouble()));
-							} catch (IOException e) {
-								e.printStackTrace();
+							}.read(money);
+							if (_fm_main_money_read != null) {
+								main_money = _fm_main_money_read;
+								main_money.addProperty("money", (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("Money_amount", 0) + new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main_money, "money")));
 							}
 						}
-						{
-							com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-							try {
-								FileWriter fileWriter = new FileWriter(money);
-								fileWriter.write(mainGSONBuilderVariable.toJson(main_money));
-								fileWriter.close();
-							} catch (IOException exception) {
-								exception.printStackTrace();
-							}
+						try (FileWriter _fmJsonWriter = new FileWriter(money, java.nio.charset.StandardCharsets.UTF_8)) {
+							_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_money));
+						} catch (IOException e) {
+							PalamodMod.LOGGER.error("Failed to write JSON file " + money, e);
 						}
 					}
 				}

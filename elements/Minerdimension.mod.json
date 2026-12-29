@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "dimension",
   "definition": {
     "biomesInDimension": [
@@ -28,6 +28,8 @@
     "fixedTimeValue": 100,
     "coordinateScale": 1.0,
     "infiniburnTag": "minecraft:infiniburn_overworld",
+    "enableCustomSkyboxTextures": false,
+    "enableCustomSunMoonTextures": false,
     "bedWorks": false,
     "hasSkyLight": true,
     "imitateOverworldBehaviour": false,

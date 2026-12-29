@@ -40,7 +40,7 @@ public abstract class EndiumArmorItem extends Item {
 
 	public static class Helmet extends EndiumArmorItem {
 		public Helmet(Item.Properties properties) {
-			super(properties.fireResistant().humanoidArmor(ARMOR_MATERIAL, ArmorType.HELMET));
+			super(properties.humanoidArmor(ARMOR_MATERIAL, ArmorType.HELMET).fireResistant());
 		}
 
 		@Override
@@ -66,7 +66,7 @@ public abstract class EndiumArmorItem extends Item {
 
 	public static class Chestplate extends EndiumArmorItem {
 		public Chestplate(Item.Properties properties) {
-			super(properties.fireResistant().humanoidArmor(ARMOR_MATERIAL, ArmorType.CHESTPLATE));
+			super(properties.humanoidArmor(ARMOR_MATERIAL, ArmorType.CHESTPLATE).fireResistant());
 		}
 
 		@Override
@@ -92,7 +92,7 @@ public abstract class EndiumArmorItem extends Item {
 
 	public static class Leggings extends EndiumArmorItem {
 		public Leggings(Item.Properties properties) {
-			super(properties.fireResistant().humanoidArmor(ARMOR_MATERIAL, ArmorType.LEGGINGS));
+			super(properties.humanoidArmor(ARMOR_MATERIAL, ArmorType.LEGGINGS).fireResistant());
 		}
 
 		@Override
@@ -118,7 +118,7 @@ public abstract class EndiumArmorItem extends Item {
 
 	public static class Boots extends EndiumArmorItem {
 		public Boots(Item.Properties properties) {
-			super(properties.fireResistant().humanoidArmor(ARMOR_MATERIAL, ArmorType.BOOTS));
+			super(properties.humanoidArmor(ARMOR_MATERIAL, ArmorType.BOOTS).fireResistant());
 		}
 
 		@Override

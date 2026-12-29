@@ -35,6 +35,7 @@ public class PalamodModGameRules {
 	public static DeferredHolder<GameRule<?>, GameRule<Boolean>> JOBS_LEVEL_BASE = registerBoolean("jobs_level_base", GameRuleCategory.PLAYER, false);
 	public static DeferredHolder<GameRule<?>, GameRule<Integer>> BASE_JOB_LEVEL_MULTIPLIER = registerInteger("base_job_level_multiplier", GameRuleCategory.PLAYER, 1000);
 	public static DeferredHolder<GameRule<?>, GameRule<Integer>> DEFAULT_FIGHTING_TIME = registerInteger("default_fighting_time", GameRuleCategory.PLAYER, 400);
+	public static DeferredHolder<GameRule<?>, GameRule<Boolean>> PALAMODDEBUGLOGS = registerBoolean("palamoddebuglogs", GameRuleCategory.UPDATES, false);
 
 	private static DeferredHolder<GameRule<?>, GameRule<Boolean>> registerBoolean(String registryname, GameRuleCategory category, boolean value) {
 		return REGISTRY.register(registryname, () -> new GameRule<>(category, GameRuleType.BOOL, BoolArgumentType.bool(), GameRuleTypeVisitor::visitBoolean, Codec.BOOL, b -> b ? 1 : 0, value, FeatureFlagSet.of()));

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:shovelpaterncraft"
+        "recipes": "palamod:shovelpaterncraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

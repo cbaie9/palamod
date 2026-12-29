@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:jacaranda_slab_recipe"
+        "recipes": "palamod:jacaranda_slab_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "block",
   "definition": {
     "texture": "dead_wood",
@@ -14,6 +14,7 @@
     "enablePitch": false,
     "emissiveRendering": false,
     "displayFluidOverlay": false,
+    "multipartModel": false,
     "states": [],
     "animations": [],
     "itemTexture": "",
@@ -70,6 +71,7 @@
     "tickRandomly": false,
     "isReplaceable": false,
     "canProvidePower": false,
+    "forceRedstoneConductor": false,
     "emittedRedstonePower": {
       "fixedValue": 15.0
     },
@@ -88,8 +90,8 @@
     "jumpFactor": 1.0,
     "reactionToPushing": "NORMAL",
     "isNotColidable": false,
-    "isCustomSoundType": false,
     "soundOnStep": "WOOD",
+    "isCustomSoundType": false,
     "breakSound": "",
     "fallSound": "",
     "hitSound": "",

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:flattenamethystchest"
+        "recipes": "palamod:flattenamethystchest"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

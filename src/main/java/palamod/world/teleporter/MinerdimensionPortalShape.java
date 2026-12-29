@@ -9,7 +9,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.BlockGetter;
@@ -31,7 +30,7 @@ public class MinerdimensionPortalShape {
 	public static final int MAX_WIDTH = 21;
 	private static final int MIN_HEIGHT = 3;
 	public static final int MAX_HEIGHT = 21;
-	private static final BlockBehaviour.StatePredicate FRAME = (state, level, pos) -> state.is(PalamodModBlocks.WITHERED_OBSIDIAN_13.get());
+	public static final Predicate<BlockState> FRAME = state -> state.is(PalamodModBlocks.WITHERED_OBSIDIAN_13.get());
 	private static final float SAFE_TRAVEL_MAX_ENTITY_XY = 4.0F;
 	private static final double SAFE_TRAVEL_MAX_VERTICAL_DELTA = 1.0;
 	private final Direction.Axis axis;
@@ -58,10 +57,9 @@ public class MinerdimensionPortalShape {
 		Optional<MinerdimensionPortalShape> firstAxis = Optional.of(findAnyShape(level, pos, preferredAxis)).filter(isValid);
 		if (firstAxis.isPresent()) {
 			return firstAxis;
-		} else {
-			Direction.Axis otherAxis = preferredAxis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-			return Optional.of(findAnyShape(level, pos, otherAxis)).filter(isValid);
 		}
+		Direction.Axis otherAxis = preferredAxis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+		return Optional.of(findAnyShape(level, pos, otherAxis)).filter(isValid);
 	}
 
 	public static MinerdimensionPortalShape findAnyShape(BlockGetter level, BlockPos pos, Direction.Axis axis) {
@@ -69,16 +67,14 @@ public class MinerdimensionPortalShape {
 		BlockPos bottomLeft = calculateBottomLeft(level, rightDir, pos);
 		if (bottomLeft == null) {
 			return new MinerdimensionPortalShape(axis, 0, rightDir, pos, 0, 0);
-		} else {
-			int width = calculateWidth(level, bottomLeft, rightDir);
-			if (width == 0) {
-				return new MinerdimensionPortalShape(axis, 0, rightDir, bottomLeft, 0, 0);
-			} else {
-				MutableInt portalBlockCountOutput = new MutableInt();
-				int height = calculateHeight(level, bottomLeft, rightDir, width, portalBlockCountOutput);
-				return new MinerdimensionPortalShape(axis, portalBlockCountOutput.intValue(), rightDir, bottomLeft, width, height);
-			}
 		}
+		int width = calculateWidth(level, bottomLeft, rightDir);
+		if (width == 0) {
+			return new MinerdimensionPortalShape(axis, 0, rightDir, bottomLeft, 0, 0);
+		}
+		MutableInt portalBlockCountOutput = new MutableInt();
+		int height = calculateHeight(level, bottomLeft, rightDir, width, portalBlockCountOutput);
+		return new MinerdimensionPortalShape(axis, portalBlockCountOutput.intValue(), rightDir, bottomLeft, width, height);
 	}
 
 	private static @Nullable BlockPos calculateBottomLeft(BlockGetter level, Direction rightDir, BlockPos pos) {
@@ -102,13 +98,13 @@ public class MinerdimensionPortalShape {
 			blockPos.set(pos).move(direction, width);
 			BlockState blockState = level.getBlockState(blockPos);
 			if (!isEmpty(blockState)) {
-				if (FRAME.test(blockState, level, blockPos)) {
+				if (FRAME.test(blockState)) {
 					return width;
 				}
 				break;
 			}
 			BlockState belowState = level.getBlockState(blockPos.move(Direction.DOWN));
-			if (!FRAME.test(belowState, level, blockPos)) {
+			if (!FRAME.test(belowState)) {
 				break;
 			}
 		}
@@ -124,7 +120,7 @@ public class MinerdimensionPortalShape {
 	private static boolean hasTopFrame(BlockGetter level, BlockPos bottomLeft, Direction rightDir, BlockPos.MutableBlockPos pos, int width, int height) {
 		for (int i = 0; i < width; i++) {
 			BlockPos.MutableBlockPos framePos = pos.set(bottomLeft).move(Direction.UP, height).move(rightDir, i);
-			if (!FRAME.test(level.getBlockState(framePos), level, framePos)) {
+			if (!FRAME.test(level.getBlockState(framePos))) {
 				return false;
 			}
 		}
@@ -134,11 +130,11 @@ public class MinerdimensionPortalShape {
 	private static int getDistanceUntilTop(BlockGetter level, BlockPos bottomLeft, Direction rightDir, BlockPos.MutableBlockPos pos, int width, MutableInt portalBlockCount) {
 		for (int height = 0; height < 21; height++) {
 			pos.set(bottomLeft).move(Direction.UP, height).move(rightDir, -1);
-			if (!FRAME.test(level.getBlockState(pos), level, pos)) {
+			if (!FRAME.test(level.getBlockState(pos))) {
 				return height;
 			}
 			pos.set(bottomLeft).move(Direction.UP, height).move(rightDir, width);
-			if (!FRAME.test(level.getBlockState(pos), level, pos)) {
+			if (!FRAME.test(level.getBlockState(pos))) {
 				return height;
 			}
 			for (int i = 0; i < width; i++) {

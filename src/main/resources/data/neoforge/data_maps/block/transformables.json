@@ -1,0 +1,50 @@
+{
+  "values": {
+    "palamod:dead_log": {
+      "transformer": "minecraft:axe",
+      "transform_data": {
+        "block_state_provider": {
+          "type": "minecraft:rule_based",
+          "rules": [
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "palamod:dead_log"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "palamod:stripped_dead_log"
+                }
+              }
+            }
+          ]
+        },
+        "sound": "minecraft:item.axe.strip"
+      }
+    },
+    "palamod:dead_wood": {
+      "transformer": "minecraft:axe",
+      "transform_data": {
+        "block_state_provider": {
+          "type": "minecraft:rule_based",
+          "rules": [
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "palamod:dead_wood"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "palamod:stripped_dead_wood"
+                }
+              }
+            }
+          ]
+        },
+        "sound": "minecraft:item.axe.strip"
+      }
+    }
+  }
+}

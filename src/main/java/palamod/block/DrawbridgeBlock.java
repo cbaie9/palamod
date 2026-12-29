@@ -5,6 +5,7 @@ import palamod.world.inventory.DrawbrigeguiMenu;
 import palamod.procedures.DrawbridgereplaceprocessProcedure;
 import palamod.procedures.DrawbridgeprocessProcedure;
 
+import palamod.init.PalamodModMenus;
 import palamod.init.PalamodModBlocks;
 
 import palamod.block.entity.DrawbridgeBlockEntity;
@@ -49,7 +50,7 @@ import java.util.function.Consumer;
 
 import io.netty.buffer.Unpooled;
 
-public class DrawbridgeBlock extends Block implements EntityBlock {
+public class DrawbridgeBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public DrawbridgeBlock(BlockBehaviour.Properties properties) {
@@ -80,7 +81,7 @@ public class DrawbridgeBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
+	protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
 		return true;
 	}
 
@@ -117,6 +118,11 @@ public class DrawbridgeBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return DrawbrigeguiMenu.class;
 	}
 
 	@Override

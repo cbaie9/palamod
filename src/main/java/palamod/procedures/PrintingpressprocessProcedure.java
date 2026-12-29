@@ -24,6 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.Container;
+import net.minecraft.util.Prediction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
@@ -241,7 +242,7 @@ public class PrintingpressprocessProcedure {
 						if (entity instanceof Player _player) {
 							ItemStack _setstack = output_item.copy();
 							_setstack.setCount(1);
-							_player.getInventory().placeItemBackInInventory(_setstack);
+							_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 						}
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));

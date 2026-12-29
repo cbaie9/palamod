@@ -23,8 +23,8 @@ public class NotyetguiScreen extends AbstractContainerScreen<NotyetguiMenu> impl
 	private boolean menuStateUpdateActive = false;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/notyetgui.png");
 
-	public NotyetguiScreen(NotyetguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 210, 50);
+	public NotyetguiScreen(NotyetguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 210, 50);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -45,6 +45,7 @@ public class NotyetguiScreen extends AbstractContainerScreen<NotyetguiMenu> impl
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 210, 50, 210, 50);
 	}
 

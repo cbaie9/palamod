@@ -52,7 +52,7 @@ public class MinerdimensionPortalBlock extends NetherPortalBlock {
 	}
 
 	public MinerdimensionPortalBlock(BlockBehaviour.Properties properties) {
-		super(properties.noCollision().randomTicks().pushReaction(PushReaction.BLOCK).strength(-1.0F).sound(SoundType.GLASS).lightLevel(s -> 7).noLootTable());
+		super(properties.noCollision().randomTicks().pushReaction(PushReaction.IMMOVEABLE).strength(-1.0F).sound(SoundType.GLASS).lightLevel(state -> 7).noLootTable());
 	}
 
 	private MinerdimensionTeleporter getTeleporter(ServerLevel level) {
@@ -78,13 +78,12 @@ public class MinerdimensionPortalBlock extends NetherPortalBlock {
 		ServerLevel newLevel = currentLevel.getServer().getLevel(newDimension);
 		if (newLevel == null) {
 			return null;
-		} else {
-			boolean toNether = newLevel.dimension() == ResourceKey.create(Registries.DIMENSION, Identifier.parse("palamod:minerdimension"));
-			WorldBorder newWorldBorder = newLevel.getWorldBorder();
-			double teleportationScale = DimensionType.getTeleportationScale(currentLevel.dimensionType(), newLevel.dimensionType());
-			BlockPos approximateExitPos = newWorldBorder.clampToBounds(entity.getX() * teleportationScale, entity.getY(), entity.getZ() * teleportationScale);
-			return this.getExitPortal(newLevel, entity, portalEntryPos, approximateExitPos, toNether, newWorldBorder);
 		}
+		boolean toNether = newLevel.dimension() == ResourceKey.create(Registries.DIMENSION, Identifier.parse("palamod:minerdimension"));
+		WorldBorder newWorldBorder = newLevel.getWorldBorder();
+		double teleportationScale = DimensionType.getTeleportationScale(currentLevel.dimensionType(), newLevel.dimensionType());
+		BlockPos approximateExitPos = newWorldBorder.clampToBounds(entity.getX() * teleportationScale, entity.getY(), entity.getZ() * teleportationScale);
+		return this.getExitPortal(newLevel, entity, portalEntryPos, approximateExitPos, toNether, newWorldBorder);
 	}
 
 	@Nullable
@@ -98,6 +97,9 @@ public class MinerdimensionPortalBlock extends NetherPortalBlock {
 			exitPortal = BlockUtil.getLargestRectangleAround(pos, portalState.getValue(BlockStateProperties.HORIZONTAL_AXIS), 21, Direction.Axis.Y, 21, blockPos -> newLevel.getBlockState(blockPos) == portalState);
 			post = TeleportTransition.PLAY_PORTAL_SOUND.then(e -> e.placePortalTicket(pos));
 		} else {
+			if (entity.isSpectator()) {
+				return null;
+			}
 			Direction.Axis sourcePortalAxis = entity.level().getBlockState(portalEntryPos).getOptionalValue(AXIS).orElse(Direction.Axis.X);
 			Optional<BlockUtil.FoundRectangle> createdExit = getTeleporter(newLevel).createPortal(approximateExitPos, sourcePortalAxis);
 			if (createdExit.isEmpty()) {

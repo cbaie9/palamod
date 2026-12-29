@@ -28,8 +28,8 @@ public class PaladiumchestguiScreen extends AbstractContainerScreen<Paladiumches
 	private static final Identifier IMAGE_4 = Identifier.parse("palamod:textures/screens/ring_gui.png");
 	private static final Identifier IMAGE_5 = Identifier.parse("palamod:textures/screens/ring_gui.png");
 
-	public PaladiumchestguiScreen(PaladiumchestguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 306, 225);
+	public PaladiumchestguiScreen(PaladiumchestguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 306, 225);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -50,6 +50,7 @@ public class PaladiumchestguiScreen extends AbstractContainerScreen<Paladiumches
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 306, 225, 306, 225);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 284, this.topPos + 112, 0, 0, 16, 16, 16, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 252, this.topPos + 181, 0, 0, 16, 16, 16, 16);

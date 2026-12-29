@@ -62,8 +62,8 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 	private static final Identifier SPRITE_3 = Identifier.parse("palamod:textures/screens/pgbar_endium_v1.2.png");
 	private static final Identifier SPRITE_4 = Identifier.parse("palamod:textures/screens/flamme_crusher_sprite.png");
 
-	public CrusherguiScreen(CrusherguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 335, 205);
+	public CrusherguiScreen(CrusherguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 335, 205);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -102,6 +102,7 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 335, 205, 335, 205);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 177, this.topPos + 140, 0, 0, 16, 16, 16, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 177, this.topPos + 158, 0, 0, 16, 16, 16, 16);
@@ -176,10 +177,7 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 		}) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-				int x = CrusherguiScreen.this.x;
-				int y = CrusherguiScreen.this.y;
-				if (CrushershowlunchertitaneProcedure.execute(world, x, y, z))
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
 			}
 		};
 		this.addRenderableWidget(imagebutton_button_white3);
@@ -193,10 +191,7 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 		}) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-				int x = CrusherguiScreen.this.x;
-				int y = CrusherguiScreen.this.y;
-				if (CrushershowluncherendiumProcedure.execute(world, x, y, z))
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
 			}
 		};
 		this.addRenderableWidget(imagebutton_button_white4);
@@ -210,10 +205,7 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 		}) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-				int x = CrusherguiScreen.this.x;
-				int y = CrusherguiScreen.this.y;
-				if (CrushershowluncheramethystProcedure.execute(world, x, y, z))
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
 			}
 		};
 		this.addRenderableWidget(imagebutton_button_white5);
@@ -227,10 +219,7 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 		}) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-				int x = CrusherguiScreen.this.x;
-				int y = CrusherguiScreen.this.y;
-				if (CrushershowluncherpaladiumProcedure.execute(world, x, y, z))
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
 			}
 		};
 		this.addRenderableWidget(imagebutton_button_white6);
@@ -274,12 +263,19 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 		}) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-				int x = CrusherguiScreen.this.x;
-				int y = CrusherguiScreen.this.y;
-				if (IscrushercrusherpromodefalseProcedure.execute(world, x, y, z))
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
 			}
 		};
 		this.addRenderableWidget(imagebutton_book_button);
+	}
+
+	@Override
+	protected void containerTick() {
+		super.containerTick();
+		this.imagebutton_button_white3.visible = CrushershowlunchertitaneProcedure.execute(world, x, y, z);
+		this.imagebutton_button_white4.visible = CrushershowluncherendiumProcedure.execute(world, x, y, z);
+		this.imagebutton_button_white5.visible = CrushershowluncheramethystProcedure.execute(world, x, y, z);
+		this.imagebutton_button_white6.visible = CrushershowluncherpaladiumProcedure.execute(world, x, y, z);
+		this.imagebutton_book_button.visible = IscrushercrusherpromodefalseProcedure.execute(world, x, y, z);
 	}
 }

@@ -23,8 +23,8 @@ public class AnalyserloadingScreen extends AbstractContainerScreen<Analyserloadi
 	private boolean menuStateUpdateActive = false;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/analyserloading.png");
 
-	public AnalyserloadingScreen(AnalyserloadingMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 150, 100);
+	public AnalyserloadingScreen(AnalyserloadingMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 150, 100);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -45,6 +45,7 @@ public class AnalyserloadingScreen extends AbstractContainerScreen<Analyserloadi
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 150, 100, 150, 100);
 	}
 

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:dead_button_recipe"
+        "recipes": "palamod:dead_button_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

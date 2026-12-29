@@ -30,8 +30,8 @@ public class PaladumfurnaceScreen extends AbstractContainerScreen<Paladumfurnace
 	private static final Identifier SPRITE_0 = Identifier.parse("palamod:textures/screens/fire_furnace.png");
 	private static final Identifier SPRITE_1 = Identifier.parse("palamod:textures/screens/arrow_right_furnace_sprite.png");
 
-	public PaladumfurnaceScreen(PaladumfurnaceMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 180, 166);
+	public PaladumfurnaceScreen(PaladumfurnaceMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 180, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -52,6 +52,7 @@ public class PaladumfurnaceScreen extends AbstractContainerScreen<Paladumfurnace
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 180, 166, 180, 166);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 14, this.topPos + 41, 0, 0, 16, 16, 16, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, this.leftPos + 60, this.topPos + 41, Mth.clamp((int) ReturnfuelspritepaladiumfurnaceProcedure.execute(world, x, y, z) * 16, 0, 224), 0, 16, 16, 240, 16);

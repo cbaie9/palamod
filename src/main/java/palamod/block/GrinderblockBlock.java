@@ -1,8 +1,12 @@
 package palamod.block;
 
+import palamod.world.inventory.GrinderguiMenu;
+
 import palamod.procedures.GrinderopenProcedure;
 import palamod.procedures.Grinder_resetProcedure;
 import palamod.procedures.Gcodev6Procedure;
+
+import palamod.init.PalamodModMenus;
 
 import palamod.block.entity.GrinderblockBlockEntity;
 
@@ -33,7 +37,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-public class GrinderblockBlock extends Block implements EntityBlock {
+public class GrinderblockBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public GrinderblockBlock(BlockBehaviour.Properties properties) {
@@ -108,6 +112,11 @@ public class GrinderblockBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return GrinderguiMenu.class;
 	}
 
 	@Override

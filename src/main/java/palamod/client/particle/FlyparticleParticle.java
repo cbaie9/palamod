@@ -37,6 +37,7 @@ public class FlyparticleParticle extends SingleQuadParticle {
 		this.xd = vx * 1;
 		this.yd = vy * 1;
 		this.zd = vz * 1;
+		this.setSprite(spriteSet.get(this.random));
 	}
 
 	@Override

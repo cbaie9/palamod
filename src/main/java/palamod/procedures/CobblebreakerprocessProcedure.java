@@ -60,7 +60,7 @@ public class CobblebreakerprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 				}

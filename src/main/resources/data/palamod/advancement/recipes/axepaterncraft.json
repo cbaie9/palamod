@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:axe_patern_craft"
+        "recipes": "palamod:axe_patern_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

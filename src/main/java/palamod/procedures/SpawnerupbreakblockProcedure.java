@@ -132,7 +132,7 @@ public class SpawnerupbreakblockProcedure {
 					return false;
 				}
 			};
-			level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(dataConsumer, pos, Vec2.ZERO, level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), level.getServer(), null), command);
+			level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(dataConsumer, pos, Vec2.ZERO, level, LevelBasedPermissionSet.OWNER, Component.literal(""), level.getServer()), command);
 		}
 		return result.toString();
 	}

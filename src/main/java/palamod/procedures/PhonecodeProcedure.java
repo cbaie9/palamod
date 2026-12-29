@@ -10,11 +10,12 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
@@ -48,7 +49,7 @@ public class PhonecodeProcedure {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = new ItemStack(PalamodModBlocks.FAKE_PALADIUM_ORE.get()).copy();
 				_setstack.setCount(1);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 			{
 				Entity _ent = entity;
@@ -79,9 +80,9 @@ public class PhonecodeProcedure {
 				|| ((entity instanceof Player _entity21 && _entity21.containerMenu instanceof PalamodModMenus.MenuAccessor _menu21) ? _menu21.getMenuState(0, "cheat_code_secret", "") : "").contains("wolfen")
 				|| ((entity instanceof Player _entity22 && _entity22.containerMenu instanceof PalamodModMenus.MenuAccessor _menu22) ? _menu22.getMenuState(0, "cheat_code_secret", "") : "").contains("cloclo")) {
 			if (entity instanceof Player _player) {
-				ItemStack _setstack = new ItemStack(Blocks.LIGHTNING_ROD).copy();
+				ItemStack _setstack = new ItemStack(Blocks.LIGHTNING_ROD.weathering().unaffected()).copy();
 				_setstack.setCount(1);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal("Claud fran\u00E7ois vibes"), false);
@@ -93,7 +94,7 @@ public class PhonecodeProcedure {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = new ItemStack(PalamodModItems.PALADIUM_SWORD.get()).copy();
 				_setstack.setCount(1);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal("msg @p Jojo veut la mort de quelqu'un ici"), false);
@@ -108,7 +109,7 @@ public class PhonecodeProcedure {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = new ItemStack(PalamodModItems.PALADIUM_ARMOR_CUSTOM2_HELMET.get()).copy();
 				_setstack.setCount(1);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal("Voila un chapeau Monsieur"), false);
@@ -118,7 +119,7 @@ public class PhonecodeProcedure {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = new ItemStack(PalamodModItems.PALADIUM_PICKAXE.get()).copy();
 				_setstack.setCount(1);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal("Eh ben maintenant tu peux aller miner des chose et se sera positif"), false);
@@ -150,7 +151,7 @@ public class PhonecodeProcedure {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = new ItemStack(PalamodModItems.LEGENDARY_STONE_POWER.get()).copy();
 				_setstack.setCount(1);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 			new ItemStack(PalamodModItems.LEGENDARY_STONE_POWER.get()).set(DataComponents.CUSTOM_NAME, Component.literal("Legudary diorite  of unPower"));
 		} else if (((entity instanceof Player _entity62 && _entity62.containerMenu instanceof PalamodModMenus.MenuAccessor _menu62) ? _menu62.getMenuState(0, "cheat_code_secret", "") : "").contains("alo")
@@ -168,7 +169,7 @@ public class PhonecodeProcedure {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).copy();
 				_setstack.setCount((entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getCount() * 2);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 		} else if (((entity instanceof Player _entity72 && _entity72.containerMenu instanceof PalamodModMenus.MenuAccessor _menu72) ? _menu72.getMenuState(0, "cheat_code_secret", "") : "").contains("NoHit")) {
 			if (entity instanceof Player _player) {
@@ -182,7 +183,7 @@ public class PhonecodeProcedure {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).copy();
 				_setstack.setCount(10);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 		} else if (((entity instanceof Player _entity79 && _entity79.containerMenu instanceof PalamodModMenus.MenuAccessor _menu79) ? _menu79.getMenuState(0, "cheat_code_secret", "") : "").contains("Cat")
 				|| ((entity instanceof Player _entity80 && _entity80.containerMenu instanceof PalamodModMenus.MenuAccessor _menu80) ? _menu80.getMenuState(0, "cheat_code_secret", "") : "").contains("cat")
@@ -192,7 +193,7 @@ public class PhonecodeProcedure {
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal("Oh tiens un chat"), false);
 			if (world instanceof ServerLevel _level) {
-				Entity entityToSpawn = EntityType.CAT.spawn(_level, BlockPos.containing(x, y, z), EntitySpawnReason.MOB_SUMMONED);
+				Entity entityToSpawn = EntityTypes.CAT.spawn(_level, BlockPos.containing(x, y, z), EntitySpawnReason.MOB_SUMMONED);
 				if (entityToSpawn != null) {
 					entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
 				}

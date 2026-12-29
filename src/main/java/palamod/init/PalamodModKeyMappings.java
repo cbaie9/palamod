@@ -8,8 +8,6 @@ import palamod.network.JobskeybindingMessage;
 import palamod.network.FactionblindingMessage;
 import palamod.network.AdminshopkeyblindingMessage;
 
-import org.lwjgl.glfw.GLFW;
-
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -21,11 +19,15 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 @EventBusSubscriber(Dist.CLIENT)
 public class PalamodModKeyMappings {
 	public static final KeyMapping.Category CATEGORY_PALAMOD = new KeyMapping.Category(Identifier.parse("palamod:palamod"));
 	public static final KeyMapping.Category CATEGORY_UI = new KeyMapping.Category(Identifier.parse("palamod:ui"));
-	public static final KeyMapping ADMINSHOPKEYBLINDING = new KeyMapping("key.palamod.adminshopkeyblinding", GLFW.GLFW_KEY_O, CATEGORY_PALAMOD) {
+	public static final KeyMapping ADMINSHOPKEYBLINDING = new KeyMapping("key.palamod.adminshopkeyblinding",
+
+			InputConstants.KEY_O, CATEGORY_PALAMOD) {
 		private boolean isDownOld = false;
 
 		@Override
@@ -38,7 +40,9 @@ public class PalamodModKeyMappings {
 			isDownOld = isDown;
 		}
 	};
-	public static final KeyMapping FACTIONBLINDING = new KeyMapping("key.palamod.factionblinding", GLFW.GLFW_KEY_F, CATEGORY_PALAMOD) {
+	public static final KeyMapping FACTIONBLINDING = new KeyMapping("key.palamod.factionblinding",
+
+			InputConstants.KEY_F, CATEGORY_PALAMOD) {
 		private boolean isDownOld = false;
 
 		@Override
@@ -51,7 +55,9 @@ public class PalamodModKeyMappings {
 			isDownOld = isDown;
 		}
 	};
-	public static final KeyMapping JOBSKEYBINDING = new KeyMapping("key.palamod.jobskeybinding", GLFW.GLFW_KEY_J, CATEGORY_PALAMOD) {
+	public static final KeyMapping JOBSKEYBINDING = new KeyMapping("key.palamod.jobskeybinding",
+
+			InputConstants.KEY_J, CATEGORY_PALAMOD) {
 		private boolean isDownOld = false;
 
 		@Override
@@ -64,7 +70,9 @@ public class PalamodModKeyMappings {
 			isDownOld = isDown;
 		}
 	};
-	public static final KeyMapping OPENCLICKER = new KeyMapping("key.palamod.openclicker", GLFW.GLFW_KEY_K, CATEGORY_UI) {
+	public static final KeyMapping OPENCLICKER = new KeyMapping("key.palamod.openclicker",
+
+			InputConstants.KEY_K, CATEGORY_UI) {
 		private boolean isDownOld = false;
 
 		@Override
@@ -92,7 +100,7 @@ public class PalamodModKeyMappings {
 	public static class KeyEventListener {
 		@SubscribeEvent
 		public static void onClientTick(ClientTickEvent.Post event) {
-			if (Minecraft.getInstance().screen == null) {
+			if (Minecraft.getInstance().gui.screen() == null) {
 				ADMINSHOPKEYBLINDING.consumeClick();
 				FACTIONBLINDING.consumeClick();
 				JOBSKEYBINDING.consumeClick();

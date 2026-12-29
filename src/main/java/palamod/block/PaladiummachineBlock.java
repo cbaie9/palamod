@@ -5,6 +5,8 @@ import palamod.world.inventory.PalamachineguiMenu;
 import palamod.procedures.PalamachinesetupProcedure;
 import palamod.procedures.PalamachineprocessV3Procedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.PaladiummachineBlockEntity;
 
 import net.minecraft.world.phys.BlockHitResult;
@@ -37,7 +39,7 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-public class PaladiummachineBlock extends Block implements EntityBlock {
+public class PaladiummachineBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public PaladiummachineBlock(BlockBehaviour.Properties properties) {
@@ -104,6 +106,11 @@ public class PaladiummachineBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return PalamachineguiMenu.class;
 	}
 
 	@Override

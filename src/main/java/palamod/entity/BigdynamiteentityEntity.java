@@ -144,6 +144,11 @@ public class BigdynamiteentityEntity extends Creeper {
 		return false;
 	}
 
+	@Override
+	public boolean canBreatheUnderwater() {
+		return !this.canDrownInFluidType(NeoForgeMod.WATER_TYPE.value());
+	}
+
 	public static void init(RegisterSpawnPlacementsEvent event) {
 	}
 

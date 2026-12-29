@@ -4,6 +4,8 @@ import palamod.world.inventory.PaladiumchestguiMenu;
 
 import palamod.procedures.SetversionpalaProcedure;
 
+import palamod.init.PalamodModMenus;
+
 import palamod.block.entity.Paladiumchestv2BlockEntity;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -41,7 +43,7 @@ import java.util.function.Function;
 
 import io.netty.buffer.Unpooled;
 
-public class Paladiumchestv2Block extends Block implements EntityBlock {
+public class Paladiumchestv2Block extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	private final Function<BlockState, VoxelShape> shapes = this.makeShapes();
 
@@ -122,6 +124,11 @@ public class Paladiumchestv2Block extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return PaladiumchestguiMenu.class;
 	}
 
 	@Override

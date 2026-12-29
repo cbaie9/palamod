@@ -2,6 +2,8 @@ package palamod.procedures;
 
 import palamod.init.PalamodModGameRules;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -56,9 +58,9 @@ public class SetblockstateincacheProcedure {
 				}
 				main_chs.addProperty("block", (BuiltInRegistries.BLOCK.getKey((world.getBlockState(BlockPos.containing(x, y, z))).getBlock()).toString()));
 				i = -1;
-				for (int index0 = 0; index0 < 3; index0++) {
+				for (int _i1 = 0; _i1 < 3; _i1++) {
 					j = -1;
-					for (int index1 = 0; index1 < 3; index1++) {
+					for (int _i2 = 0; _i2 < 3; _i2++) {
 						if (i != 0 || j != 0) {
 							if (entity.getXRot() > 40 || entity.getXRot() < -40) {
 								block_to_set = (world.getBlockState(BlockPos.containing(x + i, y, z + j)));
@@ -80,22 +82,19 @@ public class SetblockstateincacheProcedure {
 					}
 					i = i + 1;
 				}
-				{
-					com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-					try {
-						FileWriter fileWriter = new FileWriter(cache);
-						fileWriter.write(mainGSONBuilderVariable.toJson(main_chs));
-						fileWriter.close();
-					} catch (IOException exception) {
-						exception.printStackTrace();
-					}
+				try (FileWriter _fmJsonWriter = new FileWriter(cache, java.nio.charset.StandardCharsets.UTF_8)) {
+					_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_chs));
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to write JSON file " + cache, e);
 				}
 			} else {
 				try {
-					cache.getParentFile().mkdirs();
+					File _fmParentDir = cache.getAbsoluteFile().getParentFile();
+					if (_fmParentDir != null)
+						_fmParentDir.mkdirs();
 					cache.createNewFile();
-				} catch (IOException exception) {
-					exception.printStackTrace();
+				} catch (IOException e) {
+					PalamodMod.LOGGER.error("Failed to create file " + cache, e);
 				}
 				SetblockstateincacheProcedure.execute(world, x, y, z, entity);
 			}

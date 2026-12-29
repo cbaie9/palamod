@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:strenghtorb"
+        "recipes": "palamod:strenghtorb"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

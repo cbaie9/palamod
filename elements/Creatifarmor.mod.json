@@ -1,5 +1,5 @@
 {
-  "_fv": 60,
+  "_fv": 92,
   "_type": "armor",
   "definition": {
     "enableHelmet": true,
@@ -10,9 +10,9 @@
     "textureLeggings": "creatif_leggings",
     "enableBoots": true,
     "textureBoots": "creatif_boots",
-    "creativeTab": {
-      "value": "COMBAT"
-    },
+    "creativeTabs": [
+      "COMBAT"
+    ],
     "armorTextureFile": "a-supr",
     "helmetName": "Casque en Creatifarmor",
     "bodyName": "Plastron Creatifarmor",
@@ -54,6 +54,10 @@
     "leggingsItemCustomModelName": "Normal",
     "bootsItemRenderType": 0,
     "bootsItemCustomModelName": "Normal",
+    "helmetTranslucency": false,
+    "bodyTranslucency": false,
+    "leggingsTranslucency": false,
+    "bootsTranslucency": false,
     "helmetImmuneToFire": false,
     "bodyImmuneToFire": false,
     "leggingsImmuneToFire": false,
@@ -78,9 +82,9 @@
     "enchantability": 99,
     "toughness": 9.0,
     "knockbackResistance": 0.0,
-    "equipSound": {
-      "value": ""
-    },
-    "repairItems": []
+    "equipSound": "",
+    "repairItems": [],
+    "rarity": "COMMON",
+    "attributeModifiers": []
   }
 }

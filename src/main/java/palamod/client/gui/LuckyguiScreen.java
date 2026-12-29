@@ -36,8 +36,8 @@ public class LuckyguiScreen extends AbstractContainerScreen<LuckyguiMenu> implem
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/left_gray_line.png");
 	private static final Identifier IMAGE_2 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
 
-	public LuckyguiScreen(LuckyguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 180);
+	public LuckyguiScreen(LuckyguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 180);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -58,6 +58,7 @@ public class LuckyguiScreen extends AbstractContainerScreen<LuckyguiMenu> implem
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 176, 180, 176, 180);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + -1, this.topPos + 0, 0, 0, 100, 24, 100, 24);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 75, this.topPos + 0, 0, 0, 100, 24, 100, 24);

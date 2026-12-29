@@ -23,27 +23,24 @@ public class BacklogOnCustomTpProcedure {
 		xpos = x;
 		ypos = y;
 		zpos = z;
-		backfile = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/back/"), File.separator + (entity.getUUID().toString() + ".json"));
+		backfile = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/back/"), File.separator + (entity.getStringUUID() + ".json"));
 		if (!backfile.exists()) {
 			try {
-				backfile.getParentFile().mkdirs();
+				File _fmParentDir = backfile.getAbsoluteFile().getParentFile();
+				if (_fmParentDir != null)
+					_fmParentDir.mkdirs();
 				backfile.createNewFile();
-			} catch (IOException exception) {
-				exception.printStackTrace();
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to create file " + backfile, e);
 			}
 		}
 		main.addProperty("x_pos", xpos);
 		main.addProperty("y_pos", ypos);
 		main.addProperty("z_pos", zpos);
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(backfile);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(backfile, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + backfile, e);
 		}
 		PalamodMod.LOGGER.info((((((Component.translatable("palamod.procedure.back.logontp").getString()).replace("%4", "" + zpos)).replace("%3", "" + ypos)).replace("%2", "" + xpos)).replace("%1", entity.getDisplayName().getString())
 				+ "- source custom tp service"));

@@ -17,7 +17,7 @@ import net.minecraft.core.BlockPos;
 
 public class AngelicwterBlock extends LiquidBlock {
 	public AngelicwterBlock(BlockBehaviour.Properties properties) {
-		super(PalamodModFluids.ANGELIC_WATER.get(), properties.mapColor(MapColor.WATER).strength(100f).noCollision().noLootTable().liquid().pushReaction(PushReaction.DESTROY).sound(SoundType.EMPTY).replaceable());
+		super(PalamodModFluids.ANGELIC_WATER.get(), properties.mapColor(MapColor.WATER).strength(100f).noCollision().noLootTable().liquid().pushReaction(PushReaction.POPPED).sound(SoundType.EMPTY).replaceable());
 	}
 
 	@Override

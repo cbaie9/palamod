@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:judeecercis_slab_recipe"
+        "recipes": "palamod:judeecercis_slab_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

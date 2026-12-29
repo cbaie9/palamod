@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a a",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": "palamod:creatifingot"
+  },
+  "result": {
+    "id": "palamod:creatifarmor_chestplate",
+    "count": 1
+  }
+}

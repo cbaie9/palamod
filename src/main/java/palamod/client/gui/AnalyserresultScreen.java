@@ -38,8 +38,8 @@ public class AnalyserresultScreen extends AbstractContainerScreen<Analyserresult
 	private static final Identifier IMAGE_12 = Identifier.parse("palamod:textures/screens/shulker_screen.png");
 	private static final Identifier IMAGE_13 = Identifier.parse("palamod:textures/screens/stone32.png");
 
-	public AnalyserresultScreen(AnalyserresultMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 400, 220);
+	public AnalyserresultScreen(AnalyserresultMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 400, 220);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -60,6 +60,7 @@ public class AnalyserresultScreen extends AbstractContainerScreen<Analyserresult
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 400, 220, 400, 220);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 6, this.topPos + 7, 0, 0, 16, 16, 16, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 118, this.topPos + 6, 0, 0, 16, 16, 16, 16);

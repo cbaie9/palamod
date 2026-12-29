@@ -11,6 +11,6 @@ public class GetclickerfileProcedure {
 		if (entity == null)
 			return new File("");
 		File output = new File("");
-		return new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/" + entity.getUUID().toString()), File.separator + "clicker_info.json");
+		return new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/" + entity.getStringUUID()), File.separator + "clicker_info.json");
 	}
 }

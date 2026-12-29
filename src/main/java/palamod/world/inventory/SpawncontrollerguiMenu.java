@@ -28,6 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.Container;
+import net.minecraft.util.Prediction;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.Identifier;
@@ -73,7 +74,7 @@ public class SpawncontrollerguiMenu extends AbstractContainerMenu implements Pal
 			access = ContainerLevelAccess.create(world, pos);
 		}
 		if (pos != null) {
-			if (extraData.readableBytes() == 1) { // bound to item
+			if (extraData.readableBytes() == 1) {
 				byte hand = extraData.readByte();
 				ItemStack itemstack = hand == 0 ? this.entity.getMainHandItem() : this.entity.getOffhandItem();
 				this.boundItemMatcher = () -> itemstack == (hand == 0 ? this.entity.getMainHandItem() : this.entity.getOffhandItem());
@@ -82,8 +83,8 @@ public class SpawncontrollerguiMenu extends AbstractContainerMenu implements Pal
 					this.internal = cap;
 					this.bound = true;
 				}
-			} else if (extraData.readableBytes() > 1) { // bound to entity
-				extraData.readByte(); // drop padding
+			} else if (extraData.readableBytes() > 1) {
+				extraData.readByte();
 				boundEntity = world.getEntity(extraData.readVarInt());
 				if (boundEntity != null) {
 					ResourceHandler<ItemResource> cap = boundEntity.getCapability(Capabilities.Item.ENTITY);
@@ -92,11 +93,16 @@ public class SpawncontrollerguiMenu extends AbstractContainerMenu implements Pal
 						this.bound = true;
 					}
 				}
-			} else { // might be bound to block
+			} else {
 				boundBlockEntity = this.world.getBlockEntity(pos);
 				if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
-					this.internal = VanillaContainerWrapper.of(baseContainerBlockEntity);
-					this.bound = true;
+					if (this.world.getBlockState(pos).getBlock() instanceof PalamodModMenus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == SpawncontrollerguiMenu.class) {
+						this.internal = VanillaContainerWrapper.of(baseContainerBlockEntity);
+						this.bound = true;
+					} else if (baseContainerBlockEntity.getContainerSize() > 3) {
+						this.internal = VanillaContainerWrapper.of(baseContainerBlockEntity);
+						this.bound = true;
+					}
 				}
 			}
 		}
@@ -251,12 +257,12 @@ public class SpawncontrollerguiMenu extends AbstractContainerMenu implements Pal
 					if (totalStack <= maxStackSize) {
 						itemStack.setCount(0);
 						target.setCount(totalStack);
-						slot.set(target);
+						slot.setChanged();
 						anythingChanged = true;
 					} else if (target.getCount() < maxStackSize) {
 						itemStack.shrink(maxStackSize - target.getCount());
 						target.setCount(maxStackSize);
-						slot.set(target);
+						slot.setChanged();
 						anythingChanged = true;
 					}
 				}
@@ -274,12 +280,12 @@ public class SpawncontrollerguiMenu extends AbstractContainerMenu implements Pal
 				destSlot = startSlot;
 			}
 			while (backwards ? destSlot >= startSlot : destSlot < endSlot) {
-				Slot slotx = this.slots.get(destSlot);
-				ItemStack targetx = slotx.getItem();
-				if (targetx.isEmpty() && slotx.mayPlace(itemStack)) {
-					int maxStackSize = slotx.getMaxStackSize(itemStack);
-					slotx.setByPlayer(itemStack.split(Math.min(itemStack.getCount(), maxStackSize)));
-					slotx.setChanged();
+				Slot slot = this.slots.get(destSlot);
+				ItemStack target = slot.getItem();
+				if (target.isEmpty() && slot.mayPlace(itemStack)) {
+					int maxStackSize = slot.getMaxStackSize(itemStack);
+					slot.setByPlayer(itemStack.split(Math.min(itemStack.getCount(), maxStackSize)));
+					slot.setChanged();
 					anythingChanged = true;
 					break;
 				}
@@ -301,14 +307,14 @@ public class SpawncontrollerguiMenu extends AbstractContainerMenu implements Pal
 				for (int j = 0; j < internal.size(); ++j) {
 					if (j == 2)
 						continue;
-					playerIn.drop(ItemUtil.getStack(internal, j), false);
+					playerIn.drop(ItemUtil.getStack(internal, j), false, Prediction.SERVER_ONLY);
 					setItemInSlot(j, ItemResource.EMPTY, 0);
 				}
 			} else {
 				for (int i = 0; i < internal.size(); ++i) {
 					if (i == 2)
 						continue;
-					playerIn.getInventory().placeItemBackInInventory(ItemUtil.getStack(internal, i));
+					playerIn.getInventory().placeItemBackInInventory(ItemUtil.getStack(internal, i), Prediction.SERVER_ONLY);
 					setItemInSlot(i, ItemResource.EMPTY, 0);
 				}
 			}

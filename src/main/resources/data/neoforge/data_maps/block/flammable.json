@@ -1,0 +1,268 @@
+{
+  "values": {
+    "palamod:ostrya_wood_wood": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:ostrya_wood_log": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:ostrya_wood_planks": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:ostrya_wood_leaves": {
+      "burn_odds": 30,
+      "ignite_odds": 0
+    },
+    "palamod:ostrya_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:ostrya_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:ostrya_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:ostrya_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:jacaranda_wood": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:jacaranda_log": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:jacaranda_planks": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:jacaranda_leaves": {
+      "burn_odds": 30,
+      "ignite_odds": 0
+    },
+    "palamod:jacaranda_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:jacaranda_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:jacaranda_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:jacaranda_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:judeecercis_wood": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:judeecercis_log": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:judeecercis_planks": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:judeecercis_leaves": {
+      "burn_odds": 30,
+      "ignite_odds": 0
+    },
+    "palamod:judeecercis_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:judeecercis_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:judeecercis_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:judeecercis_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:erable_wood": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:erable_log": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:erable_planks": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:erable_leaves": {
+      "burn_odds": 30,
+      "ignite_odds": 0
+    },
+    "palamod:erable_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:erable_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:erable_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:erable_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:eggplant_0": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:eggplant_1": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:eggplant_2": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:eggplant_3": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:chervil_1": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:chervil_0": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:chervil_2": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:chervil_3": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:kiwano_4": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:kiwano_3": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:kiwano_2": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:kiwano_1": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:kiwano_0": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:orangeblue_1": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:orangeblue_0": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:orangeblue_2": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:orangeblue_3": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:orangeblue_4": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:erable_trapdoor": {
+      "burn_odds": 20,
+      "ignite_odds": 0
+    },
+    "palamod:harpagophytum": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:mineral_flower": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:endium_flower": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:endium_flower_on": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:clathrusarcheri": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:paladium_flower": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "palamod:dead_log": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "palamod:dead_wood": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "palamod:stripped_dead_log": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "palamod:stripped_dead_wood": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "palamod:dead_planks": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "palamod:dead_stairs": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "palamod:dead_slab": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "palamod:dead_fence": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "palamod:dead_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    }
+  }
+}

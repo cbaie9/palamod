@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:titane_pickaxe_recipe"
+        "recipes": "palamod:titane_pickaxe_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

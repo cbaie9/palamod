@@ -29,7 +29,7 @@ public class JobsminercraftwitheredobsidianProcedure {
 						&& getAmountInGUISlot(entity, 0) < 64)) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(Blocks.OBSIDIAN);
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack7 = new ItemStack(Blocks.OBSIDIAN).copy();
@@ -43,7 +43,7 @@ public class JobsminercraftwitheredobsidianProcedure {
 						&& getAmountInGUISlot(entity, 1) < 64)) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(Blocks.WITHER_ROSE);
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack15 = new ItemStack(Blocks.WITHER_ROSE).copy();

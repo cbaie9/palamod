@@ -1,5 +1,7 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.fml.loading.FMLPaths;
 
 import java.io.IOException;
@@ -16,30 +18,29 @@ public class OpenModProcedure {
 		file = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/defaultconfig/"), File.separator + "palamod-configuration-custom.json");
 		if (!file2.exists()) {
 			try {
-				file2.getParentFile().mkdirs();
+				File _fmParentDir = file2.getAbsoluteFile().getParentFile();
+				if (_fmParentDir != null)
+					_fmParentDir.mkdirs();
 				file2.createNewFile();
-			} catch (IOException exception) {
-				exception.printStackTrace();
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to create file " + file2, e);
 			}
 			main2.addProperty("Devmod", false);
 			main2.addProperty("language", "english");
-			{
-				com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-				try {
-					FileWriter fileWriter = new FileWriter(file2);
-					fileWriter.write(mainGSONBuilderVariable.toJson(main2));
-					fileWriter.close();
-				} catch (IOException exception) {
-					exception.printStackTrace();
-				}
+			try (FileWriter _fmJsonWriter = new FileWriter(file2, java.nio.charset.StandardCharsets.UTF_8)) {
+				_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main2));
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to write JSON file " + file2, e);
 			}
 		}
 		if (!file.exists()) {
 			try {
-				file.getParentFile().mkdirs();
+				File _fmParentDir = file.getAbsoluteFile().getParentFile();
+				if (_fmParentDir != null)
+					_fmParentDir.mkdirs();
 				file.createNewFile();
-			} catch (IOException exception) {
-				exception.printStackTrace();
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to create file " + file, e);
 			}
 			main.addProperty("Crusher-Custom", false);
 			main.addProperty("Crusher-amethyst-input", 32);
@@ -55,15 +56,10 @@ public class OpenModProcedure {
 			main.addProperty("Grinder-loading_time1", 4);
 			main.addProperty("Grinder-loading_time2", 10);
 			main.addProperty("Grinder-loading_time3", 10);
-			{
-				com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-				try {
-					FileWriter fileWriter = new FileWriter(file);
-					fileWriter.write(mainGSONBuilderVariable.toJson(main));
-					fileWriter.close();
-				} catch (IOException exception) {
-					exception.printStackTrace();
-				}
+			try (FileWriter _fmJsonWriter = new FileWriter(file, java.nio.charset.StandardCharsets.UTF_8)) {
+				_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to write JSON file " + file, e);
 			}
 		}
 	}

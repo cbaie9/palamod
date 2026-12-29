@@ -25,8 +25,8 @@ public class EndiumchestguiScreen extends AbstractContainerScreen<Endiumchestgui
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/ring_endium.png");
 	private static final Identifier IMAGE_2 = Identifier.parse("palamod:textures/screens/ring_endium.png");
 
-	public EndiumchestguiScreen(EndiumchestguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 244, 140);
+	public EndiumchestguiScreen(EndiumchestguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 244, 140);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -47,6 +47,7 @@ public class EndiumchestguiScreen extends AbstractContainerScreen<Endiumchestgui
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 244, 140, 244, 140);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 212, this.topPos + 78, 0, 0, 16, 16, 16, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 212, this.topPos + 96, 0, 0, 16, 16, 16, 16);

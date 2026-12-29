@@ -34,8 +34,8 @@ public class Palahelpgui1Screen extends AbstractContainerScreen<Palahelpgui1Menu
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/gui176_166.png");
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/paladium_block_photo.png");
 
-	public Palahelpgui1Screen(Palahelpgui1Menu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public Palahelpgui1Screen(Palahelpgui1Menu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -56,6 +56,7 @@ public class Palahelpgui1Screen extends AbstractContainerScreen<Palahelpgui1Menu
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 1, 0, 0, 176, 166, 176, 166);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 3, this.topPos + 20, 0, 0, 85, 84, 85, 84);
 	}

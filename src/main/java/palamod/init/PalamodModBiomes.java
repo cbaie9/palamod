@@ -3,25 +3,26 @@
  */
 package palamod.init;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 
-import net.minecraft.world.level.levelgen.placement.CaveSurface;
-import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
+import net.minecraft.world.level.levelgen.material.MaterialRules;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Registry;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Holder;
 
 import java.util.function.Function;
@@ -43,21 +44,33 @@ public class PalamodModBiomes {
 
 	@SubscribeEvent
 	public static void onServerAboutToStart(ServerAboutToStartEvent event) {
+		HolderGetter<MaterialRule> materialRules = event.getServer().registryAccess().lookupOrThrow(Registries.MATERIAL_RULE);
 		Registry<LevelStem> levelStemTypeRegistry = event.getServer().registryAccess().lookupOrThrow(Registries.LEVEL_STEM);
 		for (LevelStem levelStem : levelStemTypeRegistry.stream().toList()) {
 			Holder<DimensionType> dimensionType = levelStem.type();
 			if (dimensionType.is(BuiltinDimensionTypes.NETHER) || dimensionType.is(BuiltinDimensionTypes.OVERWORLD)) {
 				if (levelStem.generator() instanceof NoiseBasedChunkGenerator noiseGenerator) {
-					((PalamodModNoiseGeneratorSettings) (Object) noiseGenerator.generatorSettings().value()).setpalamodDimensionTypeReference(dimensionType);
+					if ((Object) noiseGenerator.generatorSettings().value() instanceof PalamodModNoiseGeneratorSettings settings) {
+						settings.setpalamodReferences(dimensionType, materialRules);
+					} else {
+						PalamodMod.LOGGER.error("NoiseGeneratorSettings mixin of palamod was not applied, custom biomes may not generate properly");
+					}
 				}
 			}
 		}
 	}
 
-	public static SurfaceRules.RuleSource adaptSurfaceRule(SurfaceRules.RuleSource currentRuleSource, Holder<DimensionType> dimensionType) {
-		if (dimensionType.is(BuiltinDimensionTypes.OVERWORLD))
-			return injectOverworldSurfaceRules(currentRuleSource);
-		return currentRuleSource;
+	public static MaterialRule adaptMaterialRule(MaterialRule currentRuleSource, Holder<DimensionType> dimensionType, HolderGetter<MaterialRule> materialRules) {
+		List<MaterialRule> customMaterialRules = new ArrayList<>();
+		if (dimensionType.is(BuiltinDimensionTypes.OVERWORLD)) {
+			customMaterialRules.add(MaterialRules.getRule(materialRules, ResourceKey.create(Registries.MATERIAL_RULE, Identifier.fromNamespaceAndPath("palamod", "forestender_surface"))));
+			customMaterialRules.add(MaterialRules.getRule(materialRules, ResourceKey.create(Registries.MATERIAL_RULE, Identifier.fromNamespaceAndPath("palamod", "roofedforest_surface"))));
+			customMaterialRules.add(MaterialRules.getRule(materialRules, ResourceKey.create(Registries.MATERIAL_RULE, Identifier.fromNamespaceAndPath("palamod", "frozenforest_surface"))));
+		}
+		if (customMaterialRules.isEmpty())
+			return currentRuleSource;
+		customMaterialRules.add(currentRuleSource);
+		return MaterialRules.sequence(customMaterialRules);
 	}
 
 	public static <T> Climate.ParameterList<T> adaptPresetParameterList(Identifier idArg, Climate.ParameterList<T> originalList, Function<ResourceKey<Biome>, T> lookup) {
@@ -66,23 +79,6 @@ public class PalamodModBiomes {
 		if (idArg.equals(OVERWORLD_BIOMESOURCE_PRESET_ID))
 			return PalamodModBiomes.modifyOverworldParameterPoints(originalList, lookup);
 		return originalList;
-	}
-
-	private static SurfaceRules.RuleSource injectOverworldSurfaceRules(SurfaceRules.RuleSource currentRuleSource) {
-		List<SurfaceRules.RuleSource> customSurfaceRules = new ArrayList<>();
-		customSurfaceRules
-				.add(preliminarySurfaceRule(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("palamod", "forestender")), Blocks.GRASS_BLOCK.defaultBlockState(), Blocks.DIRT.defaultBlockState(), Blocks.GRAVEL.defaultBlockState()));
-		customSurfaceRules.add(
-				preliminarySurfaceRule(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("palamod", "roofedforest")), Blocks.GRASS_BLOCK.defaultBlockState(), Blocks.DIRT.defaultBlockState(), Blocks.GRAVEL.defaultBlockState()));
-		customSurfaceRules.add(
-				preliminarySurfaceRule(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("palamod", "frozenforest")), Blocks.GRASS_BLOCK.defaultBlockState(), Blocks.DIRT.defaultBlockState(), Blocks.GRAVEL.defaultBlockState()));
-		if (currentRuleSource instanceof SurfaceRules.SequenceRuleSource sequenceRuleSource) {
-			customSurfaceRules.addAll(sequenceRuleSource.sequence());
-			return SurfaceRules.sequence(customSurfaceRules.toArray(SurfaceRules.RuleSource[]::new));
-		} else {
-			customSurfaceRules.add(currentRuleSource);
-			return SurfaceRules.sequence(customSurfaceRules.toArray(SurfaceRules.RuleSource[]::new));
-		}
 	}
 
 	public static <T> Climate.ParameterList<T> modifyOverworldParameterPoints(Climate.ParameterList<T> originalList, Function<ResourceKey<Biome>, T> lookup) {
@@ -102,16 +98,7 @@ public class PalamodModBiomes {
 		return new Climate.ParameterList<>(parameters);
 	}
 
-	private static SurfaceRules.RuleSource preliminarySurfaceRule(ResourceKey<Biome> biomeKey, BlockState groundBlock, BlockState undergroundBlock, BlockState underwaterBlock) {
-		return SurfaceRules.ifTrue(SurfaceRules.isBiome(biomeKey),
-				SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
-						SurfaceRules.sequence(
-								SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, 0, CaveSurface.FLOOR),
-										SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(-1, 0), SurfaceRules.state(groundBlock)), SurfaceRules.state(underwaterBlock))),
-								SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, true, 0, CaveSurface.FLOOR), SurfaceRules.state(undergroundBlock)))));
-	}
-
 	public interface PalamodModNoiseGeneratorSettings {
-		void setpalamodDimensionTypeReference(Holder<DimensionType> dimensionType);
+		void setpalamodReferences(Holder<DimensionType> dimensionType, HolderGetter<MaterialRule> materialRules);
 	}
 }

@@ -2,6 +2,8 @@ package palamod.procedures;
 
 import palamod.init.PalamodModMenus;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.fml.loading.FMLPaths;
 
@@ -9,7 +11,8 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.client.Minecraft;
+import net.minecraft.util.Prediction;
+import net.minecraft.server.level.ServerLevel;
 
 import java.io.IOException;
 import java.io.FileWriter;
@@ -31,75 +34,85 @@ public class BackpackdropdeathnolockProcedure {
 		com.google.gson.JsonObject main_backpack2 = new com.google.gson.JsonObject();
 		com.google.gson.JsonObject main_backpack3 = new com.google.gson.JsonObject();
 		com.google.gson.JsonObject main_backpack4 = new com.google.gson.JsonObject();
-		backpack = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backpack_1.json");
-		backpack_titane = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backpack_2.json");
-		backpack_paladium = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backpack_3.json");
-		backpack_endium = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backpack_4.json");
-		backpack_backup = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-				+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\backpack\\" + entity.getUUID().toString()),
-				File.separator + "backup.json");
+		backpack = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backpack_1.json");
+		backpack_titane = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backpack_2.json");
+		backpack_paladium = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backpack_3.json");
+		backpack_endium = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backpack_4.json");
+		backpack_backup = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backup.json");
 		if (backpack.exists()) {
 			i2 = slot_num;
 			i = 0;
 			if (i2 >= 0) {
-				for (int index0 = 0; index0 < 9; index0++) {
+				for (int _i1 = 0; _i1 < 9; _i1++) {
 					if (entity instanceof Player _player) {
 						ItemStack _setstack = (entity instanceof Player _plrSlotItem && _plrSlotItem.containerMenu instanceof PalamodModMenus.MenuAccessor _menu21 ? _menu21.getSlots().get((int) i).getItem() : ItemStack.EMPTY).copy();
 						_setstack.setCount(getAmountInGUISlot(entity, (int) i));
-						_player.getInventory().placeItemBackInInventory(_setstack);
+						_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 					}
 					i = i + 1;
 				}
 			}
 			if (i2 >= 9) {
-				for (int index1 = 0; index1 < 18; index1++) {
+				for (int _i1 = 0; _i1 < 18; _i1++) {
 					if (entity instanceof Player _player) {
 						ItemStack _setstack = (entity instanceof Player _plrSlotItem && _plrSlotItem.containerMenu instanceof PalamodModMenus.MenuAccessor _menu24 ? _menu24.getSlots().get((int) i).getItem() : ItemStack.EMPTY).copy();
 						_setstack.setCount(getAmountInGUISlot(entity, (int) i));
-						_player.getInventory().placeItemBackInInventory(_setstack);
+						_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 					}
 					i = i + 1;
 				}
 			}
 			if (i2 >= 27) {
-				for (int index2 = 0; index2 < 18; index2++) {
+				for (int _i1 = 0; _i1 < 18; _i1++) {
 					if (entity instanceof Player _player) {
 						ItemStack _setstack = (entity instanceof Player _plrSlotItem && _plrSlotItem.containerMenu instanceof PalamodModMenus.MenuAccessor _menu27 ? _menu27.getSlots().get((int) i).getItem() : ItemStack.EMPTY).copy();
 						_setstack.setCount(getAmountInGUISlot(entity, (int) i));
-						_player.getInventory().placeItemBackInInventory(_setstack);
+						_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 					}
 					i = i + 1;
 				}
 			}
 			if (i2 >= 55) {
-				for (int index3 = 0; index3 < 18; index3++) {
+				for (int _i1 = 0; _i1 < 18; _i1++) {
 					i = i + 1;
 					if (entity instanceof Player _player) {
 						ItemStack _setstack = (entity instanceof Player _plrSlotItem && _plrSlotItem.containerMenu instanceof PalamodModMenus.MenuAccessor _menu30 ? _menu30.getSlots().get((int) i).getItem() : ItemStack.EMPTY).copy();
 						_setstack.setCount(getAmountInGUISlot(entity, (int) i));
-						_player.getInventory().placeItemBackInInventory(_setstack);
+						_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 					}
 				}
 			}
 			BackpackcreatefileProcedure.execute(world, entity);
 			main_backpack4.addProperty("noSave", true);
-			{
-				com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-				try {
-					FileWriter fileWriter = new FileWriter(backpack_backup);
-					fileWriter.write(mainGSONBuilderVariable.toJson(main_backpack4));
-					fileWriter.close();
-				} catch (IOException exception) {
-					exception.printStackTrace();
-				}
+			try (FileWriter _fmJsonWriter = new FileWriter(backpack_backup, java.nio.charset.StandardCharsets.UTF_8)) {
+				_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main_backpack4));
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to write JSON file " + backpack_backup, e);
 			}
 			if (entity instanceof Player _player)
 				_player.closeContainer();

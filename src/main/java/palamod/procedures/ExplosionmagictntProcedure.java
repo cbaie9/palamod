@@ -38,13 +38,11 @@ public class ExplosionmagictntProcedure {
 			}
 			if (world instanceof ServerLevel _level)
 				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3((entity.getX()), (entity.getY()), (entity.getZ())), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null)
-								.withSuppressedOutput(),
+						new CommandSourceStack(CommandSource.NULL, new Vec3((entity.getX()), (entity.getY()), (entity.getZ())), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"summon potion ~ ~1 ~ {Item:{id:\"palamod:magic_tnt\",Count:1,tag:{CustomPotionEffects:[{Id:15,Duration:1000,Amplifier:2,ShowParticles:0b}],CustomPotionColor:15879758}}}");
 			if (world instanceof ServerLevel _level)
 				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3((entity.getX()), (entity.getY()), (entity.getZ())), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null)
-								.withSuppressedOutput(),
+						new CommandSourceStack(CommandSource.NULL, new Vec3((entity.getX()), (entity.getY()), (entity.getZ())), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"summon potion ~ ~1 ~ {Item:{id:\"palamod:magic_tnt\",Count:1,tag:{CustomPotionEffects:[{Id:19,Duration:1000,Amplifier:2,ShowParticles:0b}],CustomPotionColor:15879758}}}");
 			if (!entity.level().isClientSide())
 				entity.discard();

@@ -27,8 +27,9 @@ public class PesyblpotionItem extends Item {
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
+		ItemStack usedItemstack = itemstack.copy();
 		ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-		SpecialpotionvfufuProcedure.execute(world, entity, itemstack);
+		SpecialpotionvfufuProcedure.execute(world, entity, usedItemstack);
 		return retval;
 	}
 }

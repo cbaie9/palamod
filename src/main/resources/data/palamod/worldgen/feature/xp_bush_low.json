@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:ore",
+  "size": 1,
+  "discard_chance_on_air_exposure": 0,
+  "targets": [
+    {
+      "target": {
+        "predicate_type": "blockstate_match",
+        "block_state": "minecraft:stone"
+      },
+      "state": "palamod:xp_bush_low"
+    },
+    {
+      "target": {
+        "predicate_type": "blockstate_match",
+        "block_state": "minecraft:granite"
+      },
+      "state": "palamod:xp_bush_low"
+    },
+    {
+      "target": {
+        "predicate_type": "blockstate_match",
+        "block_state": "minecraft:diorite"
+      },
+      "state": "palamod:xp_bush_low"
+    },
+    {
+      "target": {
+        "predicate_type": "blockstate_match",
+        "block_state": "minecraft:andesite"
+      },
+      "state": "palamod:xp_bush_low"
+    },
+    {
+      "target": {
+        "predicate_type": "blockstate_match",
+        "block_state": "minecraft:deepslate"
+      },
+      "state": "palamod:xp_bush_low"
+    }
+  ]
+}

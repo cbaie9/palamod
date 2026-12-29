@@ -28,41 +28,33 @@ public class BackupconfigProcedure {
 		File jobs = new File("");
 		if (hasEntityPermissionLevel(entity, 4)) {
 			jobs = GetjobsfileProcedure.execute(entity);
-			if (jobs.exists() && jobs.isDirectory()) {
-				try {
-					FileOutputStream _fos = new FileOutputStream(("backup_.zip" + new java.text.SimpleDateFormat("yyyy-MM-dd").format(Calendar.getInstance().getTime()) + "_.zip"));
-					ZipOutputStream _zipOut = new ZipOutputStream(_fos);
+			if (jobs.isDirectory()) {
+				File _fmZipDest = new File(("backup_.zip" + new java.text.SimpleDateFormat("yyyy-MM-dd").format(Calendar.getInstance().getTime()) + "_.zip"));
+				try (ZipOutputStream _fmZipOut = new ZipOutputStream(new FileOutputStream(_fmZipDest))) {
 					new Object() {
-						public static void zipFile(File fileToZip, String fileName, ZipOutputStream zipOut) throws IOException {
-							if (fileToZip.isHidden())
-								return;
-							if (fileToZip.isDirectory()) {
-								if (fileName.endsWith("/")) {
-									zipOut.putNextEntry(new ZipEntry(fileName));
-									zipOut.closeEntry();
-								} else {
-									zipOut.putNextEntry(new ZipEntry(fileName + "/"));
-									zipOut.closeEntry();
+						public void zip(File _file, String _name, File _dest, ZipOutputStream _zipOut) throws IOException {
+							if (_file.isDirectory()) {
+								String _dirName = _name.endsWith("/") ? _name : _name + "/";
+								_zipOut.putNextEntry(new ZipEntry(_dirName));
+								_zipOut.closeEntry();
+								File[] _children = _file.listFiles();
+								if (_children != null) {
+									for (File _child : _children) {
+										if (!_child.isHidden() && !_child.getCanonicalFile().equals(_dest))
+											zip(_child, _dirName + _child.getName(), _dest, _zipOut);
+									}
 								}
-								File[] children = fileToZip.listFiles();
-								for (File childFile : children)
-									zipFile(childFile, fileName + "/" + childFile.getName(), zipOut);
 								return;
 							}
-							FileInputStream fis = new FileInputStream(fileToZip);
-							ZipEntry zipEntry = new ZipEntry(fileName);
-							zipOut.putNextEntry(zipEntry);
-							byte[] bytes = new byte[1024];
-							int length;
-							while ((length = fis.read(bytes)) >= 0)
-								zipOut.write(bytes, 0, length);
-							fis.close();
+							try (FileInputStream _fis = new FileInputStream(_file)) {
+								_zipOut.putNextEntry(new ZipEntry(_name));
+								_fis.transferTo(_zipOut);
+								_zipOut.closeEntry();
+							}
 						}
-					}.zipFile(jobs, jobs.getName(), _zipOut);
-					_zipOut.close();
-					_fos.close();
+					}.zip(jobs, jobs.getName(), _fmZipDest.getCanonicalFile(), _fmZipOut);
 				} catch (IOException e) {
-					PalamodMod.LOGGER.error(e);
+					PalamodMod.LOGGER.error("Failed to zip folder " + jobs, e);
 				}
 			}
 			if (entity instanceof ServerPlayer _player)

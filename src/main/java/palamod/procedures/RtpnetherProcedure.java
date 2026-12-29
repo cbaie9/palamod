@@ -1,5 +1,7 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.fml.loading.FMLPaths;
 
@@ -26,7 +28,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandSource;
-import net.minecraft.client.Minecraft;
 
 import java.util.Set;
 
@@ -49,20 +50,39 @@ public class RtpnetherProcedure {
 		File jobs = new File("");
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
 		if (BoolArgumentType.getBool(arguments, "true")) {
-			jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\"
-					+ (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName()) + "\\jobs\\" + entity.getUUID().toString()),
-					File.separator + "jobs.json");
+			jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+				public String getWorldName(LevelAccessor _world) {
+					net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+					return _server != null ? _server.getWorldData().getLevelName() : "";
+				}
+			}.getWorldName(world)) + "\\jobs\\" + entity.getStringUUID()), File.separator + "jobs.json");
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(jobs));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_main_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					lvl = main.get("lvl_miner").getAsDouble();
+				}.read(jobs);
+				if (_fm_main_read != null) {
+					main = _fm_main_read;
+					lvl = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_miner");
 					if (lvl >= 12) {
 						xrandom = Math.abs(Mth.nextInt(RandomSource.create(), 1, 1000000));
 						zrandom = Math.abs(Mth.nextInt(RandomSource.create(), 1, 1000000));
@@ -79,6 +99,33 @@ public class RtpnetherProcedure {
 									for (MobEffectInstance _effectinstance : _player.getActiveEffects())
 										_player.connection.send(new ClientboundUpdateMobEffectPacket(_player.getId(), _effectinstance, false));
 									_player.connection.send(new ClientboundLevelEventPacket(1032, BlockPos.ZERO, 0, false));
+								}
+							}
+						}
+						int horizontalRadiusSphere = (int) 5 - 1;
+						int verticalRadiusSphere = (int) 5 - 1;
+						int yIterationsSphere = verticalRadiusSphere;
+						for (int i = -yIterationsSphere; i <= yIterationsSphere; i++) {
+							for (int xi = -horizontalRadiusSphere; xi <= horizontalRadiusSphere; xi++) {
+								for (int zi = -horizontalRadiusSphere; zi <= horizontalRadiusSphere; zi++) {
+									double distanceSq = (xi * xi) / (double) (horizontalRadiusSphere * horizontalRadiusSphere) + (i * i) / (double) (verticalRadiusSphere * verticalRadiusSphere)
+											+ (zi * zi) / (double) (horizontalRadiusSphere * horizontalRadiusSphere);
+									if (distanceSq <= 1.0) {
+										{
+											BlockPos _bp = BlockPos.containing(x + xi, y + i, z + zi);
+											BlockState _bs = Blocks.AIR.defaultBlockState();
+											BlockState _bso = world.getBlockState(_bp);
+											for (Property<?> _propertyOld : _bso.getProperties()) {
+												Property _propertyNew = _bs.getBlock().getStateDefinition().getProperty(_propertyOld.getName());
+												if (_propertyNew != null && _bs.getValue(_propertyNew) != null)
+													try {
+														_bs = _bs.setValue(_propertyNew, _bso.getValue(_propertyOld));
+													} catch (Exception e) {
+													}
+											}
+											world.setBlock(_bp, _bs, 3);
+										}
+									}
 								}
 							}
 						}
@@ -220,11 +267,9 @@ public class RtpnetherProcedure {
 					} else {
 						if (world instanceof ServerLevel _level)
 							_level.getServer().getCommands().performPrefixedCommand(
-									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 									("tellraw @s [\"\",{\"text\":\"[ Palamod ]\",\"color\":\"dark_red\"},{\"text\":\" : " + "" + Component.translatable("palamod.procedure.jobs_miner_err_nel").getString() + "\",\"color\":\"gold\"}]"));
 					}
-				} catch (IOException e) {
-					e.printStackTrace();
 				}
 			}
 		} else {

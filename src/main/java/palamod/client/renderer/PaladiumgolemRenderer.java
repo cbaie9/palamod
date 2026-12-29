@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class PaladiumgolemRenderer extends MobRenderer<PaladiumgolemEntity, LivingEntityRenderState, ModelGolem_gplacement_vlegtest> {
-	private PaladiumgolemEntity entity = null;
 	private final Identifier entityTexture = Identifier.parse("palamod:textures/entities/golem1.12.png");
 
 	public PaladiumgolemRenderer(EntityRendererProvider.Context context) {
@@ -25,7 +24,6 @@ public class PaladiumgolemRenderer extends MobRenderer<PaladiumgolemEntity, Livi
 	@Override
 	public void extractRenderState(PaladiumgolemEntity entity, LivingEntityRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
-		this.entity = entity;
 	}
 
 	@Override

@@ -49,8 +49,8 @@ public class DrawbrigeguiScreen extends AbstractContainerScreen<DrawbrigeguiMenu
 	private static final Identifier IMAGE_15 = Identifier.parse("palamod:textures/screens/big_slot.png");
 	private static final Identifier IMAGE_16 = Identifier.parse("palamod:textures/screens/big_slot.png");
 
-	public DrawbrigeguiScreen(DrawbrigeguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 280, 160);
+	public DrawbrigeguiScreen(DrawbrigeguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 280, 160);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -71,6 +71,7 @@ public class DrawbrigeguiScreen extends AbstractContainerScreen<DrawbrigeguiMenu
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 280, 160, 280, 160);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 41, this.topPos + 34, 0, 0, 26, 26, 26, 26);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 15, this.topPos + 8, 0, 0, 26, 26, 26, 26);

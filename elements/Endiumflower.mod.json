@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "plant",
   "definition": {
     "renderType": 12,
@@ -59,8 +59,8 @@
     "maxStackSize": 64,
     "rarity": "COMMON",
     "immuneToFire": false,
-    "isCustomSoundType": false,
     "soundOnStep": "PLANT",
+    "isCustomSoundType": false,
     "breakSound": "",
     "stepSound": "",
     "placeSound": "",

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:amethyste_shovel_recipe"
+        "recipes": "palamod:amethyste_shovel_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

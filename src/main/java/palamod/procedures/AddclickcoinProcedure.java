@@ -1,11 +1,13 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerLevel;
 
 import java.io.IOException;
 import java.io.FileWriter;
@@ -22,34 +24,55 @@ public class AddclickcoinProcedure {
 		double lvl = 0;
 		double coin = 0;
 		double active_cps = 0;
-		jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (world.isClientSide() ? Minecraft.getInstance().getSingleplayerServer().getWorldData().getLevelName() : ServerLifecycleHooks.getCurrentServer().getWorldData().getLevelName())
-				+ "\\clicker\\" + entity.getUUID().toString()), File.separator + "clicker_info.json");
+		jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
+			public String getWorldName(LevelAccessor _world) {
+				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
+				return _server != null ? _server.getWorldData().getLevelName() : "";
+			}
+		}.getWorldName(world)) + "\\clicker\\" + entity.getStringUUID()), File.separator + "clicker_info.json");
 		{
-			try {
-				BufferedReader bufferedReader = new BufferedReader(new FileReader(jobs));
-				StringBuilder jsonstringbuilder = new StringBuilder();
-				String line;
-				while ((line = bufferedReader.readLine()) != null) {
-					jsonstringbuilder.append(line);
+			com.google.gson.JsonObject _fm_main_read = new Object() {
+				public com.google.gson.JsonObject read(File _file) {
+					try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+						com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+						if (_element.isJsonObject())
+							return _element.getAsJsonObject();
+						if (_element.isJsonNull())
+							return new com.google.gson.JsonObject();
+						PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+					} catch (IOException | RuntimeException e) {
+						PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+					}
+					return null;
 				}
-				bufferedReader.close();
-				main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-				coin = main.get("coin").getAsDouble();
-				active_cps = main.get("cps_active").getAsDouble();
-			} catch (IOException e) {
-				e.printStackTrace();
+			}.read(jobs);
+			if (_fm_main_read != null) {
+				main = _fm_main_read;
+				coin = new Object() {
+					public double get(com.google.gson.JsonObject _json, String _name) {
+						try {
+							return _json.get(_name).getAsDouble();
+						} catch (Exception e) {
+							return 0;
+						}
+					}
+				}.get(main, "coin");
+				active_cps = new Object() {
+					public double get(com.google.gson.JsonObject _json, String _name) {
+						try {
+							return _json.get(_name).getAsDouble();
+						} catch (Exception e) {
+							return 0;
+						}
+					}
+				}.get(main, "cps_active");
 			}
 		}
 		main.addProperty("coin", (coin + active_cps));
-		{
-			com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-			try {
-				FileWriter fileWriter = new FileWriter(jobs);
-				fileWriter.write(mainGSONBuilderVariable.toJson(main));
-				fileWriter.close();
-			} catch (IOException exception) {
-				exception.printStackTrace();
-			}
+		try (FileWriter _fmJsonWriter = new FileWriter(jobs, java.nio.charset.StandardCharsets.UTF_8)) {
+			_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+		} catch (IOException e) {
+			PalamodMod.LOGGER.error("Failed to write JSON file " + jobs, e);
 		}
 	}
 }

@@ -22,23 +22,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
 public class Eggplant3Block extends FlowerBlock {
 	public Eggplant3Block(BlockBehaviour.Properties properties) {
-		super(MobEffects.SPEED, 5, properties.mapColor(MapColor.PLANT).randomTicks().sound(SoundType.GRASS).instabreak().postProcess((bs, br, bp) -> bp).emissiveRendering((bs, br, bp) -> true).noCollision().offsetType(BlockBehaviour.OffsetType.XZ)
-				.pushReaction(PushReaction.DESTROY));
-	}
-
-	@Override
-	public int getFlammability(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
-		return 100;
-	}
-
-	@Override
-	public int getFireSpreadSpeed(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
-		return 60;
+		super(MobEffects.SPEED, 5, properties.mapColor(MapColor.PLANT).randomTicks().sound(SoundType.GRASS).instabreak().postProcess((bs, br, bp) -> bp).emissiveRendering(bs -> true).noCollision().offsetType(BlockBehaviour.OffsetType.XZ)
+				.pushReaction(PushReaction.POPPED));
 	}
 
 	@Override

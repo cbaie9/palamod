@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "block",
   "definition": {
     "texture": "anvil_paladium_tool_base",
@@ -14,6 +14,7 @@
     "enablePitch": false,
     "emissiveRendering": false,
     "displayFluidOverlay": false,
+    "multipartModel": false,
     "states": [],
     "animations": [],
     "itemTexture": "",
@@ -71,6 +72,7 @@
     "tickRandomly": false,
     "isReplaceable": false,
     "canProvidePower": false,
+    "forceRedstoneConductor": false,
     "emittedRedstonePower": {
       "fixedValue": 15.0
     },
@@ -93,8 +95,8 @@
     "jumpFactor": 1.0,
     "reactionToPushing": "NORMAL",
     "isNotColidable": false,
-    "isCustomSoundType": true,
     "soundOnStep": "METAL",
+    "isCustomSoundType": true,
     "breakSound": "block.anvil.break",
     "fallSound": "block.anvil.fall",
     "hitSound": "block.anvil.hit",

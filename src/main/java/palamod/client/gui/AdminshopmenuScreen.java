@@ -80,8 +80,8 @@ public class AdminshopmenuScreen extends AbstractContainerScreen<AdminshopmenuMe
 	private static final Identifier SPRITE_19 = Identifier.parse("palamod:textures/screens/sprite_row3_v1.png");
 	private static final Identifier SPRITE_20 = Identifier.parse("palamod:textures/screens/sprite_row3_v1.png");
 
-	public AdminshopmenuScreen(AdminshopmenuMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 300, 200);
+	public AdminshopmenuScreen(AdminshopmenuMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 300, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -112,6 +112,7 @@ public class AdminshopmenuScreen extends AbstractContainerScreen<AdminshopmenuMe
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 300, 200, 300, 200);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, this.leftPos + 20, this.topPos + 42, Mth.clamp((int) Adminshopcol1adminshopgetspriteProcedure.execute(entity) * 16, 0, 256), 0, 16, 16, 272, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_1, this.leftPos + 56, this.topPos + 42, Mth.clamp((int) Adminshopcol2adminshopgetspriteProcedure.execute(entity) * 16, 0, 256), 0, 16, 16, 272, 16);

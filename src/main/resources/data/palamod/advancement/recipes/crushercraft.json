@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:cursher_craft"
+        "recipes": "palamod:cursher_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

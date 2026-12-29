@@ -44,8 +44,8 @@ public class UploaderguiScreen extends AbstractContainerScreen<UploaderguiMenu> 
 	private static final Identifier IMAGE_5 = Identifier.parse("palamod:textures/screens/text_red_background_left.png");
 	private static final Identifier IMAGE_6 = Identifier.parse("palamod:textures/screens/text_red_background_right.png");
 
-	public UploaderguiScreen(UploaderguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 220, 180);
+	public UploaderguiScreen(UploaderguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 220, 180);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -81,6 +81,7 @@ public class UploaderguiScreen extends AbstractContainerScreen<UploaderguiMenu> 
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 220, 180, 220, 180);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 28, this.topPos + 72, 0, 0, 50, 16, 50, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 43, this.topPos + 72, 0, 0, 50, 16, 50, 16);

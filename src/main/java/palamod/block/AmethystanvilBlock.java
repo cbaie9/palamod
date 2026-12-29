@@ -39,16 +39,8 @@ import net.minecraft.core.BlockPos;
 
 import io.netty.buffer.Unpooled;
 
-import com.mojang.serialization.MapCodec;
-
 public class AmethystanvilBlock extends FallingBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
-	public static final MapCodec<AmethystanvilBlock> CODEC = simpleCodec(AmethystanvilBlock::new);
-
-	@Override
-	public MapCodec<AmethystanvilBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	public int getDustColor(BlockState blockstate, BlockGetter world, BlockPos pos) {

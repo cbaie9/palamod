@@ -13,7 +13,7 @@ public class ToolresetopenProcedure {
 	public static void execute(LevelAccessor world) {
 		double nloop = 0;
 		nloop = 0;
-		for (int index0 = 0; index0 < 100; index0++) {
+		for (int _i1 = 0; _i1 < 100; _i1++) {
 			if (world instanceof ServerLevel _serverLevel) {
 				BlockEntity _be = _serverLevel.getBlockEntity(new BlockPos(0, 10, 0));
 				if (_be instanceof Container _container) {

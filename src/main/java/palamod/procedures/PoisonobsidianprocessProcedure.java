@@ -14,8 +14,7 @@ public class PoisonobsidianprocessProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
 		world.destroyBlock(BlockPos.containing(x, y, z), false);
 		if (world instanceof ServerLevel _level)
-			_level.getServer().getCommands().performPrefixedCommand(
-					new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 					"summon potion ~ ~1 ~ {Item:{id:\"palamod:magic_tnt\",Count:1,tag:{CustomPotionEffects:[{Id:19,Duration:1000,Amplifier:2,ShowParticles:0b}],CustomPotionColor:15879758}}}");
 	}
 }

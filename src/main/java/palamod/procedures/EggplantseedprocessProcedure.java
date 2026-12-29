@@ -20,7 +20,7 @@ public class EggplantseedprocessProcedure {
 			world.setBlock(BlockPos.containing(x, y + 1, z), PalamodModBlocks.EGGPLANT_0.get().defaultBlockState(), 3);
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(PalamodModItems.EGGPLANT_SEED.get());
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 		}
 	}

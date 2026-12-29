@@ -41,8 +41,8 @@ public class GrinderguiScreen extends AbstractContainerScreen<GrinderguiMenu> im
 	private static final Identifier SPRITE_2 = Identifier.parse("palamod:textures/screens/arrow_right_furnace_sprite.png");
 	private static final Identifier SPRITE_3 = Identifier.parse("palamod:textures/screens/arrow_right_furnace_sprite.png");
 
-	public GrinderguiScreen(GrinderguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 215, 163);
+	public GrinderguiScreen(GrinderguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 215, 163);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -63,6 +63,7 @@ public class GrinderguiScreen extends AbstractContainerScreen<GrinderguiMenu> im
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 215, 163, 215, 163);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 160, this.topPos + 63, 0, 0, 37, 7, 37, 7);
 		if (LightbluegrinderonProcedure.execute(world, x, y, z)) {

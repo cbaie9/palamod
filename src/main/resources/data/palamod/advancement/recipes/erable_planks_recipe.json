@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:erable_planks_recipe"
+        "recipes": "palamod:erable_planks_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

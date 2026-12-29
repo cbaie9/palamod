@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:titane_armor_leggings_recipe"
+        "recipes": "palamod:titane_armor_leggings_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

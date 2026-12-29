@@ -23,8 +23,8 @@ public class BackpackendiumScreen extends AbstractContainerScreen<Backpackendium
 	private boolean menuStateUpdateActive = false;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/backpackendium.png");
 
-	public BackpackendiumScreen(BackpackendiumMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 249, 220);
+	public BackpackendiumScreen(BackpackendiumMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 249, 220);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -45,6 +45,7 @@ public class BackpackendiumScreen extends AbstractContainerScreen<Backpackendium
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 249, 220, 249, 220);
 	}
 

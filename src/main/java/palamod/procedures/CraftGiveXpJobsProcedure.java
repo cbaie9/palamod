@@ -6,6 +6,7 @@ import palamod.init.PalamodModGameRules;
 import palamod.PalamodMod;
 
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.ItemStack;
@@ -48,25 +49,65 @@ public class CraftGiveXpJobsProcedure {
 				money = ReadMoneyFileProcedure.execute(entity);
 				if (jobs.exists() && !(entity instanceof Player _plr2 && _plr2.gameMode() == GameType.CREATIVE) && money.exists()) {
 					{
-						try {
-							BufferedReader bufferedReader = new BufferedReader(new FileReader(jobs));
-							StringBuilder jsonstringbuilder = new StringBuilder();
-							String line;
-							while ((line = bufferedReader.readLine()) != null) {
-								jsonstringbuilder.append(line);
+						com.google.gson.JsonObject _fm_main_read = new Object() {
+							public com.google.gson.JsonObject read(File _file) {
+								try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+									com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+									if (_element.isJsonObject())
+										return _element.getAsJsonObject();
+									if (_element.isJsonNull())
+										return new com.google.gson.JsonObject();
+									PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+								} catch (IOException | RuntimeException e) {
+									PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+								}
+								return null;
 							}
-							bufferedReader.close();
-							main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-							if (world.getGameTime() > main.get("xpstreak_time_miner").getAsDouble()) {
+						}.read(jobs);
+						if (_fm_main_read != null) {
+							main = _fm_main_read;
+							if ((world instanceof Level _level4 ? _level4.getDefaultClockTime() : 0) > new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main, "xpstreak_time_miner")) {
 								main.addProperty("xpstreak_miner", 0);
 							}
-							if (world.getGameTime() > main.get("xpstreak_time_farmer").getAsDouble()) {
+							if ((world instanceof Level _level7 ? _level7.getDefaultClockTime() : 0) > new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main, "xpstreak_time_farmer")) {
 								main.addProperty("xpstreak_farmer", 0);
 							}
-							if (world.getGameTime() > main.get("xpstreak_time_hunter").getAsDouble()) {
+							if ((world instanceof Level _level10 ? _level10.getDefaultClockTime() : 0) > new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main, "xpstreak_time_hunter")) {
 								main.addProperty("xpstreak_hunter", 0);
 							}
-							if (world.getGameTime() > main.get("xpstreak_time_alchi").getAsDouble()) {
+							if ((world instanceof Level _level13 ? _level13.getDefaultClockTime() : 0) > new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main, "xpstreak_time_alchi")) {
 								main.addProperty("xpstreak_alchi", 0);
 							}
 							xp_receive = GetXpcraftjobsProcedure.execute(entity, item, type_of_recipe);
@@ -95,7 +136,15 @@ public class CraftGiveXpJobsProcedure {
 										&& (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == PalamodModItems.XP_BOTTLE.get()) {
 									{
 										final String _tagName = "xp_jobs";
-										final double _tagValue = (xp_receive * main.get("multi_exp").getAsDouble() * item.getCount()
+										final double _tagValue = (xp_receive * new Object() {
+											public double get(com.google.gson.JsonObject _json, String _name) {
+												try {
+													return _json.get(_name).getAsDouble();
+												} catch (Exception e) {
+													return 0;
+												}
+											}
+										}.get(main, "multi_exp") * item.getCount()
 												+ (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("xp_jobs", 0));
 										CustomData.update(DataComponents.CUSTOM_DATA, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY), tag -> tag.putDouble(_tagName, _tagValue));
 									}
@@ -105,28 +154,68 @@ public class CraftGiveXpJobsProcedure {
 										CustomData.update(DataComponents.CUSTOM_DATA, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY), tag -> tag.putDouble(_tagName, _tagValue));
 									}
 								} else {
-									main.addProperty(("xp_" + jobs_string), (xp_receive * main.get("multi_exp").getAsDouble() * item.getCount() + main.get(("xp_" + jobs_string)).getAsDouble()));
+									main.addProperty(("xp_" + jobs_string), (xp_receive * new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(main, "multi_exp") * item.getCount() + new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(main, ("xp_" + jobs_string))));
 								}
-								main.addProperty(("xpstreak_" + jobs_string), (xp_receive * main.get("multi_exp").getAsDouble() * item.getCount() + main.get(("xpstreak_" + jobs_string)).getAsDouble()));
-								main.addProperty(("xpstreak_time_" + jobs_string), (world.getGameTime() + 80));
+								main.addProperty(("xpstreak_" + jobs_string), (xp_receive * new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main, "multi_exp") * item.getCount() + new Object() {
+									public double get(com.google.gson.JsonObject _json, String _name) {
+										try {
+											return _json.get(_name).getAsDouble();
+										} catch (Exception e) {
+											return 0;
+										}
+									}
+								}.get(main, ("xpstreak_" + jobs_string))));
+								main.addProperty(("xpstreak_time_" + jobs_string), ((world instanceof Level _level46 ? _level46.getDefaultClockTime() : 0) + 80));
 								if (entity instanceof ServerPlayer _player)
-									_player.sendSystemMessage(Component.literal((Component.translatable("palamod.procedure.jobswin1").getString() + ""
-											+ (xp_receive * main.get("multi_exp").getAsDouble() * item.getCount() + main.get(("xpstreak_" + jobs_string)).getAsDouble()) + Component.translatable("palamod.procedure.jobswin2craft").getString() + " "
+									_player.sendSystemMessage(Component.literal((Component.translatable("palamod.procedure.jobswin1").getString() + "" + (xp_receive * new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(main, "multi_exp") * item.getCount() + new Object() {
+										public double get(com.google.gson.JsonObject _json, String _name) {
+											try {
+												return _json.get(_name).getAsDouble();
+											} catch (Exception e) {
+												return 0;
+											}
+										}
+									}.get(main, ("xpstreak_" + jobs_string))) + Component.translatable("palamod.procedure.jobswin2craft").getString() + " "
 											+ Component.translatable(((BuiltInRegistries.ITEM.getKey(item.getItem()).toString()).replace("minecraft:", ("" + item).contains("palamod") ? "item.palamod." : "item.minecraft."))).getString())), true);
 							}
-						} catch (IOException e) {
-							e.printStackTrace();
 						}
 					}
-					{
-						com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-						try {
-							FileWriter fileWriter = new FileWriter(jobs);
-							fileWriter.write(mainGSONBuilderVariable.toJson(main));
-							fileWriter.close();
-						} catch (IOException exception) {
-							exception.printStackTrace();
-						}
+					try (FileWriter _fmJsonWriter = new FileWriter(jobs, java.nio.charset.StandardCharsets.UTF_8)) {
+						_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+					} catch (IOException e) {
+						PalamodMod.LOGGER.error("Failed to write JSON file " + jobs, e);
 					}
 				}
 			}

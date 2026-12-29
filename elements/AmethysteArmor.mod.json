@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "armor",
   "definition": {
     "enableHelmet": true,
@@ -86,6 +86,7 @@
     "repairItems": [
       "CUSTOM:Amethyste"
     ],
-    "rarity": "COMMON"
+    "rarity": "COMMON",
+    "attributeModifiers": []
   }
 }

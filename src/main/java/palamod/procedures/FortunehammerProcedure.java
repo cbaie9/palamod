@@ -29,9 +29,9 @@ public class FortunehammerProcedure {
 		String tag = "";
 		tag = "mineable/pickaxe";
 		i = -1;
-		for (int index0 = 0; index0 < 3; index0++) {
+		for (int _i1 = 0; _i1 < 3; _i1++) {
 			j = -1;
-			for (int index1 = 0; index1 < 3; index1++) {
+			for (int _i2 = 0; _i2 < 3; _i2++) {
 				if (i != 0 || j != 0) {
 					if (entity.getXRot() > 40 || entity.getXRot() < -40) {
 						if ((world.getBlockState(BlockPos.containing(x + i, y, z + j))).is(BlockTags.create(Identifier.parse((tag).toLowerCase(java.util.Locale.ENGLISH))))) {

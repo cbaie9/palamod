@@ -51,8 +51,8 @@ public class SticknewhelpScreen extends AbstractContainerScreen<SticknewhelpMenu
 	private static final Identifier IMAGE_5 = Identifier.parse("palamod:textures/screens/arrow_new.png");
 	private static final Identifier IMAGE_6 = Identifier.parse("palamod:textures/screens/mid_gray_line.png");
 
-	public SticknewhelpScreen(SticknewhelpMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 400, 225);
+	public SticknewhelpScreen(SticknewhelpMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 400, 225);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -79,6 +79,7 @@ public class SticknewhelpScreen extends AbstractContainerScreen<SticknewhelpMenu
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 400, 225, 400, 225);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 0, this.topPos + 0, 0, 0, 100, 24, 100, 24);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 99, this.topPos + 0, 0, 0, 100, 24, 100, 24);

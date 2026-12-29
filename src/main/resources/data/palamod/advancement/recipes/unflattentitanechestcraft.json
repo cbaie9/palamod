@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:unflattentitanechestcraft"
+        "recipes": "palamod:unflattentitanechestcraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

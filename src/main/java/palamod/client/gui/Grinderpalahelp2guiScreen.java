@@ -44,8 +44,8 @@ public class Grinderpalahelp2guiScreen extends AbstractContainerScreen<Grinderpa
 	private static final Identifier IMAGE_8 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
 	private static final Identifier IMAGE_9 = Identifier.parse("palamod:textures/screens/grinder_block_front16.png");
 
-	public Grinderpalahelp2guiScreen(Grinderpalahelp2guiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 330, 200);
+	public Grinderpalahelp2guiScreen(Grinderpalahelp2guiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 330, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -66,6 +66,7 @@ public class Grinderpalahelp2guiScreen extends AbstractContainerScreen<Grinderpa
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 330, 200, 330, 200);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 68, this.topPos + 3, 0, 0, -1, -1, -1, -1);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 16, this.topPos + 144, 0, 0, 45, 46, 45, 46);

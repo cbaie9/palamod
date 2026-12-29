@@ -1,5 +1,7 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.minecraft.world.entity.Entity;
 
 import java.io.IOException;
@@ -18,33 +20,151 @@ public class GetnextlevelxphunterProcedure {
 		jobs = GetjobsfileProcedure.execute(entity);
 		if (jobs.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(jobs));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_main_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					lvl = main.get("lvl_hunter").getAsDouble() + 1;
-					if (0 <= main.get("lvl_hunter").getAsDouble() && 9 >= main.get("lvl_hunter").getAsDouble()) {
+				}.read(jobs);
+				if (_fm_main_read != null) {
+					main = _fm_main_read;
+					lvl = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter") + 1;
+					if (0 <= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter") && 9 >= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter")) {
 						output = Math.pow(435.6292733199 * lvl, 1.30951646);
-					} else if (10 <= main.get("lvl_hunter").getAsDouble() && 14 >= main.get("lvl_hunter").getAsDouble()) {
+					} else if (10 <= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter") && 14 >= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter")) {
 						output = Math.pow(171.2616392443 * lvl, 1.7688843774);
-					} else if (15 <= main.get("lvl_hunter").getAsDouble() && 19 >= main.get("lvl_hunter").getAsDouble()) {
+					} else if (15 <= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter") && 19 >= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter")) {
 						output = Math.pow(121.6760052337 * lvl, 1.8976294404);
-					} else if (20 <= main.get("lvl_hunter").getAsDouble() && 29 >= main.get("lvl_hunter").getAsDouble()) {
+					} else if (20 <= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter") && 29 >= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter")) {
 						output = Math.pow(88.4059273476 * lvl, 2.0044827636);
-					} else if (30 <= main.get("lvl_hunter").getAsDouble() && 39 >= main.get("lvl_hunter").getAsDouble()) {
+					} else if (30 <= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter") && 39 >= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter")) {
 						output = Math.pow(67.1551422088 * lvl, 2.0862726528);
-					} else if (40 <= main.get("lvl_hunter").getAsDouble() && 49 >= main.get("lvl_hunter").getAsDouble()) {
+					} else if (40 <= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter") && 49 >= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter")) {
 						output = Math.pow(56.7868999727 * lvl, 2.1320486715);
-					} else if (50 <= main.get("lvl_hunter").getAsDouble()) {
+					} else if (50 <= new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(main, "lvl_hunter")) {
 						output = Math.pow(45.0822595645 * lvl, 2.19000911781);
 					}
-				} catch (IOException e) {
-					e.printStackTrace();
 				}
 			}
 		}

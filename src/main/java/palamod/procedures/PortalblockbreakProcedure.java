@@ -1,5 +1,6 @@
 package palamod.procedures;
 
+import palamod.init.PalamodModGameRules;
 import palamod.init.PalamodModBlocks;
 
 import palamod.PalamodMod;
@@ -31,7 +32,7 @@ public class PortalblockbreakProcedure {
 		boolean pass = false;
 		boolean master_check = false;
 		PalamodMod.LOGGER.debug("break portal via ");
-		for (int index0 = 0; index0 < 4; index0++) {
+		for (int _i1 = 0; _i1 < 4; _i1++) {
 			if (loop == 0) {
 				active = PalamodModBlocks.AMETHYST_PORTALBLOCK.get().defaultBlockState();
 				shiny_wood = PalamodModBlocks.SHINY_JACARANDA_WOOD.get().defaultBlockState();
@@ -48,6 +49,25 @@ public class PortalblockbreakProcedure {
 				active = PalamodModBlocks.ENDIUM_PORTAL_BLOCK.get().defaultBlockState();
 				shiny_wood = PalamodModBlocks.SHINY_OSTRYA_WOOD.get().defaultBlockState();
 				angle_block = PalamodModBlocks.ENDIUM_PORTAL_ANGLE_BLOCK.get().defaultBlockState();
+			}
+			int horizontalRadiusSquare = (int) 8 - 1;
+			int verticalRadiusSquare = (int) 3 - 1;
+			int yIterationsSquare = verticalRadiusSquare;
+			for (int i = -yIterationsSquare; i <= yIterationsSquare; i++) {
+				for (int xi = -horizontalRadiusSquare; xi <= horizontalRadiusSquare; xi++) {
+					for (int zi = -horizontalRadiusSquare; zi <= horizontalRadiusSquare; zi++) {
+						// Execute the desired statements within the square/cube
+						if (active.getBlock() == (world.getBlockState(BlockPos.containing(x + xi, y + i, z + zi))).getBlock()) {
+							x_core = x + xi;
+							y_core = y + i;
+							z_core = z + zi;
+							pass = true;
+							if (world instanceof ServerLevel _serverLevelGR9 && _serverLevelGR9.getGameRules().get(PalamodModGameRules.PALAMODDEBUGLOG.get())) {
+								PalamodMod.LOGGER.info(("Core :  x : " + x_core + " y : " + y_core + " z : " + z_core + "\n" + "pass mode : " + active));
+							}
+						}
+					}
+				}
 			}
 			if (pass) {
 				break;
@@ -134,7 +154,8 @@ public class PortalblockbreakProcedure {
 				BlockEntity _blockEntity = world.getBlockEntity(_bp);
 				BlockState _bs = world.getBlockState(_bp);
 				if (_blockEntity != null) {
-					_blockEntity.getPersistentData().put("key", (CompoundTag) ItemStack.OPTIONAL_CODEC.encode(new ItemStack(Blocks.AIR), NbtOps.INSTANCE, new CompoundTag()).result().orElseGet(CompoundTag::new));
+					_blockEntity.getPersistentData().put("key",
+							(CompoundTag) ItemStack.OPTIONAL_CODEC.encode(new ItemStack(Blocks.AIR), world.registryAccess().createSerializationContext(NbtOps.INSTANCE), new CompoundTag()).result().orElseGet(CompoundTag::new));
 					_blockEntity.getPersistentData().putString("position", "None");
 				}
 				if (world instanceof Level _level)
@@ -160,7 +181,7 @@ public class PortalblockbreakProcedure {
 	private static ItemStack getBlockNBTItemStack(LevelAccessor world, BlockPos pos, String tag) {
 		BlockEntity blockEntity = world.getBlockEntity(pos);
 		if (blockEntity != null)
-			return ItemStack.OPTIONAL_CODEC.parse(NbtOps.INSTANCE, blockEntity.getPersistentData().getCompoundOrEmpty(tag)).result().orElse(ItemStack.EMPTY);
+			return ItemStack.OPTIONAL_CODEC.parse(world.registryAccess().createSerializationContext(NbtOps.INSTANCE), blockEntity.getPersistentData().getCompoundOrEmpty(tag)).result().orElse(ItemStack.EMPTY);
 		return ItemStack.EMPTY;
 	}
 

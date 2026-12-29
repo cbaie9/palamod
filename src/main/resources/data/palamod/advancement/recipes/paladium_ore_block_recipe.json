@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:paladium_ore_block_recipe"
+        "recipes": "palamod:paladium_ore_block_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

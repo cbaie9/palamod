@@ -23,8 +23,8 @@ public class TypesettingtablestorageScreen extends AbstractContainerScreen<Types
 	private boolean menuStateUpdateActive = false;
 	private static final Identifier BACKGROUND = Identifier.parse("palamod:textures/screens/typesettingtablestorage.png");
 
-	public TypesettingtablestorageScreen(TypesettingtablestorageMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 32, 32);
+	public TypesettingtablestorageScreen(TypesettingtablestorageMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 32, 32);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -45,6 +45,7 @@ public class TypesettingtablestorageScreen extends AbstractContainerScreen<Types
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 	}
 

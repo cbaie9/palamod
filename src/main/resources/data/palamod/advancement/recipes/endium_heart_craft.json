@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:endium_heart_craft"
+        "recipes": "palamod:endium_heart_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

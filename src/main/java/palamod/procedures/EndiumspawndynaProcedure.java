@@ -25,7 +25,7 @@ public class EndiumspawndynaProcedure {
 		if (!(entity instanceof Player _plr4 && _plr4.gameMode() == GameType.CREATIVE)) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(PalamodModItems.ENDIUM_DYNAMITE.get());
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 		}
 	}

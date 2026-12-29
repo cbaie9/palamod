@@ -11,7 +11,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.tags.TagKey;
@@ -22,11 +21,11 @@ import net.minecraft.core.registries.Registries;
 
 import java.util.function.Consumer;
 
-public class GreenpaladiumhoeItem extends HoeItem {
+public class GreenpaladiumhoeItem extends Item {
 	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 5000, 4f, 0, 2, TagKey.create(Registries.ITEM, Identifier.parse("palamod:green_paladium_hoe_repair_items")));
 
 	public GreenpaladiumhoeItem(Item.Properties properties) {
-		super(TOOL_MATERIAL, 3f, -3f, properties);
+		super(properties.hoe(TOOL_MATERIAL, 3f, -3f));
 	}
 
 	@Override

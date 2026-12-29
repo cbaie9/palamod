@@ -41,21 +41,59 @@ public class GetXpcraftjobsentityProcedure {
 		jobs = GetjobsfileProcedure.execute(sourceentity);
 		if (jobs.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(jobs));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_jobs_main_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					jobs_main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					lvl = jobs_main.get("lvl_miner").getAsDouble();
-					lvl_farmer = jobs_main.get("lvl_farmer").getAsDouble();
-					lvl_hunter = jobs_main.get("lvl_hunter").getAsDouble();
-					lvl_alchi = jobs_main.get("lvl_alchi").getAsDouble();
-				} catch (IOException e) {
-					e.printStackTrace();
+				}.read(jobs);
+				if (_fm_jobs_main_read != null) {
+					jobs_main = _fm_jobs_main_read;
+					lvl = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(jobs_main, "lvl_miner");
+					lvl_farmer = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(jobs_main, "lvl_farmer");
+					lvl_hunter = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(jobs_main, "lvl_hunter");
+					lvl_alchi = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(jobs_main, "lvl_alchi");
 				}
 			}
 			PalamodMod.LOGGER.info(((entity instanceof Pig) + " " + BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString()));

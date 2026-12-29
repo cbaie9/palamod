@@ -21,8 +21,7 @@ public class OxeventProcedure {
 			return;
 		if (DoubleArgumentType.getDouble(arguments, "eventcode") == 4201987) {
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"tellraw @p {\"text\":\"Merci pour la partcipation \u00E0 l'event, profite de \u00E7a pendant que je fait des test\",\"color\":\"green\"}");
 			if (entity instanceof ServerPlayer _player)
 				_player.setGameMode(GameType.CREATIVE);

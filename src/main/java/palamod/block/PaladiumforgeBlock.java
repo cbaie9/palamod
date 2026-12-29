@@ -6,6 +6,7 @@ import palamod.procedures.ForgesetupProcedure;
 import palamod.procedures.ForgeprocessProcedure;
 import palamod.procedures.CraftableToolTipTextProcedure;
 
+import palamod.init.PalamodModMenus;
 import palamod.init.PalamodModBlocks;
 
 import palamod.block.entity.PaladiumforgeBlockEntity;
@@ -49,7 +50,7 @@ import java.util.function.Consumer;
 
 import io.netty.buffer.Unpooled;
 
-public class PaladiumforgeBlock extends Block implements EntityBlock {
+public class PaladiumforgeBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public PaladiumforgeBlock(BlockBehaviour.Properties properties) {
@@ -116,6 +117,11 @@ public class PaladiumforgeBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return ForgeguiMenu.class;
 	}
 
 	@Override

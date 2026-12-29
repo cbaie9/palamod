@@ -1,13 +1,14 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "potioneffect",
   "definition": {
     "effectName": "Double experience boost",
-    "icon": "potion_job_x2.png",
+    "icon": "potion_job_x2",
     "color": {
       "value": -10027264,
       "falpha": 0.0
     },
+    "onAddedSound": "",
     "isInstant": false,
     "mobEffectCategory": "BENEFICIAL",
     "renderStatusInInventory": true,

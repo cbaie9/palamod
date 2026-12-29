@@ -3,10 +3,12 @@
   "pools": [
     {
       "rolls": {
+        "type": "minecraft:uniform",
         "min": 1,
         "max": 50
       },
       "bonus_rolls": {
+        "type": "minecraft:uniform",
         "min": 1,
         "max": 10
       },
@@ -15,10 +17,11 @@
           "type": "minecraft:item",
           "name": "palamod:paladium_block",
           "weight": 60,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 16
               }
@@ -29,14 +32,15 @@
           "type": "minecraft:item",
           "name": "palamod:paladium_armor_helmet",
           "weight": 50,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             },
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 5
               }
@@ -47,14 +51,15 @@
           "type": "minecraft:item",
           "name": "palamod:paladium_armor_chestplate",
           "weight": 50,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             },
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 5
               }
@@ -65,14 +70,15 @@
           "type": "minecraft:item",
           "name": "palamod:paladium_armor_leggings",
           "weight": 50,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             },
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 5
               }
@@ -83,14 +89,15 @@
           "type": "minecraft:item",
           "name": "palamod:paladium_armor_boots",
           "weight": 50,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             },
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 5
               }
@@ -101,10 +108,11 @@
           "type": "minecraft:item",
           "name": "palamod:endium_nugget",
           "weight": 5,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 2
               }
@@ -115,10 +123,11 @@
           "type": "minecraft:item",
           "name": "palamod:lucky_block",
           "weight": 70,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 64
               }
@@ -129,10 +138,11 @@
           "type": "minecraft:item",
           "name": "palamod:amethyst_block",
           "weight": 100,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 64
               }
@@ -143,9 +153,9 @@
           "type": "minecraft:item",
           "name": "palamod:paladium_machine",
           "weight": 20,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -154,9 +164,9 @@
           "type": "minecraft:item",
           "name": "palamod:jump_stick",
           "weight": 30,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]

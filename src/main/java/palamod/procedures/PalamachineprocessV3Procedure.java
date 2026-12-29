@@ -40,11 +40,11 @@ public class PalamachineprocessV3Procedure {
 					}
 				}
 				if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "palamachine_timer") >= 60) {
-					for (int index0 = 0; index0 < 5; index0++) {
+					for (int _i1 = 0; _i1 < 5; _i1++) {
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 							if (_be instanceof Container _container) {
-								_container.getItem((int) iloop).shrink(1);
+								_container.removeItem((int) iloop, 1);
 							}
 						}
 						iloop = iloop + 1;

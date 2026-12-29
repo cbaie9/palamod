@@ -36,8 +36,8 @@ public class XpbushpalahelpguiScreen extends AbstractContainerScreen<Xpbushpalah
 	private static final Identifier IMAGE_3 = Identifier.parse("palamod:textures/screens/left_gray_line.png");
 	private static final Identifier IMAGE_4 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
 
-	public XpbushpalahelpguiScreen(XpbushpalahelpguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 200, 166);
+	public XpbushpalahelpguiScreen(XpbushpalahelpguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 200, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -58,6 +58,7 @@ public class XpbushpalahelpguiScreen extends AbstractContainerScreen<Xpbushpalah
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 200, 166, 200, 166);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 4, this.topPos + 80, 0, 0, 32, 32, 32, 32);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 6, this.topPos + 124, 0, 0, 16, 16, 16, 16);

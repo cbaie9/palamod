@@ -36,8 +36,8 @@ public class PalamachinepalahelpguiScreen extends AbstractContainerScreen<Palama
 	private Button button_menu;
 	private static final Identifier BACKGROUND = Identifier.parse("palamod:textures/screens/palamachinepalahelpgui.png");
 
-	public PalamachinepalahelpguiScreen(PalamachinepalahelpguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 215, 200);
+	public PalamachinepalahelpguiScreen(PalamachinepalahelpguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 215, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -58,6 +58,7 @@ public class PalamachinepalahelpguiScreen extends AbstractContainerScreen<Palama
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 	}
 

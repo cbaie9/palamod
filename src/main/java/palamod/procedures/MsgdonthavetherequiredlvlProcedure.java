@@ -17,13 +17,11 @@ public class MsgdonthavetherequiredlvlProcedure {
 		if (entity == null)
 			return;
 		if (world instanceof ServerLevel _level)
-			_level.getServer().getCommands().performPrefixedCommand(
-					new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 					"tellraw @p [\"\",{\"text\":\"[ \",\"color\":\"dark_red\"},{\"text\":\"Palamod\",\"color\":\"gold\"},{\"text\":\" ]\",\"color\":\"dark_red\"},{\"text\":\" :\",\"color\":\"white\"},{\"text\":\" You don't have the required jobs level do that action, refer the jobs craft gui to know the exact level \",\"color\":\"#FF5800\"},{\"text\":\"  \"}]");
 		if (hasEntityPermissionLevel(entity, 2)) {
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"tellraw @p [\"\",{\"text\":\"[ \",\"color\":\"dark_red\"},{\"text\":\"Palamod\",\"color\":\"gold\"},{\"text\":\" ]\",\"color\":\"dark_red\"},{\"text\":\" ->\",\"color\":\"green\"},{\"text\":\"  [ \",\"color\":\"dark_blue\"},{\"text\":\"hint\",\"color\":\"aqua\"},{\"text\":\" ]\",\"color\":\"dark_blue\"},{\"text\":\" : \"},{\"text\":\"you seem to be an operator on this server, \",\"color\":\"#FF5E00\"},{\"text\":\"change the gamerule \\\"Locked_use\\\" to allow everyone to use the items without retriction \",\"color\":\"#FF5E00\",\"clickEvent\":{\"action\":\"suggest_command\",\"value\":\"/gamerule lockeduse false\"}},{\"text\":\"  \"}]");
 		}
 	}

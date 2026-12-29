@@ -31,8 +31,8 @@ public class AuthsafeguiScreen extends AbstractContainerScreen<AuthsafeguiMenu> 
 	private Button button_open;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/authsafegui.png");
 
-	public AuthsafeguiScreen(AuthsafeguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 150, 60);
+	public AuthsafeguiScreen(AuthsafeguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 150, 60);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -58,6 +58,7 @@ public class AuthsafeguiScreen extends AbstractContainerScreen<AuthsafeguiMenu> 
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 150, 60, 150, 60);
 	}
 
@@ -88,7 +89,7 @@ public class AuthsafeguiScreen extends AbstractContainerScreen<AuthsafeguiMenu> 
 	@Override
 	public void init() {
 		super.init();
-		code_check = new EditBox(this.font, this.leftPos + 4, this.topPos + 16, 118, 18, Component.translatable("gui.palamod.authsafegui.code_check"));
+		code_check = new EditBox(this.font, this.leftPos + 3, this.topPos + 15, 120, 20, Component.translatable("gui.palamod.authsafegui.code_check"));
 		code_check.setMaxLength(8192);
 		code_check.setResponder(content -> {
 			if (!menuStateUpdateActive)

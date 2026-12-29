@@ -36,8 +36,8 @@ public class FluidpalahelpScreen extends AbstractContainerScreen<FluidpalahelpMe
 	private static final Identifier IMAGE_3 = Identifier.parse("palamod:textures/screens/left_gray_line.png");
 	private static final Identifier IMAGE_4 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
 
-	public FluidpalahelpScreen(FluidpalahelpMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 200, 200);
+	public FluidpalahelpScreen(FluidpalahelpMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 200, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -58,6 +58,7 @@ public class FluidpalahelpScreen extends AbstractContainerScreen<FluidpalahelpMe
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 200, 200, 200, 200);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 6, this.topPos + 37, 0, 0, 22, 21, 22, 21);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 3, this.topPos + 112, 0, 0, 21, 21, 21, 21);

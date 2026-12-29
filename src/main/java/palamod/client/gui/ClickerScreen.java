@@ -50,8 +50,8 @@ public class ClickerScreen extends AbstractContainerScreen<ClickerMenu> implemen
 	private static final Identifier SPRITE_1 = Identifier.parse("palamod:textures/screens/numbers_mc_dungeons.png");
 	private static final Identifier SPRITE_2 = Identifier.parse("palamod:textures/screens/numbers_mc_dungeons.png");
 
-	public ClickerScreen(ClickerMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 360, 210);
+	public ClickerScreen(ClickerMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 360, 210);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -72,6 +72,7 @@ public class ClickerScreen extends AbstractContainerScreen<ClickerMenu> implemen
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 360, 210, 360, 210);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 260, this.topPos + 38, 0, 0, 88, 21, 88, 21);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 260, this.topPos + 61, 0, 0, 88, 21, 88, 21);
@@ -163,10 +164,7 @@ public class ClickerScreen extends AbstractContainerScreen<ClickerMenu> implemen
 				}) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-				int x = ClickerScreen.this.x;
-				int y = ClickerScreen.this.y;
-				if (ClickerconditionpageupProcedure.execute(world))
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
 			}
 		};
 		this.addRenderableWidget(imagebutton_page_up_clicker);
@@ -180,12 +178,16 @@ public class ClickerScreen extends AbstractContainerScreen<ClickerMenu> implemen
 		}) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-				int x = ClickerScreen.this.x;
-				int y = ClickerScreen.this.y;
-				if (ClickerconditionpagedownProcedure.execute(world))
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
 			}
 		};
 		this.addRenderableWidget(imagebutton_page_down);
+	}
+
+	@Override
+	protected void containerTick() {
+		super.containerTick();
+		this.imagebutton_page_up_clicker.visible = ClickerconditionpageupProcedure.execute(world);
+		this.imagebutton_page_down.visible = ClickerconditionpagedownProcedure.execute(world);
 	}
 }

@@ -204,7 +204,6 @@ public class GodvillagerEntity extends Villager {
 	@Override
 	public Villager getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
 		GodvillagerEntity retval = PalamodModEntities.GODVILLAGER.get().create(serverWorld, EntitySpawnReason.BREEDING);
-		retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), EntitySpawnReason.BREEDING, null);
 		return retval;
 	}
 
@@ -216,6 +215,11 @@ public class GodvillagerEntity extends Villager {
 		Level world = this.level();
 		Entity entity = this;
 		return false;
+	}
+
+	@Override
+	public boolean canBreatheUnderwater() {
+		return !this.canDrownInFluidType(NeoForgeMod.WATER_TYPE.value());
 	}
 
 	@Override

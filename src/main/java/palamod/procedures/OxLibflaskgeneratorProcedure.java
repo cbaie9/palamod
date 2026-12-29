@@ -6,6 +6,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Prediction;
 import net.minecraft.core.component.DataComponents;
 
 public class OxLibflaskgeneratorProcedure {
@@ -53,7 +54,7 @@ public class OxLibflaskgeneratorProcedure {
 		if (entity instanceof Player _player) {
 			ItemStack _setstack = flask.copy();
 			_setstack.setCount(1);
-			_player.getInventory().placeItemBackInInventory(_setstack);
+			_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 		}
 	}
 }

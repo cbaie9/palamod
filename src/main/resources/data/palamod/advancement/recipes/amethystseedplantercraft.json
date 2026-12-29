@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:amethyst_seedplanter_craft"
+        "recipes": "palamod:amethyst_seedplanter_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

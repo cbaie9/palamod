@@ -7,6 +7,7 @@ import palamod.init.PalamodModItems;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 
@@ -18,13 +19,13 @@ public class CloseguifaccreateProcedure {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = new ItemStack(PalamodModItems.PALADIUM_INGOT.get()).copy();
 				_setstack.setCount((int) parseDouble(PalamodModVariables.faction_create_ing));
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 		} else if ((PalamodModVariables.faction_create_ing).equals("You can now create the faction")) {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = new ItemStack(PalamodModItems.PALADIUM_INGOT.get()).copy();
 				_setstack.setCount(100);
-				_player.getInventory().placeItemBackInInventory(_setstack);
+				_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 			}
 		}
 		if (entity instanceof ServerPlayer _player)

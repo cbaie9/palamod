@@ -34,8 +34,8 @@ public class SpecialmoneypanelScreen extends AbstractContainerScreen<Specialmone
 	private Button button_give;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/specialmoneypanel.png");
 
-	public SpecialmoneypanelScreen(SpecialmoneypanelMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 224);
+	public SpecialmoneypanelScreen(SpecialmoneypanelMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 224);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -70,6 +70,7 @@ public class SpecialmoneypanelScreen extends AbstractContainerScreen<Specialmone
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 176, 224, 176, 224);
 	}
 
@@ -106,7 +107,7 @@ public class SpecialmoneypanelScreen extends AbstractContainerScreen<Specialmone
 	@Override
 	public void init() {
 		super.init();
-		player_name = new EditBox(this.font, this.leftPos + 8, this.topPos + 19, 118, 18, Component.translatable("gui.palamod.specialmoneypanel.player_name"));
+		player_name = new EditBox(this.font, this.leftPos + 7, this.topPos + 18, 120, 20, Component.translatable("gui.palamod.specialmoneypanel.player_name"));
 		player_name.setMaxLength(8192);
 		player_name.setResponder(content -> {
 			if (!menuStateUpdateActive)
@@ -114,7 +115,7 @@ public class SpecialmoneypanelScreen extends AbstractContainerScreen<Specialmone
 		});
 		player_name.setHint(Component.translatable("gui.palamod.specialmoneypanel.player_name"));
 		this.addWidget(this.player_name);
-		money = new EditBox(this.font, this.leftPos + 8, this.topPos + 51, 118, 18, Component.translatable("gui.palamod.specialmoneypanel.money"));
+		money = new EditBox(this.font, this.leftPos + 7, this.topPos + 50, 120, 20, Component.translatable("gui.palamod.specialmoneypanel.money"));
 		money.setMaxLength(8192);
 		money.setResponder(content -> {
 			if (!menuStateUpdateActive)

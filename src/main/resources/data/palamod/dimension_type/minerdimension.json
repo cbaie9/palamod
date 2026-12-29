@@ -1,9 +1,31 @@
 {
   "attributes": {
+    "minecraft:audio/background_music": {
+      "creative": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.creative"
+      },
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.game"
+      }
+    },
     "minecraft:gameplay/piglins_zombify": false,
-    "minecraft:visual/sun_angle": 1.5,
+    "minecraft:gameplay/bed_rule": {
+      "can_set_spawn": "never",
+      "can_sleep": "never",
+      "destroy_on_use": true
+    },
+    "minecraft:gameplay/straw_bed_rule": {
+      "can_set_spawn": "never",
+      "can_sleep": "never",
+      "destroy_on_use": true
+    },
     "minecraft:visual/cloud_height": 256,
     "minecraft:visual/cloud_color": "#ccffffff",
+    "minecraft:visual/ambient_light_color": "#ffffff",
     "minecraft:visual/sunrise_sunset_color": {
       "modifier": "override",
       "argument": 0
@@ -18,6 +40,11 @@
   "ambient_light": 1,
   "infiniburn": "#minecraft:infiniburn_overworld",
   "has_fixed_time": true,
+  "timelines": [
+    "minecraft:villager_schedule",
+    "palamod:minerdimension_fixed"
+  ],
+  "default_clock": "minecraft:overworld",
   "min_y": -64,
   "height": 384,
   "logical_height": 384,

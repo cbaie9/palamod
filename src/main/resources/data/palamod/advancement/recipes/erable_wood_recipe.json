@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:erable_wood_recipe"
+        "recipes": "palamod:erable_wood_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

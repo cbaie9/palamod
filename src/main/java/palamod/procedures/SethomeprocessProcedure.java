@@ -30,26 +30,20 @@ public class SethomeprocessProcedure {
 			return;
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
 		File home = new File("");
-		home = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/home/" + entity.getUUID().toString()), File.separator + (StringArgumentType.getString(arguments, "home_name") + ".json"));
+		home = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/home/" + entity.getStringUUID()), File.separator + (StringArgumentType.getString(arguments, "home_name") + ".json"));
 		if (home.exists()) {
 			main.addProperty("home_x", x);
 			main.addProperty("home_y", y);
 			main.addProperty("home_z", z);
 			main.addProperty("deleted", false);
 			main.addProperty("dim_id", ("" + entity.level().dimension()));
-			{
-				com.google.gson.Gson mainGSONBuilderVariable = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-				try {
-					FileWriter fileWriter = new FileWriter(home);
-					fileWriter.write(mainGSONBuilderVariable.toJson(main));
-					fileWriter.close();
-				} catch (IOException exception) {
-					exception.printStackTrace();
-				}
+			try (FileWriter _fmJsonWriter = new FileWriter(home, java.nio.charset.StandardCharsets.UTF_8)) {
+				_fmJsonWriter.write(new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(main));
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to write JSON file " + home, e);
 			}
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						("tellraw @p [\"\",{\"text\":\"[ Palamod ] :\",\"color\":\"dark_red\"},{\"text\":\" The home " + "" + StringArgumentType.getString(arguments, "home_name")
 								+ " has been created at your position\",\"color\":\"gold\"},{\"text\":\"\\n \"}]"));
 			if (world instanceof ServerLevel _serverLevelGR14 && _serverLevelGR14.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -58,10 +52,12 @@ public class SethomeprocessProcedure {
 			}
 		} else {
 			try {
-				home.getParentFile().mkdirs();
+				File _fmParentDir = home.getAbsoluteFile().getParentFile();
+				if (_fmParentDir != null)
+					_fmParentDir.mkdirs();
 				home.createNewFile();
-			} catch (IOException exception) {
-				exception.printStackTrace();
+			} catch (IOException e) {
+				PalamodMod.LOGGER.error("Failed to create file " + home, e);
 			}
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal(("Creating a file for saving home " + StringArgumentType.getString(arguments, "home_name") + ". . .")), false);

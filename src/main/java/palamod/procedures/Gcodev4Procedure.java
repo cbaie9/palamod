@@ -76,7 +76,7 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(3).shrink(1);
+						_container.removeItem(3, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR17 && _serverLevelGR17.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -122,7 +122,7 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(3).shrink(1);
+						_container.removeItem(3, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR32 && _serverLevelGR32.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -168,7 +168,7 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(3).shrink(1);
+						_container.removeItem(3, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR47 && _serverLevelGR47.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -214,7 +214,7 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(3).shrink(1);
+						_container.removeItem(3, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR62 && _serverLevelGR62.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -260,7 +260,7 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(3).shrink(1);
+						_container.removeItem(3, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR77 && _serverLevelGR77.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -306,7 +306,7 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(3).shrink(1);
+						_container.removeItem(3, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR92 && _serverLevelGR92.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1638,13 +1638,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR631 && _serverLevelGR631.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1697,13 +1697,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR647 && _serverLevelGR647.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1758,13 +1758,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevelGR665 && _serverLevelGR665.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1812,13 +1812,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -1887,13 +1887,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -1962,13 +1962,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2038,13 +2038,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2114,13 +2114,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2190,13 +2190,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2266,13 +2266,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2342,13 +2342,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2418,13 +2418,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2494,13 +2494,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2570,13 +2570,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2646,13 +2646,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2722,13 +2722,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2798,13 +2798,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2874,13 +2874,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -2950,13 +2950,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -3026,13 +3026,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -3102,13 +3102,13 @@ public class Gcodev4Procedure {
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(1).shrink(1);
+						_container.removeItem(1, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
 					BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 					if (_be instanceof Container _container) {
-						_container.getItem(0).shrink(1);
+						_container.removeItem(0, 1);
 					}
 				}
 				if (world instanceof ServerLevel _serverLevel) {
@@ -3233,7 +3233,7 @@ public class Gcodev4Procedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(4).shrink(1);
+							_container.removeItem(4, 1);
 						}
 					}
 					tempo_Item_stack = (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 5).copy()).copy();
@@ -3312,7 +3312,7 @@ public class Gcodev4Procedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(4).shrink(1);
+							_container.removeItem(4, 1);
 						}
 					}
 					tempo_Item_stack = (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 5).copy()).copy();
@@ -3408,7 +3408,7 @@ public class Gcodev4Procedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(4).shrink(1);
+							_container.removeItem(4, 1);
 						}
 					}
 					tempo_Item_stack = (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 5).copy()).copy();
@@ -3495,7 +3495,7 @@ public class Gcodev4Procedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(4).shrink(1);
+							_container.removeItem(4, 1);
 						}
 					}
 					tempo_Item_stack = (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 5).copy()).copy();
@@ -3575,7 +3575,7 @@ public class Gcodev4Procedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(4).shrink(1);
+							_container.removeItem(4, 1);
 						}
 					}
 					tempo_Item_stack = (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 5).copy()).copy();

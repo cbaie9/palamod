@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:endium_fragement_craft"
+        "recipes": "palamod:endium_fragement_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -1,9 +1,10 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "tab",
   "definition": {
     "name": "Project Palamod Renew",
     "icon": "CUSTOM:PaladiumIngot",
-    "showSearch": true
+    "showSearch": true,
+    "hideTitle": false
   }
 }

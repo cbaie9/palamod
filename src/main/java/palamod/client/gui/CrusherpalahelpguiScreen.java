@@ -45,8 +45,8 @@ public class CrusherpalahelpguiScreen extends AbstractContainerScreen<Crusherpal
 	private static final Identifier IMAGE_5 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
 	private static final Identifier IMAGE_6 = Identifier.parse("palamod:textures/screens/mid_gray_line.png");
 
-	public CrusherpalahelpguiScreen(CrusherpalahelpguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 420, 200);
+	public CrusherpalahelpguiScreen(CrusherpalahelpguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 420, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -76,6 +76,7 @@ public class CrusherpalahelpguiScreen extends AbstractContainerScreen<Crusherpal
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 1, 0, 0, 420, 200, 420, 200);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 98, this.topPos + -1, 0, 0, 100, 24, 100, 24);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + -2, this.topPos + -1, 0, 0, 100, 24, 100, 24);

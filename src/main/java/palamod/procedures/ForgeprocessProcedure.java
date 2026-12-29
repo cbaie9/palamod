@@ -480,7 +480,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -495,7 +495,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -510,7 +510,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -525,7 +525,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -540,7 +540,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -555,7 +555,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (Math.random() < 0.5) {
@@ -584,7 +584,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -599,7 +599,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -614,7 +614,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -629,7 +629,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -644,7 +644,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -659,7 +659,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -674,7 +674,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -689,7 +689,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -704,7 +704,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -719,7 +719,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -734,7 +734,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -749,7 +749,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -764,7 +764,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -779,7 +779,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -794,7 +794,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -809,7 +809,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -824,7 +824,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -839,7 +839,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -854,7 +854,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -869,7 +869,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 					if (world instanceof ServerLevel _serverLevel) {
@@ -884,21 +884,21 @@ public class ForgeprocessProcedure {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 				} else if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "recipe") == 26) {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 				} else if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "recipe") == 27) {
 					if (world instanceof ServerLevel _serverLevel) {
 						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
+							_container.removeItem(0, 1);
 						}
 					}
 				}
@@ -919,7 +919,7 @@ public class ForgeprocessProcedure {
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 							if (_be instanceof Container _container) {
-								_container.getItem(1).shrink(1);
+								_container.removeItem(1, 1);
 							}
 						}
 						if (world instanceof ServerLevel _serverLevelGR372 && _serverLevelGR372.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -940,7 +940,7 @@ public class ForgeprocessProcedure {
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 							if (_be instanceof Container _container) {
-								_container.getItem(1).shrink(1);
+								_container.removeItem(1, 1);
 							}
 						}
 						if (world instanceof ServerLevel _serverLevelGR381 && _serverLevelGR381.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -961,7 +961,7 @@ public class ForgeprocessProcedure {
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 							if (_be instanceof Container _container) {
-								_container.getItem(1).shrink(1);
+								_container.removeItem(1, 1);
 							}
 						}
 						if (world instanceof ServerLevel _serverLevelGR388 && _serverLevelGR388.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -982,7 +982,7 @@ public class ForgeprocessProcedure {
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 							if (_be instanceof Container _container) {
-								_container.getItem(1).shrink(1);
+								_container.removeItem(1, 1);
 							}
 						}
 						if (world instanceof ServerLevel _serverLevelGR395 && _serverLevelGR395.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1003,7 +1003,7 @@ public class ForgeprocessProcedure {
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 							if (_be instanceof Container _container) {
-								_container.getItem(1).shrink(1);
+								_container.removeItem(1, 1);
 							}
 						}
 						if (world instanceof ServerLevel _serverLevelGR402 && _serverLevelGR402.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1024,7 +1024,7 @@ public class ForgeprocessProcedure {
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 							if (_be instanceof Container _container) {
-								_container.getItem(1).shrink(1);
+								_container.removeItem(1, 1);
 							}
 						}
 						if (world instanceof ServerLevel _serverLevelGR409 && _serverLevelGR409.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
@@ -1078,7 +1078,7 @@ public class ForgeprocessProcedure {
 					if (world instanceof Level _level)
 						_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 				}
-				for (int index0 = 0; index0 < 100; index0++) {
+				for (int _i1 = 0; _i1 < 100; _i1++) {
 					if (getBlockNBTNumber(world, BlockPos.containing(x, y, z), "fuel") > 0 && getBlockNBTNumber(world, BlockPos.containing(x, y, z), "timer") < 20) {
 						if (!world.isClientSide()) {
 							BlockPos _bp = BlockPos.containing(x, y, z);

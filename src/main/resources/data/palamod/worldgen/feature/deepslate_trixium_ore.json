@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:ore",
+  "size": 1,
+  "discard_chance_on_air_exposure": 0,
+  "targets": [
+    {
+      "target": {
+        "predicate_type": "blockstate_match",
+        "block_state": "minecraft:tuff"
+      },
+      "state": "palamod:deepslate_trixium_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "blockstate_match",
+        "block_state": "minecraft:deepslate"
+      },
+      "state": "palamod:deepslate_trixium_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "blockstate_match",
+        "block_state": "minecraft:gravel"
+      },
+      "state": "palamod:deepslate_trixium_ore"
+    }
+  ]
+}

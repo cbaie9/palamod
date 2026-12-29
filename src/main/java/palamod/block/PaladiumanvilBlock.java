@@ -25,16 +25,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import com.mojang.serialization.MapCodec;
-
 public class PaladiumanvilBlock extends FallingBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
-	public static final MapCodec<PaladiumanvilBlock> CODEC = simpleCodec(PaladiumanvilBlock::new);
-
-	@Override
-	public MapCodec<PaladiumanvilBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	public int getDustColor(BlockState blockstate, BlockGetter world, BlockPos pos) {

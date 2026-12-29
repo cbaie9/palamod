@@ -7,6 +7,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Prediction;
 import net.minecraft.core.BlockPos;
 
 public class TotemdestroyplayerProcedure {
@@ -16,7 +17,7 @@ public class TotemdestroyplayerProcedure {
 		if (entity instanceof Player _player) {
 			ItemStack _setstack = new ItemStack(PalamodModItems.PALADIUM_INGOT.get()).copy();
 			_setstack.setCount((int) getBlockNBTNumber(world, BlockPos.containing(x, y, z), "totem_stock"));
-			_player.getInventory().placeItemBackInInventory(_setstack);
+			_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 		}
 	}
 

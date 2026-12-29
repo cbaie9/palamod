@@ -1,5 +1,5 @@
 {
-  "_fv": 86,
+  "_fv": 92,
   "_type": "recipe",
   "definition": {
     "recipeType": "Crafting",
@@ -17,15 +17,15 @@
     "craftingBookCategory": "EQUIPMENT",
     "recipeShapeless": false,
     "recipeSlots": [
-      "TAG:c:logs",
+      "TAG:minecraft:logs",
       "Blocks.SKULL#4",
-      "TAG:c:logs",
+      "TAG:minecraft:logs",
       "CUSTOM:Compressedpaladium",
-      "TAG:c:logs",
+      "TAG:minecraft:logs",
       "CUSTOM:Compressedpaladium",
-      "TAG:c:logs",
+      "TAG:minecraft:logs",
       "Items.DYE#15",
-      "TAG:c:logs"
+      "TAG:minecraft:logs"
     ],
     "recipeReturnStack": "CUSTOM:Totemfertility",
     "name": "totemoffertiltycraft",

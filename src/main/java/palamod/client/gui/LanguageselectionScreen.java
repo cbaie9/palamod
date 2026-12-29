@@ -32,8 +32,8 @@ public class LanguageselectionScreen extends AbstractContainerScreen<Languagesel
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/english_lang.png");
 	private static final Identifier IMAGE_2 = Identifier.parse("palamod:textures/screens/french_lang.png");
 
-	public LanguageselectionScreen(LanguageselectionMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public LanguageselectionScreen(LanguageselectionMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -54,6 +54,7 @@ public class LanguageselectionScreen extends AbstractContainerScreen<Languagesel
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 176, 166, 176, 166);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 7, this.topPos + 31, 0, 0, 16, 16, 16, 16);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 6, this.topPos + 66, 0, 0, 16, 16, 16, 16);

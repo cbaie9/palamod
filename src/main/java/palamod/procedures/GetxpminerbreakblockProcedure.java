@@ -1,5 +1,7 @@
 package palamod.procedures;
 
+import palamod.PalamodMod;
+
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
@@ -31,33 +33,63 @@ public class GetxpminerbreakblockProcedure {
 		jobs = GetjobsfileProcedure.execute(entity);
 		if (cache.exists() && jobs.exists()) {
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(jobs));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_jobs_main_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					jobs_main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
-					lvl = jobs_main.get("lvl_miner").getAsDouble();
-				} catch (IOException e) {
-					e.printStackTrace();
+				}.read(jobs);
+				if (_fm_jobs_main_read != null) {
+					jobs_main = _fm_jobs_main_read;
+					lvl = new Object() {
+						public double get(com.google.gson.JsonObject _json, String _name) {
+							try {
+								return _json.get(_name).getAsDouble();
+							} catch (Exception e) {
+								return 0;
+							}
+						}
+					}.get(jobs_main, "lvl_miner");
 				}
 			}
 			{
-				try {
-					BufferedReader bufferedReader = new BufferedReader(new FileReader(cache));
-					StringBuilder jsonstringbuilder = new StringBuilder();
-					String line;
-					while ((line = bufferedReader.readLine()) != null) {
-						jsonstringbuilder.append(line);
+				com.google.gson.JsonObject _fm_cache_main_read = new Object() {
+					public com.google.gson.JsonObject read(File _file) {
+						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
+							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
+							if (_element.isJsonObject())
+								return _element.getAsJsonObject();
+							if (_element.isJsonNull())
+								return new com.google.gson.JsonObject();
+							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
+						} catch (IOException | RuntimeException e) {
+							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
+						}
+						return null;
 					}
-					bufferedReader.close();
-					cache_main = new com.google.gson.Gson().fromJson(jsonstringbuilder.toString(), com.google.gson.JsonObject.class);
+				}.read(cache);
+				if (_fm_cache_main_read != null) {
+					cache_main = _fm_cache_main_read;
 					if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).is(ItemTags.create(Identifier.parse("palamod:hammer_smt")))) {
-						for (int index0 = 0; index0 < 9; index0++) {
-							block = BuiltInRegistries.BLOCK.getValue(Identifier.parse((cache_main.get((8 == nloop ? "block" : "block_hammer_cache_" + nloop)).getAsString()).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
+						for (int _i1 = 0; _i1 < 9; _i1++) {
+							block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(((new Object() {
+								public String get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsString();
+									} catch (Exception e) {
+										return "";
+									}
+								}
+							}.get(cache_main, (8 == nloop ? "block" : "block_hammer_cache_" + nloop)))).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
 							if (block.getBlock() == Blocks.DEEPSLATE || block.getBlock() == Blocks.STONE) {
 								output = output + 0.5;
 							} else if (block.getBlock() == Blocks.DIORITE) {
@@ -88,7 +120,15 @@ public class GetxpminerbreakblockProcedure {
 							}
 						}
 					} else {
-						block = BuiltInRegistries.BLOCK.getValue(Identifier.parse((cache_main.get("block").getAsString()).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
+						block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(((new Object() {
+							public String get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsString();
+								} catch (Exception e) {
+									return "";
+								}
+							}
+						}.get(cache_main, "block"))).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
 						if (block.getBlock() == Blocks.DEEPSLATE || block.getBlock() == Blocks.STONE) {
 							output = output + 0.5;
 						} else if (block.getBlock() == Blocks.DIORITE) {
@@ -113,8 +153,6 @@ public class GetxpminerbreakblockProcedure {
 							}
 						}
 					}
-				} catch (IOException e) {
-					e.printStackTrace();
 				}
 			}
 		}

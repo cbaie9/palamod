@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:findium_stairs_craft"
+        "recipes": "palamod:findium_stairs_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

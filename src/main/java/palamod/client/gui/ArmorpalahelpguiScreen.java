@@ -34,8 +34,8 @@ public class ArmorpalahelpguiScreen extends AbstractContainerScreen<Armorpalahel
 	private ImageButton imagebutton_home_pixel_adminshop;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/armorpalahelpgui.png");
 
-	public ArmorpalahelpguiScreen(ArmorpalahelpguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 300, 200);
+	public ArmorpalahelpguiScreen(ArmorpalahelpguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 300, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -140,6 +140,7 @@ public class ArmorpalahelpguiScreen extends AbstractContainerScreen<Armorpalahel
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 300, 200, 300, 200);
 	}
 

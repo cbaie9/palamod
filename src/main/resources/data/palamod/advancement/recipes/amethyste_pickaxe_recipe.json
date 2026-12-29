@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:amethyste_pickaxe_recipe"
+        "recipes": "palamod:amethyste_pickaxe_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

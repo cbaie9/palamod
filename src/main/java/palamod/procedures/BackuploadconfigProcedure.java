@@ -18,7 +18,6 @@ import java.io.IOException;
 import java.io.FileOutputStream;
 import java.io.FileInputStream;
 import java.io.File;
-import java.io.BufferedOutputStream;
 
 public class BackuploadconfigProcedure {
 	public static void execute(Entity entity) {
@@ -31,35 +30,34 @@ public class BackuploadconfigProcedure {
 			jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\backup\\palamod\\config\\backup-" + new java.text.SimpleDateFormat("yyyy-MM-dd").format(Calendar.getInstance().getTime()) + ".zip"));
 			try {
 				new Object() {
-					public static void unzipFile(File fileToUnzip, String destDir) throws IOException {
-						File _dir = new File(destDir);
-						if (!_dir.exists())
-							_dir.mkdirs();
-						try (ZipInputStream _zipIn = new ZipInputStream(new FileInputStream(fileToUnzip))) {
-							ZipEntry _entry = _zipIn.getNextEntry();
-							while (_entry != null) {
-								String filePath = destDir + File.separator + _entry.getName();
-								if (!_entry.isDirectory())
-									extractFile(_zipIn, filePath);
-								else
-									new File(filePath).mkdirs();
+					public void unzip(File _zipFile, File _destDir) throws IOException {
+						File _dest = _destDir.getCanonicalFile();
+						_dest.mkdirs();
+						try (ZipInputStream _zipIn = new ZipInputStream(new FileInputStream(_zipFile))) {
+							ZipEntry _entry;
+							while ((_entry = _zipIn.getNextEntry()) != null) {
+								File _out = new File(_dest, _entry.getName()).getCanonicalFile();
+								if (!_out.toPath().startsWith(_dest.toPath())) {
+									PalamodMod.LOGGER.warn("Skipping zip entry outside of the target directory: " + _entry.getName());
+									continue;
+								}
+								if (_entry.isDirectory()) {
+									_out.mkdirs();
+								} else {
+									File _parent = _out.getParentFile();
+									if (_parent != null)
+										_parent.mkdirs();
+									try (FileOutputStream _fos = new FileOutputStream(_out)) {
+										_zipIn.transferTo(_fos);
+									}
+								}
 								_zipIn.closeEntry();
-								_entry = _zipIn.getNextEntry();
 							}
 						}
 					}
-
-					private static void extractFile(ZipInputStream zipIn, String filePath) throws IOException {
-						try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(filePath))) {
-							byte[] bytesIn = new byte[4096];
-							int read;
-							while ((read = zipIn.read(bytesIn)) != -1)
-								bos.write(bytesIn, 0, read);
-						}
-					}
-				}.unzipFile(jobs, (FMLPaths.GAMEDIR.get().toString() + "\\serverconfig\\palamod\\"));
+				}.unzip(jobs, new File((FMLPaths.GAMEDIR.get().toString() + "\\serverconfig\\palamod\\")));
 			} catch (IOException e) {
-				PalamodMod.LOGGER.error(e);
+				PalamodMod.LOGGER.error("Failed to unzip file", e);
 			}
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal(("The configuration had been loaded into the server ; Wrongfull configuration can cause mod to malfunction" + FMLPaths.GAMEDIR.get().toString() + "\\backup\\palamod\\config\\backup-"

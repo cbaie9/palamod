@@ -28,8 +28,8 @@ public class SpawncontrollerguiScreen extends AbstractContainerScreen<Spawncontr
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/lock_slot.png");
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/lock_slot.png");
 
-	public SpawncontrollerguiScreen(SpawncontrollerguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public SpawncontrollerguiScreen(SpawncontrollerguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -50,6 +50,7 @@ public class SpawncontrollerguiScreen extends AbstractContainerScreen<Spawncontr
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 		if (SpawnerupgrademorechecknotProcedure.execute(world, x, y, z)) {
 			guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 62, this.topPos + 46, 0, 0, 16, 16, 16, 16);

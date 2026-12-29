@@ -31,8 +31,8 @@ public class PhoneguiScreen extends AbstractContainerScreen<PhoneguiMenu> implem
 	private Button button_test_code;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/phonegui.png");
 
-	public PhoneguiScreen(PhoneguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public PhoneguiScreen(PhoneguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -58,6 +58,7 @@ public class PhoneguiScreen extends AbstractContainerScreen<PhoneguiMenu> implem
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 176, 166, 176, 166);
 	}
 
@@ -88,7 +89,7 @@ public class PhoneguiScreen extends AbstractContainerScreen<PhoneguiMenu> implem
 	@Override
 	public void init() {
 		super.init();
-		cheat_code_secret = new EditBox(this.font, this.leftPos + 5, this.topPos + 21, 118, 18, Component.translatable("gui.palamod.phonegui.cheat_code_secret"));
+		cheat_code_secret = new EditBox(this.font, this.leftPos + 4, this.topPos + 20, 120, 20, Component.translatable("gui.palamod.phonegui.cheat_code_secret"));
 		cheat_code_secret.setMaxLength(8192);
 		cheat_code_secret.setResponder(content -> {
 			if (!menuStateUpdateActive)

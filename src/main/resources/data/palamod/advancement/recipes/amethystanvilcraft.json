@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:amethystanvilcraft"
+        "recipes": "palamod:amethystanvilcraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

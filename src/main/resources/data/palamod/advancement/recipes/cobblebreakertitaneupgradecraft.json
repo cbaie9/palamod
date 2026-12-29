@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:cobblebreakertitaneupgradecraft"
+        "recipes": "palamod:cobblebreakertitaneupgradecraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

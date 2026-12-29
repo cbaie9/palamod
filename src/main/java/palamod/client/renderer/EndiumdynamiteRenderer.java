@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class EndiumdynamiteRenderer extends MobRenderer<EndiumdynamiteEntity, LivingEntityRenderState, Modeldynamite_model> {
-	private EndiumdynamiteEntity entity = null;
 	private final Identifier entityTexture = Identifier.parse("palamod:textures/entities/endium_dyna_t4.png");
 
 	public EndiumdynamiteRenderer(EntityRendererProvider.Context context) {
@@ -25,7 +24,6 @@ public class EndiumdynamiteRenderer extends MobRenderer<EndiumdynamiteEntity, Li
 	@Override
 	public void extractRenderState(EndiumdynamiteEntity entity, LivingEntityRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
-		this.entity = entity;
 	}
 
 	@Override

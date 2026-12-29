@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:titane_portal_block_craft"
+        "recipes": "palamod:titane_portal_block_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

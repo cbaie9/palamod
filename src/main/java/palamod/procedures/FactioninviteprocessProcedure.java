@@ -30,7 +30,7 @@ public class FactioninviteprocessProcedure {
 			for (Entity entityiterator : EntityArgument.getEntities(arguments, "player")) {
 				if (world instanceof ServerLevel _level)
 					_level.getServer().getCommands().performPrefixedCommand(
-							new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+							new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 							("tellraw @p [\"\",{\"text\":\"[ Palamod ] :\",\"color\":\"dark_red\"},{\"text\":\" You request " + "" + entityiterator.getDisplayName().getString() + " to join your faction\",\"color\":\"gold\"}]"));
 				if (!world.isClientSide()) {
 					BlockPos _bp = new BlockPos(0, 9, 0);
@@ -50,8 +50,7 @@ public class FactioninviteprocessProcedure {
 		}
 		if (getBlockNBTNumber(world, new BlockPos(0, 9, 0), ("Faction_invite_" + fac_id)) <= 0) {
 			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, "", Component.literal(""), _level.getServer(), null).withSuppressedOutput(),
+				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"tellraw @p [\"\",{\"text\":\"[ Palamod ] : \",\"color\":\"dark_red\"},{\"text\":\"A secutity error has been found with the existing invitation, \",\"color\":\"gold\"},{\"text\":\"please verify\",\"color\":\"gold\",\"clickEvent\":{\"action\":\"suggest_command\",\"value\":\"f gui\"}},{\"text\":\" all the existing membre if they has the right to be in the faction\",\"color\":\"gold\"}]");
 		}
 	}

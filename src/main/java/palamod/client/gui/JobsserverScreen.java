@@ -34,8 +34,8 @@ public class JobsserverScreen extends AbstractContainerScreen<JobsserverMenu> im
 	private ImageButton imagebutton_cross_no_button;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/jobs_gui_server.png");
 
-	public JobsserverScreen(JobsserverMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 350, 100);
+	public JobsserverScreen(JobsserverMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 350, 100);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -56,6 +56,7 @@ public class JobsserverScreen extends AbstractContainerScreen<JobsserverMenu> im
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 350, 100, 350, 100);
 	}
 

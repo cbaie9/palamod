@@ -37,8 +37,8 @@ public class GolemtreecScreen extends AbstractContainerScreen<GolemtreecMenu> im
 	private static final Identifier IMAGE_2 = Identifier.parse("palamod:textures/screens/golem_ltf.png");
 	private static final Identifier IMAGE_3 = Identifier.parse("palamod:textures/screens/golem_ltf.png");
 
-	public GolemtreecScreen(GolemtreecMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 400, 220);
+	public GolemtreecScreen(GolemtreecMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 400, 220);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -71,6 +71,7 @@ public class GolemtreecScreen extends AbstractContainerScreen<GolemtreecMenu> im
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 66, this.topPos + 156, 0, 0, 64, 64, 64, 64);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 125, this.topPos + 119, 0, 0, 64, 64, 64, 64);

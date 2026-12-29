@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:titane_axe_recipe"
+        "recipes": "palamod:titane_axe_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

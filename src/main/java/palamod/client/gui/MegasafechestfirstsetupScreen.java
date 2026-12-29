@@ -33,8 +33,8 @@ public class MegasafechestfirstsetupScreen extends AbstractContainerScreen<Megas
 	private Button button_save;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/megasafechestfirstsetup.png");
 
-	public MegasafechestfirstsetupScreen(MegasafechestfirstsetupMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public MegasafechestfirstsetupScreen(MegasafechestfirstsetupMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -66,6 +66,7 @@ public class MegasafechestfirstsetupScreen extends AbstractContainerScreen<Megas
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 176, 166, 176, 166);
 	}
 
@@ -101,7 +102,7 @@ public class MegasafechestfirstsetupScreen extends AbstractContainerScreen<Megas
 	@Override
 	public void init() {
 		super.init();
-		safe_code = new EditBox(this.font, this.leftPos + 9, this.topPos + 43, 118, 18, Component.translatable("gui.palamod.megasafechestfirstsetup.safe_code"));
+		safe_code = new EditBox(this.font, this.leftPos + 8, this.topPos + 42, 120, 20, Component.translatable("gui.palamod.megasafechestfirstsetup.safe_code"));
 		safe_code.setMaxLength(8192);
 		safe_code.setResponder(content -> {
 			if (!menuStateUpdateActive)

@@ -1,0 +1,7 @@
+{
+  "type": "palamod:structure_feature",
+  "structure": "palamod:judeecercis",
+  "random_rotation": true,
+  "random_mirror": true,
+  "ignored_blocks": "minecraft:structure_block"
+}

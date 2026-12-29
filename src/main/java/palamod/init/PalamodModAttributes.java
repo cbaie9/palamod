@@ -13,7 +13,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 @EventBusSubscriber
@@ -24,7 +24,7 @@ public class PalamodModAttributes {
 
 	@SubscribeEvent
 	public static void addAttributes(EntityAttributeModificationEvent event) {
-		event.add(EntityType.PLAYER, IS_FIGHTING);
-		event.add(EntityType.PLAYER, FIGHTING_TIME);
+		event.add(EntityTypes.PLAYER, IS_FIGHTING);
+		event.add(EntityTypes.PLAYER, FIGHTING_TIME);
 	}
 }

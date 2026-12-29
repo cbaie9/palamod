@@ -11,6 +11,10 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.common.extensions.ILevelExtension;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -21,6 +25,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.Container;
 import net.minecraft.util.ProblemReporter;
@@ -30,8 +35,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
+
+import java.util.Optional;
 
 public class PaladiumfurnaceprocessProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
@@ -74,7 +82,9 @@ public class PaladiumfurnaceprocessProcedure {
 		}
 		fuel = (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).copy();
 		input = (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).copy();
-		if (((world instanceof Level _levelFV5 ? fuel.getBurnTime(null, _levelFV5.fuelValues()) : 0) > 0 || getBlockNBTNumber(world, BlockPos.containing(x, y, z), "pala_fuel") > 0) && world instanceof ServerLevel _level7
+		if (((world instanceof ServerLevel _levelFV5
+				? ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, new LootContext.Builder(new LootParams.Builder(_levelFV5).create(LootContextParamSets.EMPTY)).create(Optional.empty()), 0)
+				: 0) > 0 || getBlockNBTNumber(world, BlockPos.containing(x, y, z), "pala_fuel") > 0) && world instanceof ServerLevel _level7
 				&& _level7.recipeAccess().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(input), _level7).isPresent()) {
 			if ((getItemStackSmeltingResult(world, input)).getItem() == (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 63
 					|| itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() == 0) {
@@ -84,8 +94,16 @@ public class PaladiumfurnaceprocessProcedure {
 						BlockEntity _blockEntity = world.getBlockEntity(_bp);
 						BlockState _bs = world.getBlockState(_bp);
 						if (_blockEntity != null) {
-							_blockEntity.getPersistentData().putDouble("pala_fuel", (world instanceof Level _levelFV14 ? fuel.getBurnTime(null, _levelFV14.fuelValues()) : 0));
-							_blockEntity.getPersistentData().putDouble("max_fuel", (world instanceof Level _levelFV16 ? fuel.getBurnTime(null, _levelFV16.fuelValues()) : 0));
+							_blockEntity.getPersistentData().putDouble("pala_fuel",
+									(world instanceof ServerLevel _levelFV14
+											? ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, new LootContext.Builder(new LootParams.Builder(_levelFV14).create(LootContextParamSets.EMPTY)).create(Optional.empty()),
+													0)
+											: 0));
+							_blockEntity.getPersistentData().putDouble("max_fuel",
+									(world instanceof ServerLevel _levelFV16
+											? ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, new LootContext.Builder(new LootParams.Builder(_levelFV16).create(LootContextParamSets.EMPTY)).create(Optional.empty()),
+													0)
+											: 0));
 						}
 						if (world instanceof Level _level)
 							_level.sendBlockUpdated(_bp, _bs, _bs, 3);

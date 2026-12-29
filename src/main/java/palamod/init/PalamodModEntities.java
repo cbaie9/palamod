@@ -72,7 +72,7 @@ public class PalamodModEntities {
 	public static final DeferredHolder<EntityType<?>, EntityType<Dankaroctest1Entity>> DANKAROCTEST_1 = register("dankaroctest_1",
 			EntityType.Builder.<Dankaroctest1Entity>of(Dankaroctest1Entity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
 
-					.sized(0.6f, 1.8f));
+					.notInPeaceful().sized(0.6f, 1.8f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:compressed_paladium_craft"
+        "recipes": "palamod:compressed_paladium_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

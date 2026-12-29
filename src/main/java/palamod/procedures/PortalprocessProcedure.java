@@ -73,8 +73,8 @@ public class PortalprocessProcedure {
 				BlockEntity _blockEntity = world.getBlockEntity(_bp);
 				BlockState _bs = world.getBlockState(_bp);
 				if (_blockEntity != null) {
-					_blockEntity.getPersistentData().put("key",
-							(CompoundTag) ItemStack.OPTIONAL_CODEC.encode((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY), NbtOps.INSTANCE, new CompoundTag()).result().orElseGet(CompoundTag::new));
+					_blockEntity.getPersistentData().put("key", (CompoundTag) ItemStack.OPTIONAL_CODEC
+							.encode((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY), world.registryAccess().createSerializationContext(NbtOps.INSTANCE), new CompoundTag()).result().orElseGet(CompoundTag::new));
 					_blockEntity.getPersistentData().putDouble("key_stock",
 							((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("key_stock", 0)));
 					_blockEntity.getPersistentData().putString("key_type",

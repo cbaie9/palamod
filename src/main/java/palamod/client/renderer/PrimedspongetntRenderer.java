@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class PrimedspongetntRenderer extends MobRenderer<PrimedspongetntEntity, LivingEntityRenderState, Modelprimed_tnt_sponge_v4> {
-	private PrimedspongetntEntity entity = null;
 	private final Identifier entityTexture = Identifier.parse("palamod:textures/entities/sponge_tntmodel.png");
 
 	public PrimedspongetntRenderer(EntityRendererProvider.Context context) {
@@ -25,7 +24,6 @@ public class PrimedspongetntRenderer extends MobRenderer<PrimedspongetntEntity, 
 	@Override
 	public void extractRenderState(PrimedspongetntEntity entity, LivingEntityRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
-		this.entity = entity;
 	}
 
 	@Override

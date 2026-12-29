@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:paladium_armor_helmet_recipe"
+        "recipes": "palamod:paladium_armor_helmet_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

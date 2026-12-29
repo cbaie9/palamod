@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.Mth;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.server.level.ServerLevel;
@@ -41,7 +42,7 @@ public class CauldroncraftresultProcedure {
 				_level.addFreshEntity(entityToSpawn);
 			}
 		} else if (itemstack.is(ItemTags.create(Identifier.parse("palamod:vanilla_flowers")))) {
-			for (int index0 = 0; index0 < (int) nb_items; index0++) {
+			for (int _i1 = 0; _i1 < (int) nb_items; _i1++) {
 				if (Math.random() < 0.25) {
 					random = Mth.nextInt(RandomSource.create(), 1, 3);
 					if (world instanceof ServerLevel _serverLevelGR12 && _serverLevelGR12.getGameRules().get(PalamodModGameRules.PALAMODDEBUGLOG.get())) {
@@ -72,7 +73,7 @@ public class CauldroncraftresultProcedure {
 				}
 			}
 		} else if (Blocks.GLOWSTONE.asItem() == itemstack.getItem()) {
-			for (int index1 = 0; index1 < (int) nb_items; index1++) {
+			for (int _i1 = 0; _i1 < (int) nb_items; _i1++) {
 				if (Math.random() < 0.25) {
 					if (world instanceof ServerLevel _level) {
 						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(Items.GOLD_INGOT));
@@ -83,11 +84,11 @@ public class CauldroncraftresultProcedure {
 			}
 		} else if (PalamodModBlocks.ERABLE_LOG.get().asItem() == itemstack.getItem()) {
 			cmp_respawn = 0;
-			for (int index2 = 0; index2 < (int) nb_items; index2++) {
+			for (int _i1 = 0; _i1 < (int) nb_items; _i1++) {
 				if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.LIGHTNING_POTION.get()))) {
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(PalamodModItems.LIGHTNING_POTION.get());
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 					if (world instanceof ServerLevel _level) {
 						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(PalamodModBlocks.SHINY_ERABLE_WOOD.get()));
@@ -101,16 +102,16 @@ public class CauldroncraftresultProcedure {
 				if (entity instanceof Player _player) {
 					ItemStack _setstack = new ItemStack(PalamodModBlocks.ERABLE_LOG.get()).copy();
 					_setstack.setCount((int) (nb_items - cmp_respawn));
-					_player.getInventory().placeItemBackInInventory(_setstack);
+					_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 				}
 			}
 		} else if (PalamodModBlocks.OSTRYA_WOOD_LOG.get().asItem() == itemstack.getItem()) {
 			cmp_respawn = 0;
-			for (int index3 = 0; index3 < (int) nb_items; index3++) {
+			for (int _i1 = 0; _i1 < (int) nb_items; _i1++) {
 				if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.LIGHTNING_POTION.get()))) {
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(PalamodModItems.LIGHTNING_POTION.get());
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 					if (world instanceof ServerLevel _level) {
 						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(PalamodModBlocks.SHINY_OSTRYA_WOOD.get()));
@@ -124,16 +125,16 @@ public class CauldroncraftresultProcedure {
 				if (entity instanceof Player _player) {
 					ItemStack _setstack = new ItemStack(PalamodModBlocks.OSTRYA_WOOD_LOG.get()).copy();
 					_setstack.setCount((int) (nb_items - cmp_respawn));
-					_player.getInventory().placeItemBackInInventory(_setstack);
+					_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 				}
 			}
 		} else if (PalamodModBlocks.JUDEECERCIS_LOG.get().asItem() == itemstack.getItem()) {
 			cmp_respawn = 0;
-			for (int index4 = 0; index4 < (int) nb_items; index4++) {
+			for (int _i1 = 0; _i1 < (int) nb_items; _i1++) {
 				if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.LIGHTNING_POTION.get()))) {
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(PalamodModItems.LIGHTNING_POTION.get());
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 					if (world instanceof ServerLevel _level) {
 						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(PalamodModBlocks.SHINY_JUDEECERCIS_WOOD.get()));
@@ -147,16 +148,16 @@ public class CauldroncraftresultProcedure {
 				if (entity instanceof Player _player) {
 					ItemStack _setstack = new ItemStack(PalamodModBlocks.JUDEECERCIS_LOG.get()).copy();
 					_setstack.setCount((int) (nb_items - cmp_respawn));
-					_player.getInventory().placeItemBackInInventory(_setstack);
+					_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 				}
 			}
 		} else if (PalamodModBlocks.JACARANDA_LOG.get().asItem() == itemstack.getItem()) {
 			cmp_respawn = 0;
-			for (int index5 = 0; index5 < (int) nb_items; index5++) {
+			for (int _i1 = 0; _i1 < (int) nb_items; _i1++) {
 				if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.LIGHTNING_POTION.get()))) {
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = new ItemStack(PalamodModItems.LIGHTNING_POTION.get());
-						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 					}
 					if (world instanceof ServerLevel _level) {
 						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(PalamodModBlocks.SHINY_JACARANDA_WOOD.get()));
@@ -170,7 +171,7 @@ public class CauldroncraftresultProcedure {
 				if (entity instanceof Player _player) {
 					ItemStack _setstack = new ItemStack(PalamodModBlocks.JACARANDA_LOG.get()).copy();
 					_setstack.setCount((int) (nb_items - cmp_respawn));
-					_player.getInventory().placeItemBackInInventory(_setstack);
+					_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 				}
 			}
 		} else if (PalamodModItems.GLUEBALL_PATTERN.get() == itemstack.getItem()) {
@@ -180,7 +181,7 @@ public class CauldroncraftresultProcedure {
 				_level.addFreshEntity(entityToSpawn);
 			}
 		} else if (PalamodModBlocks.ENDIUM_FLOWER.get().asItem() == itemstack.getItem() || PalamodModBlocks.ENDIUM_FLOWER_ON.get().asItem() == itemstack.getItem()) {
-			for (int index6 = 0; index6 < (int) nb_items; index6++) {
+			for (int _i1 = 0; _i1 < (int) nb_items; _i1++) {
 				if (world instanceof ServerLevel _level) {
 					ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(PalamodModItems.ENDIUM_POLLEN.get()));
 					entityToSpawn.setPickUpDelay(10);

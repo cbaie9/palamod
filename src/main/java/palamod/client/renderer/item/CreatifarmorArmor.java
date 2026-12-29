@@ -1,0 +1,52 @@
+package palamod.client.renderer.item;
+
+import palamod.init.PalamodModItems;
+
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+
+@EventBusSubscriber(Dist.CLIENT)
+public class CreatifarmorArmor {
+	@SubscribeEvent
+	public static void registerItemExtensions(RegisterClientExtensionsEvent event) {
+		event.registerItem(new IClientItemExtensions() {
+			private final Identifier armorTexture = Identifier.parse("palamod:textures/models/armor/a-supr_layer_1.png");
+
+			@Override
+			public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier original) {
+				return armorTexture;
+			}
+		}, PalamodModItems.CREATIFARMOR_HELMET.get());
+		event.registerItem(new IClientItemExtensions() {
+			private final Identifier armorTexture = Identifier.parse("palamod:textures/models/armor/a-supr_layer_1.png");
+
+			@Override
+			public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier original) {
+				return armorTexture;
+			}
+		}, PalamodModItems.CREATIFARMOR_CHESTPLATE.get());
+		event.registerItem(new IClientItemExtensions() {
+			private final Identifier armorTexture = Identifier.parse("palamod:textures/models/armor/a-supr_layer_2.png");
+
+			@Override
+			public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier original) {
+				return armorTexture;
+			}
+		}, PalamodModItems.CREATIFARMOR_LEGGINGS.get());
+		event.registerItem(new IClientItemExtensions() {
+			private final Identifier armorTexture = Identifier.parse("palamod:textures/models/armor/a-supr_layer_1.png");
+
+			@Override
+			public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier original) {
+				return armorTexture;
+			}
+		}, PalamodModItems.CREATIFARMOR_BOOTS.get());
+	}
+}

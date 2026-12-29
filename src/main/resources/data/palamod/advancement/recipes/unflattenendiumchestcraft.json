@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:unflattenendiumchestcraft"
+        "recipes": "palamod:unflattenendiumchestcraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

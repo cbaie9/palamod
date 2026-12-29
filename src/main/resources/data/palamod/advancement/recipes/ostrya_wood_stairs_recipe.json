@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:ostrya_wood_stairs_recipe"
+        "recipes": "palamod:ostrya_wood_stairs_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

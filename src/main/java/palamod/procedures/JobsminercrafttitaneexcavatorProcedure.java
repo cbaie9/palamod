@@ -28,7 +28,7 @@ public class JobsminercrafttitaneexcavatorProcedure {
 		if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.TITANE_SHOVEL.get())) && getAmountInGUISlot(entity, 0) == 0) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(PalamodModItems.TITANE_SHOVEL.get());
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack3 = new ItemStack(PalamodModItems.TITANE_SHOVEL.get()).copy();
@@ -40,7 +40,7 @@ public class JobsminercrafttitaneexcavatorProcedure {
 		if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.TITANE_SHOVEL.get())) && getAmountInGUISlot(entity, 1) == 0) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(PalamodModItems.TITANE_SHOVEL.get());
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack7 = new ItemStack(PalamodModItems.TITANE_SHOVEL.get()).copy();
@@ -52,7 +52,7 @@ public class JobsminercrafttitaneexcavatorProcedure {
 		if (hasEntityInInventory(entity, new ItemStack(PalamodModItems.TITANE_SHOVEL.get())) && getAmountInGUISlot(entity, 2) == 0) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(PalamodModItems.TITANE_SHOVEL.get());
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack11 = new ItemStack(PalamodModItems.TITANE_SHOVEL.get()).copy();
@@ -64,7 +64,7 @@ public class JobsminercrafttitaneexcavatorProcedure {
 		if (hasEntityInInventory(entity, new ItemStack(Items.STICK)) && getAmountInGUISlot(entity, 4) == 0) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(Items.STICK);
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack15 = new ItemStack(Items.STICK).copy();
@@ -75,7 +75,7 @@ public class JobsminercrafttitaneexcavatorProcedure {
 			if (hasEntityInInventory(entity, new ItemStack(Items.STICK)) && getAmountInGUISlot(entity, 7) == 0) {
 				if (entity instanceof Player _player) {
 					ItemStack _stktoremove = new ItemStack(Items.STICK);
-					_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+					_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 				}
 				if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 					ItemStack _setstack19 = new ItemStack(Items.STICK).copy();

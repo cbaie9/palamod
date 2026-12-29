@@ -42,8 +42,8 @@ public class NewAdminshopguiScreen extends AbstractContainerScreen<NewAdminshopg
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/gui176_166.png");
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/xp_berry.png");
 
-	public NewAdminshopguiScreen(NewAdminshopguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public NewAdminshopguiScreen(NewAdminshopguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -81,6 +81,7 @@ public class NewAdminshopguiScreen extends AbstractContainerScreen<NewAdminshopg
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 176, 166, 176, 166);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 5, this.topPos + 4, 0, 0, 16, 16, 16, 16);
 	}
@@ -115,7 +116,7 @@ public class NewAdminshopguiScreen extends AbstractContainerScreen<NewAdminshopg
 	@Override
 	public void init() {
 		super.init();
-		number_buy = new EditBox(this.font, this.leftPos + 27, this.topPos + 88, 118, 18, Component.translatable("gui.palamod.new_adminshopgui.number_buy"));
+		number_buy = new EditBox(this.font, this.leftPos + 26, this.topPos + 87, 120, 20, Component.translatable("gui.palamod.new_adminshopgui.number_buy"));
 		number_buy.setMaxLength(8192);
 		number_buy.setResponder(content -> {
 			if (!menuStateUpdateActive)

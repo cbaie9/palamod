@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:amethyste_armor_boots_recipe"
+        "recipes": "palamod:amethyste_armor_boots_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

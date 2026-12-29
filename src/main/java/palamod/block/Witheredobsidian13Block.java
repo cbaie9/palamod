@@ -33,7 +33,7 @@ import java.util.function.Consumer;
 
 public class Witheredobsidian13Block extends Block {
 	public Witheredobsidian13Block(BlockBehaviour.Properties properties) {
-		super(properties.mapColor(MapColor.COLOR_BLACK).strength(50f, 1200f).requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK));
+		super(properties.mapColor(MapColor.COLOR_BLACK).strength(50f, 1200f).requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE));
 	}
 
 	@Override

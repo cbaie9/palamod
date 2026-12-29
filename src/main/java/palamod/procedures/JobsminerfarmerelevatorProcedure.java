@@ -28,13 +28,13 @@ public class JobsminerfarmerelevatorProcedure {
 			_vars.markSyncDirty();
 		}
 		if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
-			ItemStack _setstack0 = new ItemStack(Blocks.WHITE_WOOL).copy();
+			ItemStack _setstack0 = new ItemStack(Blocks.WOOL.white()).copy();
 			_setstack0.setCount(1);
 			_menu.getSlots().get(0).set(_setstack0);
-			ItemStack _setstack1 = new ItemStack(Blocks.WHITE_WOOL).copy();
+			ItemStack _setstack1 = new ItemStack(Blocks.WOOL.white()).copy();
 			_setstack1.setCount(1);
 			_menu.getSlots().get(2).set(_setstack1);
-			ItemStack _setstack2 = new ItemStack(Blocks.WHITE_WOOL).copy();
+			ItemStack _setstack2 = new ItemStack(Blocks.WOOL.white()).copy();
 			_setstack2.setCount(1);
 			_menu.getSlots().get(2).set(_setstack2);
 			ItemStack _setstack3 = new ItemStack(PalamodModItems.FURNACE_UPGRADE.get()).copy();

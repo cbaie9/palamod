@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:totemoffertiltycraft"
+        "recipes": "palamod:totemoffertiltycraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

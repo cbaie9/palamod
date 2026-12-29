@@ -27,8 +27,8 @@ public class FactionhomeguiScreen extends AbstractContainerScreen<Factionhomegui
 	private Button button_invite;
 	private static final Identifier BACKGROUND = Identifier.parse("palamod:textures/screens/factionhomegui.png");
 
-	public FactionhomeguiScreen(FactionhomeguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 300, 200);
+	public FactionhomeguiScreen(FactionhomeguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 300, 200);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -49,6 +49,7 @@ public class FactionhomeguiScreen extends AbstractContainerScreen<Factionhomegui
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 	}
 

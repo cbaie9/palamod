@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:megaboomobsidiancraft"
+        "recipes": "palamod:megaboomobsidiancraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

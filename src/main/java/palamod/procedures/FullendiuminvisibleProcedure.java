@@ -3,7 +3,6 @@ package palamod.procedures;
 import palamod.init.PalamodModItems;
 
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.Event;
@@ -81,11 +80,11 @@ public class FullendiuminvisibleProcedure {
 				_livingEntity26.getAttribute(Attributes.SAFE_FALL_DISTANCE).setBaseValue(3);
 		}
 		if ((entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.HEAD) : ItemStack.EMPTY).getItem() == PalamodModItems.HOOD_HELMET_ARMOR_HELMET.get()) {
-			if (entity instanceof LivingEntity _livingEntity29 && _livingEntity29.getAttributes().hasAttribute(NeoForgeMod.NAMETAG_DISTANCE))
-				_livingEntity29.getAttribute(NeoForgeMod.NAMETAG_DISTANCE).setBaseValue(0);
+			if (entity instanceof LivingEntity _livingEntity29 && _livingEntity29.getAttributes().hasAttribute(Attributes.NAME_TAG_DISTANCE))
+				_livingEntity29.getAttribute(Attributes.NAME_TAG_DISTANCE).setBaseValue(0);
 		} else {
-			if (entity instanceof LivingEntity _livingEntity30 && _livingEntity30.getAttributes().hasAttribute(NeoForgeMod.NAMETAG_DISTANCE))
-				_livingEntity30.getAttribute(NeoForgeMod.NAMETAG_DISTANCE).setBaseValue(64);
+			if (entity instanceof LivingEntity _livingEntity30 && _livingEntity30.getAttributes().hasAttribute(Attributes.NAME_TAG_DISTANCE))
+				_livingEntity30.getAttribute(Attributes.NAME_TAG_DISTANCE).setBaseValue(64);
 		}
 	}
 }

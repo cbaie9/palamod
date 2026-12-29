@@ -30,7 +30,7 @@ public class JobsminerfarmeramethysthoeProcedure {
 						&& getAmountInGUISlot(entity, 1) < 64)) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(PalamodModItems.AMETHYST_INGOT.get());
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack7 = new ItemStack(PalamodModItems.AMETHYST_INGOT.get()).copy();
@@ -44,7 +44,7 @@ public class JobsminerfarmeramethysthoeProcedure {
 						&& getAmountInGUISlot(entity, 0) < 64)) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(PalamodModItems.AMETHYST_INGOT.get());
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack15 = new ItemStack(PalamodModItems.AMETHYST_INGOT.get()).copy();
@@ -58,7 +58,7 @@ public class JobsminerfarmeramethysthoeProcedure {
 						&& getAmountInGUISlot(entity, 4) < 64)) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(Items.STICK);
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack23 = new ItemStack(Items.STICK).copy();
@@ -72,7 +72,7 @@ public class JobsminerfarmeramethysthoeProcedure {
 						&& getAmountInGUISlot(entity, 7) < 64)) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(Items.STICK);
-				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+				_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, 1, _player.inventoryMenu.getCraftSlots());
 			}
 			if (entity instanceof Player _player && _player.containerMenu instanceof PalamodModMenus.MenuAccessor _menu) {
 				ItemStack _setstack31 = new ItemStack(Items.STICK).copy();

@@ -36,8 +36,8 @@ public class DownloaderguiScreen extends AbstractContainerScreen<DownloaderguiMe
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/downloadergui.png");
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/arrow_down_downloader_gray.png");
 
-	public DownloaderguiScreen(DownloaderguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public DownloaderguiScreen(DownloaderguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -76,6 +76,7 @@ public class DownloaderguiScreen extends AbstractContainerScreen<DownloaderguiMe
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 176, 166, 176, 166);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 79, this.topPos + 62, 0, 0, 16, 16, 16, 16);
 	}

@@ -26,8 +26,8 @@ public class Legendarystonepower_add_potionProcedure {
 				_entity.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 10800, 1, false, false));
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 10800, 1, false, false));
-			if (world.isClientSide())
-				Minecraft.getInstance().gameRenderer.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_POWER.get()));
+			if (world.isClientSide() && Minecraft.getInstance().player != null)
+				Minecraft.getInstance().player.displayItemActivation(new ItemStack(PalamodModItems.LEGENDARY_STONE_POWER.get()));
 			{
 				final String _tagName = "name";
 				final String _tagValue = (new ItemStack(PalamodModItems.LEGENDARY_STONE_POWER.get()).getDisplayName().getString());

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:amethystbackpackcraft"
+        "recipes": "palamod:amethystbackpackcraft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

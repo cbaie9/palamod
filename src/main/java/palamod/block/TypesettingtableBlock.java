@@ -1,7 +1,10 @@
 package palamod.block;
 
+import palamod.world.inventory.TypesettingtablestorageMenu;
+
 import palamod.procedures.TypesettingstableprocessProcedure;
 
+import palamod.init.PalamodModMenus;
 import palamod.init.PalamodModBlocks;
 
 import palamod.block.entity.TypesettingtableBlockEntity;
@@ -37,7 +40,7 @@ import net.minecraft.core.BlockPos;
 
 import java.util.function.Consumer;
 
-public class TypesettingtableBlock extends Block implements EntityBlock {
+public class TypesettingtableBlock extends Block implements EntityBlock, PalamodModMenus.BoundBlock {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 3);
 	private static final VoxelShape SHAPE = box(0, 0, 0, 16, 15, 16);
 
@@ -88,6 +91,11 @@ public class TypesettingtableBlock extends Block implements EntityBlock {
 	public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
 		BlockEntity tileEntity = worldIn.getBlockEntity(pos);
 		return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
+	}
+
+	@Override
+	public Class<? extends AbstractContainerMenu> getBoundMenuClass() {
+		return TypesettingtablestorageMenu.class;
 	}
 
 	@Override

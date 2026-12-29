@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "palamod:palaoresmelt"
+        "recipes": "palamod:palaoresmelt"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -98,8 +98,8 @@ public class JobsminercraftguiScreen extends AbstractContainerScreen<Jobsminercr
 	private static final Identifier IMAGE_18 = Identifier.parse("palamod:textures/screens/line_ver.png");
 	private static final Identifier IMAGE_19 = Identifier.parse("palamod:textures/screens/arrow_right_full.png");
 
-	public JobsminercraftguiScreen(JobsminercraftguiMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 300, 210);
+	public JobsminercraftguiScreen(JobsminercraftguiMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 300, 210);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -258,6 +258,7 @@ public class JobsminercraftguiScreen extends AbstractContainerScreen<Jobsminercr
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 300, 210, 300, 210);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 0, this.topPos + 0, 0, 0, 100, 24, 100, 24);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 100, this.topPos + 0, 0, 0, 100, 24, 100, 24);
