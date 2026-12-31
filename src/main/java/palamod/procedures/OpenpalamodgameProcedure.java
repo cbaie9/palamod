@@ -161,5 +161,6 @@ public class OpenpalamodgameProcedure {
 			}
 		}
 		OpenModProcedure.execute();
+		ResetXpStreakProcedure.execute(world, entity);
 	}
 }

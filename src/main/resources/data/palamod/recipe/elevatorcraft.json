@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "ded"
+  ],
+  "key": {
+    "a": "#minecraft:wool",
+    "b": "palamod:furnace_upgrade",
+    "c": "minecraft:piston",
+    "d": "#minecraft:planks",
+    "e": "minecraft:redstone"
+  },
+  "result": {
+    "id": "palamod:elevator_white",
+    "count": 1
+  }
+}

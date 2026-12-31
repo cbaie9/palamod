@@ -61,12 +61,66 @@ public class OrelayerfatScreen extends AbstractContainerScreen<OrelayerfatMenu> 
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.orelayerfat.label_paladium_64_15"), 4, 57, -3407872, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.orelayerfat.label_titane_64_32"), 5, 69, -10066330, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.orelayerfat.label_amethyst_64_80"), 7, 80, -6750055, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.orelayerfat.label_findium_64_150"), 5, 42, -13312, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.orelayerfat.label_green_paladium_64_128"), 6, 28, -16738048, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.orelayerfat.label_endium_64_128_customs_p"), 5, 15, -16777114, false);
+		{
+			String labelText = Component.translatable("gui.palamod.orelayerfat.label_paladium_64_15").getString();
+			if (labelText != null) {
+				int lineY = 57;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -3407872, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.orelayerfat.label_titane_64_32").getString();
+			if (labelText != null) {
+				int lineY = 69;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -10066330, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.orelayerfat.label_amethyst_64_80").getString();
+			if (labelText != null) {
+				int lineY = 80;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 7, lineY, -6750055, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.orelayerfat.label_findium_64_150").getString();
+			if (labelText != null) {
+				int lineY = 42;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -13312, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.orelayerfat.label_green_paladium_64_128").getString();
+			if (labelText != null) {
+				int lineY = 28;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -16738048, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.orelayerfat.label_endium_64_128_customs_p").getString();
+			if (labelText != null) {
+				int lineY = 15;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -16777114, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

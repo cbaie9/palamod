@@ -2,6 +2,8 @@ package palamod.procedures;
 
 import palamod.init.PalamodModBlocks;
 
+import palamod.PalamodMod;
+
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -9,10 +11,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import net.minecraft.tags.TagKey;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +39,7 @@ public class RtpcommandProcedure {
 		double yrandom = 0;
 		if ((entity.level().dimension()) == Level.OVERWORLD) {
 			if ((world.getBlockState(new BlockPos(0, 10, 0))).getBlock() == PalamodModBlocks.NBT_BLOCK.get()) {
-				if (!(3 <= getBlockNBTNumber(world, new BlockPos(0, 10, 0), ("use_trp_overworld_" + entity.getStringUUID())))) {
+				if (!(3 <= getBlockNBTNumber(world, new BlockPos(0, 10, 0), ("use_trp_overworld_" + entity.getStringUUID()))) || hasEntityPermissionLevel(entity, 2)) {
 					while (!(1 < xrandom && 1000000 >= xrandom && 1 < zrandom && 1000000 >= xrandom)) {
 						xrandom = Math.abs(Mth.nextInt(RandomSource.create(), 1, 1000000));
 						zrandom = Math.abs(Mth.nextInt(RandomSource.create(), 1, 1000000));
@@ -47,20 +54,36 @@ public class RtpcommandProcedure {
 						if (world instanceof Level _level)
 							_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 					}
-					if (world.getBiome(BlockPos.containing(xrandom, y, zrandom)).is(TagKey.create(Registries.BIOME, Identifier.parse("minecraft:ocean")))) {
-						yrandom = world.getHeight(Heightmap.Types.OCEAN_FLOOR, (int) xrandom, (int) zrandom);
-					} else {
-						yrandom = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) xrandom, (int) zrandom);
-					}
 					{
 						Entity _ent = entity;
 						double _tx = xrandom;
-						double _ty = yrandom;
+						double _ty = 256;
 						double _tz = zrandom;
 						_ent.teleportTo(_tx, _ty, _tz);
 						if (_ent instanceof ServerPlayer _serverPlayer)
 							_serverPlayer.connection.teleport(_tx, _ty, _tz, _ent.getYRot(), _ent.getXRot());
 					}
+					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+						_entity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 200, 1, false, false));
+					if (world.getBiome(BlockPos.containing(xrandom, y, zrandom)).is(TagKey.create(Registries.BIOME, Identifier.parse("minecraft:ocean")))) {
+						yrandom = world.getHeight(Heightmap.Types.OCEAN_FLOOR, (int) xrandom, (int) zrandom);
+					} else {
+						yrandom = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) xrandom, (int) zrandom);
+					}
+					entity.getPersistentData().putDouble("tp_y_random", yrandom);
+					entity.getPersistentData().putDouble("tp_z_random", zrandom);
+					entity.getPersistentData().putDouble("tp_x_random", xrandom);
+					PalamodMod.queueServerWork(100, () -> {
+						{
+							Entity _ent = entity;
+							double _tx = (entity.getPersistentData().getDoubleOr("tp_x_random", 0));
+							double _ty = (entity.getPersistentData().getDoubleOr("tp_y_random", 0));
+							double _tz = (entity.getPersistentData().getDoubleOr("tp_z_random", 0));
+							_ent.teleportTo(_tx, _ty, _tz);
+							if (_ent instanceof ServerPlayer _serverPlayer)
+								_serverPlayer.connection.teleport(_tx, _ty, _tz, _ent.getYRot(), _ent.getXRot());
+						}
+					});
 				} else {
 					if (world instanceof ServerLevel _level)
 						_level.getServer().getCommands().performPrefixedCommand(
@@ -81,5 +104,18 @@ public class RtpcommandProcedure {
 		if (blockEntity != null)
 			return blockEntity.getPersistentData().getDoubleOr(tag, 0);
 		return -1;
+	}
+
+	private static boolean hasEntityPermissionLevel(Entity entity, int permissionLevel) {
+		if (entity instanceof Player _player) {
+			return switch (permissionLevel) {
+				case 0 -> true;
+				case 1 -> _player.permissions().hasPermission(Permissions.COMMANDS_MODERATOR);
+				case 2 -> _player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+				case 3 -> _player.permissions().hasPermission(Permissions.COMMANDS_ADMIN);
+				default -> _player.permissions().hasPermission(Permissions.COMMANDS_OWNER);
+			};
+		}
+		return false;
 	}
 }

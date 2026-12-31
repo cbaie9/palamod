@@ -29,7 +29,7 @@ public class BackupconfigProcedure {
 		if (hasEntityPermissionLevel(entity, 4)) {
 			jobs = GetjobsfileProcedure.execute(entity);
 			if (jobs.isDirectory()) {
-				File _fmZipDest = new File(("backup_.zip" + new java.text.SimpleDateFormat("yyyy-MM-dd").format(Calendar.getInstance().getTime()) + "_.zip"));
+				File _fmZipDest = new File((FMLPaths.GAMEDIR.get().toString() + "\\backup\\palamod\\config\\backup-" + new java.text.SimpleDateFormat("yyyy-MM-dd").format(Calendar.getInstance().getTime()) + ".zip"));
 				try (ZipOutputStream _fmZipOut = new ZipOutputStream(new FileOutputStream(_fmZipDest))) {
 					new Object() {
 						public void zip(File _file, String _name, File _dest, ZipOutputStream _zipOut) throws IOException {

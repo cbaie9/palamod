@@ -77,14 +77,86 @@ public class GuardianguiScreen extends AbstractContainerScreen<GuardianguiMenu> 
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.guardiangui.label_degats"), 215, 67, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.guardiangui.label_pv"), 273, 67, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.guardiangui.label_golem"), 140, 8, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.guardiangui.label_level"), 125, 29, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.guardiangui.label_renommer"), 112, 69, -256, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.guardiangui.label_whitelist"), 158, 70, -65536, false);
-		guiGraphics.text(this.font, GetguardianlevelProcedure.execute(), 156, 29, -65485, false);
-		guiGraphics.text(this.font, GetguardianpvProcedure.execute(), 260, 85, -65434, false);
+		{
+			String labelText = Component.translatable("gui.palamod.guardiangui.label_degats").getString();
+			if (labelText != null) {
+				int lineY = 67;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 215, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.guardiangui.label_pv").getString();
+			if (labelText != null) {
+				int lineY = 67;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 273, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.guardiangui.label_golem").getString();
+			if (labelText != null) {
+				int lineY = 8;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 140, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.guardiangui.label_level").getString();
+			if (labelText != null) {
+				int lineY = 29;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 125, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.guardiangui.label_renommer").getString();
+			if (labelText != null) {
+				int lineY = 69;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 112, lineY, -256, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.guardiangui.label_whitelist").getString();
+			if (labelText != null) {
+				int lineY = 70;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 158, lineY, -65536, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetguardianlevelProcedure.execute();
+			if (labelText != null) {
+				int lineY = 29;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 156, lineY, -65485, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetguardianpvProcedure.execute();
+			if (labelText != null) {
+				int lineY = 85;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 260, lineY, -65434, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

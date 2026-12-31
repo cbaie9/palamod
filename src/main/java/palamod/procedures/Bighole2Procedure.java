@@ -2,8 +2,6 @@ package palamod.procedures;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.LevelAccessor;
@@ -26,7 +24,7 @@ public class Bighole2Procedure {
 		double lvl = 0;
 		File jobs = new File("");
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
-		jobs = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/jobs/"), File.separator + (entity.getStringUUID() + ".json"));
+		jobs = GetjobsfileProcedure.execute(entity);
 		if (jobs.exists()) {
 			{
 				com.google.gson.JsonObject _fm_main_read = new Object() {

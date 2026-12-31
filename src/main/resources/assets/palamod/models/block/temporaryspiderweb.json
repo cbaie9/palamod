@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "palamod:block/web1",
+    "particle": "palamod:block/web1"
+  }
+}

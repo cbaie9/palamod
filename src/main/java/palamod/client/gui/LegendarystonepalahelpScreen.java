@@ -88,18 +88,126 @@ public class LegendarystonepalahelpScreen extends AbstractContainerScreen<Legend
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_legendary_stone_wiki"), 3, 7, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_forturne_permet_de_vous_give"), 26, 54, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_note_utilisable_une_fois_tous_l"), 3, 24, -16777012, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_invisible_vous_rend_invisible"), 26, 76, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_jobs_vous_donne_de_lxp"), 25, 98, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_power_vous_permet_detre_prote"), 26, 119, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_contre_la_fake_water"), 14, 130, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_teleportation_vous_tp_aletorem"), 27, 144, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_sur_la_map"), 13, 157, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_random_vous_donne_une_des_5_pi"), 26, 173, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_au_dessus"), 12, 183, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.legendarystonepalahelp.label_effect"), 27, 85, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_legendary_stone_wiki").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_forturne_permet_de_vous_give").getString();
+			if (labelText != null) {
+				int lineY = 54;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_note_utilisable_une_fois_tous_l").getString();
+			if (labelText != null) {
+				int lineY = 24;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -16777012, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_invisible_vous_rend_invisible").getString();
+			if (labelText != null) {
+				int lineY = 76;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_jobs_vous_donne_de_lxp").getString();
+			if (labelText != null) {
+				int lineY = 98;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 25, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_power_vous_permet_detre_prote").getString();
+			if (labelText != null) {
+				int lineY = 119;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_contre_la_fake_water").getString();
+			if (labelText != null) {
+				int lineY = 130;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 14, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_teleportation_vous_tp_aletorem").getString();
+			if (labelText != null) {
+				int lineY = 144;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 27, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_sur_la_map").getString();
+			if (labelText != null) {
+				int lineY = 157;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 13, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_random_vous_donne_une_des_5_pi").getString();
+			if (labelText != null) {
+				int lineY = 173;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_au_dessus").getString();
+			if (labelText != null) {
+				int lineY = 183;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 12, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.legendarystonepalahelp.label_effect").getString();
+			if (labelText != null) {
+				int lineY = 85;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 27, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

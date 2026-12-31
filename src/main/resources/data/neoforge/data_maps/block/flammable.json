@@ -263,6 +263,14 @@
     "palamod:dead_fence_gate": {
       "burn_odds": 20,
       "ignite_odds": 5
+    },
+    "palamod:temporaryspiderweb": {
+      "burn_odds": 5,
+      "ignite_odds": 0
+    },
+    "palamod:poisonousweb": {
+      "burn_odds": 5,
+      "ignite_odds": 0
     }
   }
 }

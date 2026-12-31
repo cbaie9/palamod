@@ -4,8 +4,6 @@ import palamod.init.PalamodModMenus;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.network.chat.Component;
@@ -31,7 +29,7 @@ public class AdminshoppreviewProcedure {
 		n2 = StockedbaseadminshopsellProcedure.execute(AdminshopgetitemProcedure.execute(entity));
 		n = Math.round(Math.abs(parseDouble((entity instanceof Player _entity0 && _entity0.containerMenu instanceof PalamodModMenus.MenuAccessor _menu0) ? _menu0.getMenuState(0, "number_buy", "") : "")));
 		buy = n * fac_v;
-		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+		money = ReadMoneyFileProcedure.execute(entity);
 		if (money.exists()) {
 			{
 				com.google.gson.JsonObject _fm_main_read = new Object() {

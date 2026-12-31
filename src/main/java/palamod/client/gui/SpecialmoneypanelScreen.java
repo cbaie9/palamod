@@ -99,9 +99,36 @@ public class SpecialmoneypanelScreen extends AbstractContainerScreen<Specialmone
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.specialmoneypanel.label_specific_player"), 26, 8, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.specialmoneypanel.label_amount_of_money"), 26, 40, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.specialmoneypanel.label_item_default_money_item"), 7, 74, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.specialmoneypanel.label_specific_player").getString();
+			if (labelText != null) {
+				int lineY = 8;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.specialmoneypanel.label_amount_of_money").getString();
+			if (labelText != null) {
+				int lineY = 40;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.specialmoneypanel.label_item_default_money_item").getString();
+			if (labelText != null) {
+				int lineY = 74;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 7, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

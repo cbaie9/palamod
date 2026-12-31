@@ -91,8 +91,16 @@ public class JobsalchibreakblockProcedure {
 						}.get(main, "xpstreak_time_alchi")) {
 							main.addProperty("xpstreak_alchi", 0);
 						}
-						xp_block = GetxpalchibreakblockProcedure.execute(world, x, y, z, entity);
-						if (xp_block > 0) {
+						if (GetalchibreakblocklogicProcedure.execute(world, x, y, z, entity)) {
+							xp_block = GetxpalchibreakblockProcedure.execute(world.getBlockState(BlockPos.containing(x, y, z)), new Object() {
+								public double get(com.google.gson.JsonObject _json, String _name) {
+									try {
+										return _json.get(_name).getAsDouble();
+									} catch (Exception e) {
+										return 0;
+									}
+								}
+							}.get(main, "lvl_alchi"));
 							if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY)
 									.getEnchantmentLevel(world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, Identifier.parse("palamod:botteled")))) != 0
 									&& (0 == (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("jobs_type", 0)
@@ -152,7 +160,7 @@ public class JobsalchibreakblockProcedure {
 									}
 								}
 							}.get(main, "xpstreak_alchi")));
-							main.addProperty("xpstreak_time_alchi", ((world instanceof Level _level28 ? _level28.getDefaultClockTime() : 0) + 80));
+							main.addProperty("xpstreak_time_alchi", ((world instanceof Level _level30 ? _level30.getDefaultClockTime() : 0) + 80));
 							if (entity instanceof ServerPlayer _player)
 								_player.sendSystemMessage(Component.literal((Component.translatable("palamod.procedure.jobswin1").getString() + "" + (xp_block * new Object() {
 									public double get(com.google.gson.JsonObject _json, String _name) {

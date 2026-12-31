@@ -67,9 +67,36 @@ public class Palaerror0005Screen extends AbstractContainerScreen<Palaerror0005Me
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palaerror_0005.label_pala_err0r_0005"), 47, 4, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palaerror_0005.label_you_dont_have_the_permission_to"), 5, 26, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palaerror_0005.label_do_that_action"), 5, 36, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.palaerror_0005.label_pala_err0r_0005").getString();
+			if (labelText != null) {
+				int lineY = 4;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 47, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palaerror_0005.label_you_dont_have_the_permission_to").getString();
+			if (labelText != null) {
+				int lineY = 26;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palaerror_0005.label_do_that_action").getString();
+			if (labelText != null) {
+				int lineY = 36;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

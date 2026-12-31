@@ -69,8 +69,26 @@ public class SpawnpanelScreen extends AbstractContainerScreen<SpawnpanelMenu> im
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Spawnpanel_get_spawnProcedure.execute(world), 5, 56, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.spawnpanel.label_spawn_panel"), 46, 2, -12829636, false);
+		{
+			String labelText = Spawnpanel_get_spawnProcedure.execute(world);
+			if (labelText != null) {
+				int lineY = 56;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.spawnpanel.label_spawn_panel").getString();
+			if (labelText != null) {
+				int lineY = 2;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 46, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

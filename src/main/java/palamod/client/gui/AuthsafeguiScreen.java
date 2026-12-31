@@ -83,7 +83,16 @@ public class AuthsafeguiScreen extends AbstractContainerScreen<AuthsafeguiMenu> 
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.authsafegui.label_enter_code"), 3, 6, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.authsafegui.label_enter_code").getString();
+			if (labelText != null) {
+				int lineY = 6;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

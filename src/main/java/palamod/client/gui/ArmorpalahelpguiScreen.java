@@ -21,6 +21,9 @@ import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
+import java.util.stream.Collectors;
+import java.util.Arrays;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 public class ArmorpalahelpguiScreen extends AbstractContainerScreen<ArmorpalahelpguiMenu> implements PalamodModScreens.ScreenAccessor {
@@ -52,88 +55,172 @@ public class ArmorpalahelpguiScreen extends AbstractContainerScreen<Armorpalahel
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 76 && mouseY > topPos + 30 && mouseY < topPos + 47) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_amethyst_armor"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_amethyst_armor").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 77 && mouseY > topPos + 69 && mouseY < topPos + 88) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 76 && mouseY > topPos + 89 && mouseY < topPos + 106) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_e"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_e").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 98 && mouseX < leftPos + 144 && mouseY > topPos + 30 && mouseY < topPos + 47) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_titane_armor_set"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_titane_armor_set").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 98 && mouseX < leftPos + 144 && mouseY > topPos + 69 && mouseY < topPos + 87) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable1"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable1").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 166 && mouseX < leftPos + 212 && mouseY > topPos + 69 && mouseY < topPos + 87) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable2"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable2").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 234 && mouseX < leftPos + 280 && mouseY > topPos + 69 && mouseY < topPos + 87) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable3"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable3").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 76 && mouseY > topPos + 158 && mouseY < topPos + 176) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable4"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable4").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 234 && mouseX < leftPos + 280 && mouseY > topPos + 158 && mouseY < topPos + 176) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable5"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_craftable5").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 98 && mouseX < leftPos + 144 && mouseY > topPos + 89 && mouseY < topPos + 106) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_e1"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_e1").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 166 && mouseX < leftPos + 212 && mouseY > topPos + 89 && mouseY < topPos + 106) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_m"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_m").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 234 && mouseX < leftPos + 280 && mouseY > topPos + 89 && mouseY < topPos + 106) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_m1"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_m1").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 234 && mouseX < leftPos + 280 && mouseY > topPos + 178 && mouseY < topPos + 195) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_m2"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_m2").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 76 && mouseY > topPos + 178 && mouseY < topPos + 195) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_m3"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_is_obtenable_in_the_m3").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 98 && mouseX < leftPos + 144 && mouseY > topPos + 158 && mouseY < topPos + 176) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_in_in_lucky_bl"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_in_in_lucky_bl").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 166 && mouseX < leftPos + 212 && mouseY > topPos + 158 && mouseY < topPos + 176) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_in_in_lucky_bl1"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_this_armor_set_is_in_in_lucky_bl1").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 166 && mouseX < leftPos + 212 && mouseY > topPos + 30 && mouseY < topPos + 47) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_paladium_armor_set"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_paladium_armor_set").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 234 && mouseX < leftPos + 280 && mouseY > topPos + 30 && mouseY < topPos + 47) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_endium_armor_set"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_endium_armor_set").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 234 && mouseX < leftPos + 280 && mouseY > topPos + 119 && mouseY < topPos + 136) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_travel_armor_set"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_travel_armor_set").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 166 && mouseX < leftPos + 212 && mouseY > topPos + 119 && mouseY < topPos + 136) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_rainbow_armor_set"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_rainbow_armor_set").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 98 && mouseX < leftPos + 144 && mouseY > topPos + 119 && mouseY < topPos + 136) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_invisible_armor_set"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_invisible_armor_set").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 76 && mouseY > topPos + 119 && mouseY < topPos + 136) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_mixed_endium_armor_set"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_mixed_endium_armor_set").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 234 && mouseX < leftPos + 258 && mouseY > topPos + 49 && mouseY < topPos + 67) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_night_vision_helmet_strengh"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_night_vision_helmet_strengh").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 166 && mouseX < leftPos + 212 && mouseY > topPos + 49 && mouseY < topPos + 67) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_night_vision_helmet_strengh1"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_night_vision_helmet_strengh1").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 258 && mouseX < leftPos + 280 && mouseY > topPos + 49 && mouseY < topPos + 67) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_full_set_invisible"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_full_set_invisible").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 76 && mouseY > topPos + 138 && mouseY < topPos + 156) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_night_vision_helmet_strengh2"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_night_vision_helmet_strengh2").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 98 && mouseX < leftPos + 144 && mouseY > topPos + 138 && mouseY < topPos + 156) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_night_vision_helmet_strengh3"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_night_vision_helmet_strengh3").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 234 && mouseX < leftPos + 280 && mouseY > topPos + 138 && mouseY < topPos + 156) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.armorpalahelpgui.tooltip_underwater_breathing_helmet"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.armorpalahelpgui.tooltip_underwater_breathing_helmet").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
@@ -156,44 +243,386 @@ public class ArmorpalahelpguiScreen extends AbstractContainerScreen<Armorpalahel
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_palahelp_armor"), 102, 4, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_amethyst"), 11, 20, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_titane_set"), 79, 20, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_paladium_set"), 147, 20, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_endium_set"), 215, 20, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_mixed_set"), 11, 109, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_invisible_set"), 79, 109, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_rainbow_set"), 149, 109, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_travel_set"), 215, 109, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_name"), 37, 34, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_name1"), 104, 35, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_name2"), 173, 35, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_name3"), 241, 35, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_name4"), 33, 123, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_name5"), 101, 122, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_name6"), 169, 123, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_name7"), 237, 122, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_effect2"), 169, 52, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_effect3"), 238, 51, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_effect4"), 33, 142, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_effect5"), 100, 143, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_effect7"), 238, 141, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_early_game"), 35, 93, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_early"), 106, 92, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_mid_game"), 170, 93, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_end_game"), 235, 93, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_midend"), 34, 180, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_na"), 112, 181, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_na1"), 178, 181, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_na2"), 237, 181, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_craftable"), 30, 74, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_craftable1"), 97, 74, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_craftable2"), 166, 73, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_craftable3"), 234, 74, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_craftable4"), 30, 162, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_lb_normal"), 97, 162, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_lb_classic"), 166, 163, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.armorpalahelpgui.label_craftable5"), 234, 162, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_palahelp_armor").getString();
+			if (labelText != null) {
+				int lineY = 4;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 102, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_amethyst").getString();
+			if (labelText != null) {
+				int lineY = 20;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 11, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_titane_set").getString();
+			if (labelText != null) {
+				int lineY = 20;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 79, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_paladium_set").getString();
+			if (labelText != null) {
+				int lineY = 20;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 147, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_endium_set").getString();
+			if (labelText != null) {
+				int lineY = 20;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 215, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_mixed_set").getString();
+			if (labelText != null) {
+				int lineY = 109;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 11, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_invisible_set").getString();
+			if (labelText != null) {
+				int lineY = 109;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 79, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_rainbow_set").getString();
+			if (labelText != null) {
+				int lineY = 109;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 149, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_travel_set").getString();
+			if (labelText != null) {
+				int lineY = 109;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 215, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_name").getString();
+			if (labelText != null) {
+				int lineY = 34;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 37, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_name1").getString();
+			if (labelText != null) {
+				int lineY = 35;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 104, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_name2").getString();
+			if (labelText != null) {
+				int lineY = 35;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 173, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_name3").getString();
+			if (labelText != null) {
+				int lineY = 35;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 241, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_name4").getString();
+			if (labelText != null) {
+				int lineY = 123;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 33, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_name5").getString();
+			if (labelText != null) {
+				int lineY = 122;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 101, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_name6").getString();
+			if (labelText != null) {
+				int lineY = 123;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 169, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_name7").getString();
+			if (labelText != null) {
+				int lineY = 122;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 237, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_effect2").getString();
+			if (labelText != null) {
+				int lineY = 52;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 169, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_effect3").getString();
+			if (labelText != null) {
+				int lineY = 51;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 238, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_effect4").getString();
+			if (labelText != null) {
+				int lineY = 142;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 33, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_effect5").getString();
+			if (labelText != null) {
+				int lineY = 143;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 100, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_effect7").getString();
+			if (labelText != null) {
+				int lineY = 141;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 238, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_early_game").getString();
+			if (labelText != null) {
+				int lineY = 93;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 35, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_early").getString();
+			if (labelText != null) {
+				int lineY = 92;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 106, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_mid_game").getString();
+			if (labelText != null) {
+				int lineY = 93;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 170, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_end_game").getString();
+			if (labelText != null) {
+				int lineY = 93;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 235, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_midend").getString();
+			if (labelText != null) {
+				int lineY = 180;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 34, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_na").getString();
+			if (labelText != null) {
+				int lineY = 181;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 112, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_na1").getString();
+			if (labelText != null) {
+				int lineY = 181;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 178, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_na2").getString();
+			if (labelText != null) {
+				int lineY = 181;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 237, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_craftable").getString();
+			if (labelText != null) {
+				int lineY = 74;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 30, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_craftable1").getString();
+			if (labelText != null) {
+				int lineY = 74;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 97, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_craftable2").getString();
+			if (labelText != null) {
+				int lineY = 73;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 166, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_craftable3").getString();
+			if (labelText != null) {
+				int lineY = 74;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 234, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_craftable4").getString();
+			if (labelText != null) {
+				int lineY = 162;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 30, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_lb_normal").getString();
+			if (labelText != null) {
+				int lineY = 162;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 97, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_lb_classic").getString();
+			if (labelText != null) {
+				int lineY = 163;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 166, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.armorpalahelpgui.label_craftable5").getString();
+			if (labelText != null) {
+				int lineY = 162;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 234, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

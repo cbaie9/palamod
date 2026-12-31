@@ -4,6 +4,7 @@
 package palamod.init;
 
 import palamod.item.inventory.VoidstoneInventoryCapability;
+import palamod.item.inventory.PalamodonboardingbookInventoryCapability;
 import palamod.item.inventory.PaladiumphoneInventoryCapability;
 import palamod.item.inventory.MinerjobsitemInventoryCapability;
 import palamod.item.inventory.FarmerjobsitemInventoryCapability;
@@ -696,6 +697,9 @@ public class PalamodModItems {
 	public static final DeferredItem<Item> PORTAL_BLOCK;
 	public static final DeferredItem<Item> KEY_PORTAL_BLOCK;
 	public static final DeferredItem<Item> HOOD_HELMET_ARMOR_HELMET;
+	public static final DeferredItem<Item> PALAMOD_ONBOARDING_BOOK;
+	public static final DeferredItem<Item> TEMPORARYSPIDERWEB;
+	public static final DeferredItem<Item> POISONOUSWEB;
 	public static final DeferredItem<Item> CREATIFARMOR_HELMET;
 	public static final DeferredItem<Item> CREATIFARMOR_CHESTPLATE;
 	public static final DeferredItem<Item> CREATIFARMOR_LEGGINGS;
@@ -1361,6 +1365,9 @@ public class PalamodModItems {
 		PORTAL_BLOCK = block(PalamodModBlocks.PORTAL_BLOCK, new Item.Properties().stacksTo(1));
 		KEY_PORTAL_BLOCK = block(PalamodModBlocks.KEY_PORTAL_BLOCK, new Item.Properties().stacksTo(1));
 		HOOD_HELMET_ARMOR_HELMET = register("hood_helmet_armor_helmet", HoodHelmetArmorItem.Helmet::new);
+		PALAMOD_ONBOARDING_BOOK = register("palamod_onboarding_book", PalamodonboardingbookItem::new);
+		TEMPORARYSPIDERWEB = register("temporaryspiderweb", TemporaryspiderwebBlock.Item::new);
+		POISONOUSWEB = register("poisonousweb", PoisonouswebBlock.Item::new);
 		CREATIFARMOR_HELMET = register("creatifarmor_helmet", CreatifarmorItem.Helmet::new);
 		CREATIFARMOR_CHESTPLATE = register("creatifarmor_chestplate", CreatifarmorItem.Chestplate::new);
 		CREATIFARMOR_LEGGINGS = register("creatifarmor_leggings", CreatifarmorItem.Leggings::new);
@@ -1396,6 +1403,7 @@ public class PalamodModItems {
 		event.registerItem(Capabilities.Item.ITEM, (stack, access) -> new VoidstoneInventoryCapability(access), VOIDSTONE.get());
 		event.registerItem(Capabilities.Item.ITEM, (stack, access) -> new MinerjobsitemInventoryCapability(access), JOBS_ITEM_MINER.get());
 		event.registerItem(Capabilities.Item.ITEM, (stack, access) -> new FarmerjobsitemInventoryCapability(access), JOBS_ITEM_FARMER.get());
+		event.registerItem(Capabilities.Item.ITEM, (stack, access) -> new PalamodonboardingbookInventoryCapability(access), PALAMOD_ONBOARDING_BOOK.get());
 		event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new BucketResourceHandler(access), FAKE_WATER_BUCKET.get());
 		event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new BucketResourceHandler(access), ANGELIC_WATER_BUCKET.get());
 	}

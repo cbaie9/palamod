@@ -6,7 +6,6 @@ import palamod.init.PalamodModGameRules;
 import palamod.PalamodMod;
 
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
-import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.Event;
@@ -51,7 +50,7 @@ public class MoneyitemuseProcedure {
 		com.google.gson.JsonObject main_money = new com.google.gson.JsonObject();
 		File money = new File("");
 		if (!(world instanceof ServerLevel _serverLevelGR0 && _serverLevelGR0.getGameRules().get(PalamodModGameRules.DISABLEJOBSGAMERULE.get()))) {
-			money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+			money = ReadMoneyFileProcedure.execute(entity);
 			if (money.exists()) {
 				if (PalamodModItems.MONEY_ITEM.get() == itemstack.getItem() || PalamodModItems.MONEY_1K.get() == itemstack.getItem()) {
 					if (itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBooleanOr("Is_pname", false)) {
@@ -146,7 +145,7 @@ public class MoneyitemuseProcedure {
 			}
 		} else {
 			if (PalamodModItems.MONEY_ITEM.get() == itemstack.getItem() || PalamodModItems.MONEY_1K.get() == itemstack.getItem()) {
-				MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.procedure.gamerule_disable_money").getString());
+				MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.gamerule_disable_money").getString());
 			}
 		}
 	}

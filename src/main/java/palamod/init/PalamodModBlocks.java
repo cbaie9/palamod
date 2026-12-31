@@ -326,6 +326,8 @@ public class PalamodModBlocks {
 	public static final DeferredBlock<Block> ENDIUM_PORTAL_ANGLE_BLOCK;
 	public static final DeferredBlock<Block> PORTAL_BLOCK;
 	public static final DeferredBlock<Block> KEY_PORTAL_BLOCK;
+	public static final DeferredBlock<Block> TEMPORARYSPIDERWEB;
+	public static final DeferredBlock<Block> POISONOUSWEB;
 	static {
 		PALADIUM_ORE = register("paladium_ore", PaladiumOreBlock::new);
 		PALADIUM_BLOCK = register("paladium_block", PaladiumBlockBlock::new);
@@ -636,6 +638,8 @@ public class PalamodModBlocks {
 		ENDIUM_PORTAL_ANGLE_BLOCK = register("endium_portal_angle_block", EndiumPortalAngleBlockBlock::new);
 		PORTAL_BLOCK = register("portal_block", PortalblockBlock::new);
 		KEY_PORTAL_BLOCK = register("key_portal_block", KeyportalblockBlock::new);
+		TEMPORARYSPIDERWEB = register("temporaryspiderweb", TemporaryspiderwebBlock::new);
+		POISONOUSWEB = register("poisonousweb", PoisonouswebBlock::new);
 	}
 
 	// Start of user code block custom blocks

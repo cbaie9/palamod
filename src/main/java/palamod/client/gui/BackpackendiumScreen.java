@@ -61,8 +61,26 @@ public class BackpackendiumScreen extends AbstractContainerScreen<Backpackendium
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.backpackendium.label_inventory"), 44, 126, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.backpackendium.label_backpack"), 6, 6, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.backpackendium.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 126;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 44, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.backpackendium.label_backpack").getString();
+			if (labelText != null) {
+				int lineY = 6;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

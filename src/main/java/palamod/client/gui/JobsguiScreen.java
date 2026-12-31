@@ -62,7 +62,7 @@ public class JobsguiScreen extends AbstractContainerScreen<JobsguiMenu> implemen
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 0, this.topPos + 0, 0, 0, 350, 200, 350, 200);
-		if (IsgameclientsideProcedure.execute()) {
+		if (IsgameclientsideProcedure.execute(world, x, y, z)) {
 			guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, this.leftPos + 10, this.topPos + 149, Mth.clamp((int) LastunlockedgetspriteProcedure.execute(entity) * 16, 0, 400), 0, 16, 16, 416, 16);
 		}
 	}
@@ -79,19 +79,126 @@ public class JobsguiScreen extends AbstractContainerScreen<JobsguiMenu> implemen
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsgui.label_jobs"), 160, 5, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsgui.label_last_unlocked_items"), 8, 120, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsgui.label_miner"), 48, 45, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsgui.label_farmer"), 123, 45, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsgui.label_le_hunter"), 207, 45, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsgui.label_alchimist"), 269, 45, -1, false);
-		guiGraphics.text(this.font, GetlevelminerProcedure.execute(entity), 44, 99, -1, false);
-		guiGraphics.text(this.font, GetlevelfarmerProcedure.execute(entity), 119, 99, -1, false);
-		guiGraphics.text(this.font, GetlevelhunterProcedure.execute(entity), 201, 99, -1, false);
-		guiGraphics.text(this.font, GetlevelalchiProcedure.execute(entity), 272, 99, -1, false);
-		if (IsgameclientsideProcedure.execute())
-			guiGraphics.text(this.font, LastunlockedminerProcedure.execute(entity), 8, 134, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsgui.label_beta"), 8, 5, -3407872, false);
+		{
+			String labelText = Component.translatable("gui.palamod.jobsgui.label_jobs").getString();
+			if (labelText != null) {
+				int lineY = 5;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 160, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsgui.label_last_unlocked_items").getString();
+			if (labelText != null) {
+				int lineY = 120;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 8, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsgui.label_miner").getString();
+			if (labelText != null) {
+				int lineY = 45;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 48, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsgui.label_farmer").getString();
+			if (labelText != null) {
+				int lineY = 45;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 123, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsgui.label_le_hunter").getString();
+			if (labelText != null) {
+				int lineY = 45;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 207, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsgui.label_alchimist").getString();
+			if (labelText != null) {
+				int lineY = 45;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 269, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetlevelminerProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 99;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 44, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetlevelfarmerProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 99;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 119, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetlevelhunterProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 99;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 201, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetlevelalchiProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 99;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 272, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		if (IsgameclientsideProcedure.execute(world, x, y, z)) {
+			String labelText = LastunlockedminerProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 134;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 8, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsgui.label_beta").getString();
+			if (labelText != null) {
+				int lineY = 5;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 8, lineY, -3407872, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

@@ -1,6 +1,12 @@
 package palamod.world.inventory;
 
+import palamod.procedures.IsItemFuelGUIcheckProcedure;
+import palamod.procedures.CanPutItemInsideFurnaceProcedure;
+
+import palamod.network.PaladumfurnaceSlotMessage;
+
 import palamod.init.PalamodModMenus;
+import palamod.init.PalamodModItems;
 
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
@@ -10,6 +16,7 @@ import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -103,16 +110,32 @@ public class PaladumfurnaceMenu extends AbstractContainerMenu implements Palamod
 			private final int slot = 0;
 			private int x = PaladumfurnaceMenu.this.x;
 			private int y = PaladumfurnaceMenu.this.y;
+
+			@Override
+			public boolean mayPlace(ItemStack itemstack) {
+				return !CanPutItemInsideFurnaceProcedure.execute(world, itemstack);
+			}
 		}));
 		this.customSlots.put(1, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 1, 60, 59) {
 			private final int slot = 1;
 			private int x = PaladumfurnaceMenu.this.x;
 			private int y = PaladumfurnaceMenu.this.y;
+
+			@Override
+			public boolean mayPlace(ItemStack itemstack) {
+				return !IsItemFuelGUIcheckProcedure.execute(world, itemstack);
+			}
 		}));
 		this.customSlots.put(2, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 2, 121, 41) {
 			private final int slot = 2;
 			private int x = PaladumfurnaceMenu.this.x;
 			private int y = PaladumfurnaceMenu.this.y;
+
+			@Override
+			public void onTake(Player entity, ItemStack stack) {
+				super.onTake(entity, stack);
+				slotChanged(2, 1, stack.getCount());
+			}
 
 			@Override
 			public boolean mayPlace(ItemStack stack) {
@@ -123,6 +146,11 @@ public class PaladumfurnaceMenu extends AbstractContainerMenu implements Palamod
 			private final int slot = 3;
 			private int x = PaladumfurnaceMenu.this.x;
 			private int y = PaladumfurnaceMenu.this.y;
+
+			@Override
+			public boolean mayPlace(ItemStack stack) {
+				return PalamodModItems.FURNACE_UPGRADE.get() == stack.getItem();
+			}
 		}));
 		for (int si = 0; si < 3; ++si)
 			for (int sj = 0; sj < 9; ++sj)
@@ -272,6 +300,13 @@ public class PaladumfurnaceMenu extends AbstractContainerMenu implements Palamod
 					setItemInSlot(i, ItemResource.EMPTY, 0);
 				}
 			}
+		}
+	}
+
+	private void slotChanged(int slotid, int ctype, int meta) {
+		if (this.world != null && this.world.isClientSide()) {
+			ClientPacketDistributor.sendToServer(new PaladumfurnaceSlotMessage(slotid, x, y, z, ctype, meta));
+			PaladumfurnaceSlotMessage.handleSlotAction(entity, slotid, ctype, meta, x, y, z);
 		}
 	}
 

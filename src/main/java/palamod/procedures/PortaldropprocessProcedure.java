@@ -56,7 +56,6 @@ public class PortaldropprocessProcedure {
 		String type = "";
 		String type_input = "";
 		String stock_name = "";
-		PalamodMod.LOGGER.debug("Drop portal --------");
 		level_alchi = GetleveljobsProcedure.execute(world, entity, "alchi");
 		if (itemstack.getItem() == PalamodModItems.TANKITEM.get() || itemstack.getItem() == PalamodModItems.FLASK.get()) {
 			if (itemstack.getItem() == PalamodModItems.TANKITEM.get()) {
@@ -115,7 +114,7 @@ public class PortaldropprocessProcedure {
 									y_core = y + i;
 									z_core = z + zi;
 									pass = true;
-									if (world instanceof ServerLevel _serverLevelGR25 && _serverLevelGR25.getGameRules().get(PalamodModGameRules.PALAMODDEBUGLOG.get())) {
+									if (world instanceof ServerLevel _serverLevelGR24 && _serverLevelGR24.getGameRules().get(PalamodModGameRules.PALAMODDEBUGLOG.get())) {
 										PalamodMod.LOGGER.debug(("Core(portal) :  x : " + x_core + " y : " + y_core + " z : " + z_core + "\n" + level_required + " - " + limit_to_result + "\n" + "Active :" + active));
 									}
 								}
@@ -134,7 +133,7 @@ public class PortaldropprocessProcedure {
 			PalamodMod.LOGGER.info(type_input);
 			PalamodMod.LOGGER.info(type);
 			if (pass) {
-				if (level_alchi >= level_required || !(world instanceof ServerLevel _serverLevelGR28 && _serverLevelGR28.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
+				if (level_alchi >= level_required || !(world instanceof ServerLevel _serverLevelGR27 && _serverLevelGR27.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
 					if (getBlockNBTLogic(world, BlockPos.containing(x_core, y_core, z_core), "portal_powered") && (type_input).equals(type)) {
 						if (!world.isClientSide()) {
 							BlockPos _bp = BlockPos.containing(x_core, y_core, z_core);
@@ -251,11 +250,11 @@ public class PortaldropprocessProcedure {
 											_setstack.setCount(1);
 											_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 										}
-										MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.portal.need_pollen").getString());
+										MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.portal.need_pollen").getString());
 										break;
 									}
 								} else {
-									MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.portal.need_pollen").getString());
+									MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.portal.need_pollen").getString());
 									break;
 								}
 							} else {

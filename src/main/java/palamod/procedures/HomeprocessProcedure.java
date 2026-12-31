@@ -4,8 +4,6 @@ import palamod.init.PalamodModAttributes;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.level.LevelAccessor;
@@ -44,8 +42,8 @@ public class HomeprocessProcedure {
 		double cycle_loop = 0;
 		File home = new File("");
 		boolean dim_check = false;
-		home = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/home/" + entity.getStringUUID()), File.separator + (StringArgumentType.getString(arguments, "home_name") + ".json"));
-		if (0 == (entity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(PalamodModAttributes.IS_FIGHTING) ? _livingEntity4.getAttribute(PalamodModAttributes.IS_FIGHTING).getBaseValue() : 0)) {
+		home = ReadHomeFolderProcedure.execute(entity, StringArgumentType.getString(arguments, "home_name"));
+		if (0 == (entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(PalamodModAttributes.IS_FIGHTING) ? _livingEntity1.getAttribute(PalamodModAttributes.IS_FIGHTING).getBaseValue() : 0)) {
 			if (home.exists()) {
 				{
 					com.google.gson.JsonObject _fm_main_read = new Object() {
@@ -220,7 +218,7 @@ public class HomeprocessProcedure {
 				}
 			}
 		} else {
-			MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.procedure.spawn.fightplayermsg").getString());
+			MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.spawn.fightplayermsg").getString());
 		}
 	}
 }

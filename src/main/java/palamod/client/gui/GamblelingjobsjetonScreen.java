@@ -51,11 +51,14 @@ public class GamblelingjobsjetonScreen extends AbstractContainerScreen<Gamblelin
 		if (mouseX > leftPos + 379 && mouseX < leftPos + 396 && mouseY > topPos + 4 && mouseY < topPos + 21) {
 			String hoverText = ClosetheguitransProcedure.execute();
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		if (mouseX > leftPos + 78 && mouseX < leftPos + 161 && mouseY > topPos + 96 && mouseY < topPos + 179) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.gamblelingjobsjeton.tooltip_hgyhugyuigyuigyi"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.gamblelingjobsjeton.tooltip_hgyhugyuigyuigyi").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
@@ -77,8 +80,26 @@ public class GamblelingjobsjetonScreen extends AbstractContainerScreen<Gamblelin
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.gamblelingjobsjeton.label_jobs"), 15, 14, -3394816, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.gamblelingjobsjeton.label_jetons_de_recompenses"), 15, 32, -3355444, false);
+		{
+			String labelText = Component.translatable("gui.palamod.gamblelingjobsjeton.label_jobs").getString();
+			if (labelText != null) {
+				int lineY = 14;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 15, lineY, -3394816, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.gamblelingjobsjeton.label_jetons_de_recompenses").getString();
+			if (labelText != null) {
+				int lineY = 32;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 15, lineY, -3355444, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

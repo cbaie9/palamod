@@ -40,10 +40,16 @@ public class UnclaimfinderoverlayOverlay {
 			if (HasunclaiminhandProcedure.execute(entity)) {
 				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, w - 51, 20, Mth.clamp((int) GetunclaimfindertypeProcedure.execute(entity) * 32, 0, 96), 0, 32, 32, 128, 32);
 			}
-			if (HasunclaiminhandProcedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font,
-
-						UnclaimfindergetpctgProcedure.execute(entity), w - 53, 39, -1, false);
+			if (HasunclaiminhandProcedure.execute(entity)) {
+				String labelText = UnclaimfindergetpctgProcedure.execute(entity);
+				if (labelText != null) {
+					int lineY = 39;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w - 53, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
 		}
 	}
 }

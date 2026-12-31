@@ -2,7 +2,8 @@ package palamod.client.gui;
 
 import palamod.world.inventory.PalahelptreeMenu;
 
-import palamod.procedures.*;
+import palamod.procedures.TRADreturntosumarryProcedure;
+import palamod.procedures.GetImagePalahelpTreeProcedure;
 
 import palamod.network.PalahelptreeButtonMessage;
 
@@ -13,6 +14,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.util.Mth;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -21,6 +23,9 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+
+import java.util.stream.Collectors;
+import java.util.Arrays;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -32,14 +37,17 @@ public class PalahelptreeScreen extends AbstractContainerScreen<PalahelptreeMenu
 	private ImageButton imagebutton_home_pixel_adminshop;
 	private ImageButton imagebutton_arrow_adminshop;
 	private ImageButton imagebutton_cross_no_button;
-	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/palahelptree.png");
-	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/erable_log.png");
-	private static final Identifier IMAGE_2 = Identifier.parse("palamod:textures/screens/jacaranda_log.png");
-	private static final Identifier IMAGE_3 = Identifier.parse("palamod:textures/screens/judeecercis_log.png");
+	private ImageButton imagebutton_arrow_palahelp_right_off;
+	private ImageButton imagebutton_judeecercis_sapling;
+	private ImageButton imagebutton_sapjacaranda;
+	private ImageButton imagebutton_saperable;
+	private ImageButton imagebutton_sapostrya;
+	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/template_livre.png");
+	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/jacaranda_log.png");
+	private static final Identifier IMAGE_2 = Identifier.parse("palamod:textures/screens/judeecercis_log.png");
+	private static final Identifier IMAGE_3 = Identifier.parse("palamod:textures/screens/erable_log.png");
 	private static final Identifier IMAGE_4 = Identifier.parse("palamod:textures/screens/ostrya_log.png");
-	private static final Identifier IMAGE_5 = Identifier.parse("palamod:textures/screens/left_gray_line.png");
-	private static final Identifier IMAGE_6 = Identifier.parse("palamod:textures/screens/mid_gray_line.png");
-	private static final Identifier IMAGE_7 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
+	private static final Identifier SPRITE_0 = Identifier.parse("palamod:textures/screens/palahelp_tree.png");
 
 	public PalahelptreeScreen(PalahelptreeMenu container, Inventory inventory, Component title) {
 		super(container, inventory, title, 220, 166);
@@ -58,20 +66,60 @@ public class PalahelptreeScreen extends AbstractContainerScreen<PalahelptreeMenu
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		if (mouseX > leftPos + -31 && mouseX < leftPos + 22 && mouseY > topPos + 24 && mouseY < topPos + 46) {
+			String hoverText = Component.translatable("gui.palamod.palahelptree.tooltip_can_be_extracted_to_make_jacaran").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
+		if (mouseX > leftPos + -31 && mouseX < leftPos + 22 && mouseY > topPos + 49 && mouseY < topPos + 71) {
+			String hoverText = Component.translatable("gui.palamod.palahelptree.tooltip_judeecercis").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
+		if (mouseX > leftPos + -31 && mouseX < leftPos + 22 && mouseY > topPos + 79 && mouseY < topPos + 103) {
+			String hoverText = Component.translatable("gui.palamod.palahelptree.tooltip_erable").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
+		if (mouseX > leftPos + -31 && mouseX < leftPos + 22 && mouseY > topPos + 111 && mouseY < topPos + 136) {
+			String hoverText = Component.translatable("gui.palamod.palahelptree.tooltip_ostrya").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
+		if (mouseX > leftPos + -32 && mouseX < leftPos + -10 && mouseY > topPos + -10 && mouseY < topPos + 10) {
+			String hoverText = TRADreturntosumarryProcedure.execute();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
+		if (mouseX > leftPos + 213 && mouseX < leftPos + 253 && mouseY > topPos + 136 && mouseY < topPos + 159) {
+			String hoverText = Component.translatable("gui.palamod.palahelptree.tooltip_go_to_palahelp_ore_and_liquids").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
+		if (mouseX > leftPos + -32 && mouseX < leftPos + 12 && mouseY > topPos + 138 && mouseY < topPos + 161) {
+			String hoverText = TRADreturntosumarryProcedure.execute();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 220, 166, 220, 166);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 10, this.topPos + 102, 0, 0, 16, 16, 16, 16);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 10, this.topPos + 34, 0, 0, 16, 16, 16, 16);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_3, this.leftPos + 10, this.topPos + 67, 0, 0, 16, 16, 16, 16);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_4, this.leftPos + 10, this.topPos + 133, 0, 0, 16, 16, 16, 16);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_5, this.leftPos + -1, this.topPos + 0, 0, 0, 100, 24, 100, 24);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_6, this.leftPos + 77, this.topPos + 0, 0, 0, 100, 24, 100, 24);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_7, this.leftPos + 119, this.topPos + 0, 0, 0, 100, 24, 100, 24);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -49, this.topPos + -10, 0, 0, 320, 180, 320, 180);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + -28, this.topPos + 27, 0, 0, 16, 16, 16, 16);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + -28, this.topPos + 53, 0, 0, 16, 16, 16, 16);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_3, this.leftPos + -28, this.topPos + 85, 0, 0, 16, 16, 16, 16);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_4, this.leftPos + -28, this.topPos + 117, 0, 0, 16, 16, 16, 16);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, this.leftPos + 131, this.topPos + 12, Mth.clamp((int) GetImagePalahelpTreeProcedure.execute(entity) * 115, 0, 345), 0, 115, 115, 460, 115);
 	}
 
 	@Override
@@ -86,22 +134,23 @@ public class PalahelptreeScreen extends AbstractContainerScreen<PalahelptreeMenu
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Palahelptree0Procedure.execute(entity), 38, 96, -52480, false);
-		guiGraphics.text(this.font, Palahelptree1Procedure.execute(entity), 38, 108, -52480, false);
-		guiGraphics.text(this.font, Palahelptree2Procedure.execute(entity), 35, 30, -6750055, false);
-		guiGraphics.text(this.font, Palahelptree3Procedure.execute(entity), 35, 44, -6750055, false);
-		guiGraphics.text(this.font, Palahelptree4Procedure.execute(entity), 35, 65, -12829636, false);
-		guiGraphics.text(this.font, Palahelptree5Procedure.execute(entity), 35, 77, -12829636, false);
-		guiGraphics.text(this.font, Palahelptree6Procedure.execute(entity), 38, 131, -13434727, false);
-		guiGraphics.text(this.font, Palahelptree7Procedure.execute(entity), 38, 144, -13434727, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelptree.label_palahelp_trees"), 59, 7, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.palahelptree.label_palahelp_trees").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, -2, lineY, -13421773, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override
 	public void init() {
 		super.init();
-		imagebutton_home_pixel_adminshop = new ImageButton(this.leftPos + 153, this.topPos + 4, 16, 16,
-				new WidgetSprites(Identifier.parse("palamod:textures/screens/home_pixel_adminshop.png"), Identifier.parse("palamod:textures/screens/pointec_home_pixel_adminshop.png")), e -> {
+		imagebutton_home_pixel_adminshop = new ImageButton(this.leftPos + -28, this.topPos + -10, 14, 18, new WidgetSprites(Identifier.parse("palamod:textures/screens/sommaire_btn.png"), Identifier.parse("palamod:textures/screens/sommaire_btn.png")),
+				e -> {
 					int x = PalahelptreeScreen.this.x;
 					int y = PalahelptreeScreen.this.y;
 					if (true) {
@@ -115,8 +164,8 @@ public class PalahelptreeScreen extends AbstractContainerScreen<PalahelptreeMenu
 			}
 		};
 		this.addRenderableWidget(imagebutton_home_pixel_adminshop);
-		imagebutton_arrow_adminshop = new ImageButton(this.leftPos + 173, this.topPos + 4, 16, 16,
-				new WidgetSprites(Identifier.parse("palamod:textures/screens/arrow_adminshop.png"), Identifier.parse("palamod:textures/screens/arrow_adminshop_poi.png")), e -> {
+		imagebutton_arrow_adminshop = new ImageButton(this.leftPos + -31, this.topPos + 140, 41, 20,
+				new WidgetSprites(Identifier.parse("palamod:textures/screens/arrow_palahelp_left_off.png"), Identifier.parse("palamod:textures/screens/arrow_palahelp_left_on.png")), e -> {
 					int x = PalahelptreeScreen.this.x;
 					int y = PalahelptreeScreen.this.y;
 					if (true) {
@@ -130,7 +179,7 @@ public class PalahelptreeScreen extends AbstractContainerScreen<PalahelptreeMenu
 			}
 		};
 		this.addRenderableWidget(imagebutton_arrow_adminshop);
-		imagebutton_cross_no_button = new ImageButton(this.leftPos + 195, this.topPos + 4, 16, 16,
+		imagebutton_cross_no_button = new ImageButton(this.leftPos + 255, this.topPos + -10, 16, 16,
 				new WidgetSprites(Identifier.parse("palamod:textures/screens/cross_no_button.png"), Identifier.parse("palamod:textures/screens/pointed_cross_no_button.png")), e -> {
 					int x = PalahelptreeScreen.this.x;
 					int y = PalahelptreeScreen.this.y;
@@ -145,5 +194,78 @@ public class PalahelptreeScreen extends AbstractContainerScreen<PalahelptreeMenu
 			}
 		};
 		this.addRenderableWidget(imagebutton_cross_no_button);
+		imagebutton_arrow_palahelp_right_off = new ImageButton(this.leftPos + 215, this.topPos + 138, 41, 20,
+				new WidgetSprites(Identifier.parse("palamod:textures/screens/arrow_palahelp_right_off.png"), Identifier.parse("palamod:textures/screens/arrow_palahelp_right_on.png")), e -> {
+					int x = PalahelptreeScreen.this.x;
+					int y = PalahelptreeScreen.this.y;
+					if (true) {
+						ClientPacketDistributor.sendToServer(new PalahelptreeButtonMessage(3, x, y, z));
+						PalahelptreeButtonMessage.handleButtonAction(entity, 3, x, y, z);
+					}
+				}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_arrow_palahelp_right_off);
+		imagebutton_judeecercis_sapling = new ImageButton(this.leftPos + -1, this.topPos + 53, 16, 16,
+				new WidgetSprites(Identifier.parse("palamod:textures/screens/judeecercis_sapling.png"), Identifier.parse("palamod:textures/screens/judeecercis_sappling_on.png")), e -> {
+					int x = PalahelptreeScreen.this.x;
+					int y = PalahelptreeScreen.this.y;
+					if (true) {
+						ClientPacketDistributor.sendToServer(new PalahelptreeButtonMessage(4, x, y, z));
+						PalahelptreeButtonMessage.handleButtonAction(entity, 4, x, y, z);
+					}
+				}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_judeecercis_sapling);
+		imagebutton_sapjacaranda = new ImageButton(this.leftPos + 1, this.topPos + 27, 16, 16, new WidgetSprites(Identifier.parse("palamod:textures/screens/sap.jacaranda.png"), Identifier.parse("palamod:textures/screens/jacaranda_sappling_on.png")),
+				e -> {
+					int x = PalahelptreeScreen.this.x;
+					int y = PalahelptreeScreen.this.y;
+					if (true) {
+						ClientPacketDistributor.sendToServer(new PalahelptreeButtonMessage(5, x, y, z));
+						PalahelptreeButtonMessage.handleButtonAction(entity, 5, x, y, z);
+					}
+				}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_sapjacaranda);
+		imagebutton_saperable = new ImageButton(this.leftPos + 0, this.topPos + 85, 16, 16, new WidgetSprites(Identifier.parse("palamod:textures/screens/sap.erable.png"), Identifier.parse("palamod:textures/screens/erable_sappling_on.png")), e -> {
+			int x = PalahelptreeScreen.this.x;
+			int y = PalahelptreeScreen.this.y;
+			if (true) {
+				ClientPacketDistributor.sendToServer(new PalahelptreeButtonMessage(6, x, y, z));
+				PalahelptreeButtonMessage.handleButtonAction(entity, 6, x, y, z);
+			}
+		}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_saperable);
+		imagebutton_sapostrya = new ImageButton(this.leftPos + -2, this.topPos + 117, 16, 16, new WidgetSprites(Identifier.parse("palamod:textures/screens/sap.ostrya.png"), Identifier.parse("palamod:textures/screens/ostrya_sappling.png")), e -> {
+			int x = PalahelptreeScreen.this.x;
+			int y = PalahelptreeScreen.this.y;
+			if (true) {
+				ClientPacketDistributor.sendToServer(new PalahelptreeButtonMessage(7, x, y, z));
+				PalahelptreeButtonMessage.handleButtonAction(entity, 7, x, y, z);
+			}
+		}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_sapostrya);
 	}
 }

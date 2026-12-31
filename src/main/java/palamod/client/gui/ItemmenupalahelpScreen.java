@@ -91,7 +91,16 @@ public class ItemmenupalahelpScreen extends AbstractContainerScreen<Itemmenupala
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.itemmenupalahelp.label_item_menu"), 3, 7, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.itemmenupalahelp.label_item_menu").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

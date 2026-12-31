@@ -76,8 +76,26 @@ public class LuckyguiScreen extends AbstractContainerScreen<LuckyguiMenu> implem
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.luckygui.label_lucky_block"), 55, 6, -1, false);
-		guiGraphics.text(this.font, LuckyblockgetnameProcedure.execute(world, x, y, z), 26, 84, -3407821, false);
+		{
+			String labelText = Component.translatable("gui.palamod.luckygui.label_lucky_block").getString();
+			if (labelText != null) {
+				int lineY = 6;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 55, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = LuckyblockgetnameProcedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 84;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -3407821, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

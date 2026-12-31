@@ -5,8 +5,6 @@ import palamod.init.PalamodModGameRules;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.level.LevelAccessor;
@@ -32,7 +30,7 @@ public class Moneyprocess2Procedure {
 		File money = new File("");
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
 		if (!(world instanceof ServerLevel _serverLevelGR0 && _serverLevelGR0.getGameRules().get(PalamodModGameRules.DISABLEMONEYGAMERULE.get()))) {
-			money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+			money = ReadMoneyFileProcedure.execute(entity);
 			{
 				com.google.gson.JsonObject _fm_main_read = new Object() {
 					public com.google.gson.JsonObject read(File _file) {
@@ -80,7 +78,7 @@ public class Moneyprocess2Procedure {
 			}
 			MoneyprocessProcedure.execute(world, x, y, z, entity);
 		} else {
-			MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.procedure.gamerule_disable_money").getString());
+			MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.gamerule_disable_money").getString());
 		}
 	}
 }

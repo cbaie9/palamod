@@ -71,7 +71,16 @@ public class ExamplegrinderguiScreen extends AbstractContainerScreen<Examplegrin
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.examplegrindergui.label_varg_num_100"), 149, 70, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.examplegrindergui.label_varg_num_100").getString();
+			if (labelText != null) {
+				int lineY = 70;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 149, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

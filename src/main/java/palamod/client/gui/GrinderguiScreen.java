@@ -93,7 +93,16 @@ public class GrinderguiScreen extends AbstractContainerScreen<GrinderguiMenu> im
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Grindertrans1Procedure.execute(world, x, y, z), 144, 70, -1, false);
+		{
+			String labelText = Grindertrans1Procedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 70;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 144, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

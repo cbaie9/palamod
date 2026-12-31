@@ -128,6 +128,7 @@ public class PalamodModVariables {
 		clone.last_unlocked_miner = original.last_unlocked_miner;
 		clone.last_unlocked_farmer = original.last_unlocked_farmer;
 		clone.last_unlocked_hunter = original.last_unlocked_hunter;
+		clone.id_img_palahelp_tree = original.id_img_palahelp_tree;
 		if (!event.isWasDeath()) {
 			clone.buyslot = original.buyslot;
 			clone.last_unlocked_alchi = original.last_unlocked_alchi;
@@ -314,6 +315,7 @@ public class PalamodModVariables {
 		public String last_unlocked_farmer = "\"go farm something\"";
 		public String last_unlocked_hunter = "\"go farm something\"";
 		public String last_unlocked_alchi = "\"go farm something\"";
+		public double id_img_palahelp_tree = 0;
 
 		@Override
 		public void serialize(ValueOutput output) {
@@ -332,6 +334,7 @@ public class PalamodModVariables {
 			output.putString("last_unlocked_farmer", last_unlocked_farmer);
 			output.putString("last_unlocked_hunter", last_unlocked_hunter);
 			output.putString("last_unlocked_alchi", last_unlocked_alchi);
+			output.putDouble("id_img_palahelp_tree", id_img_palahelp_tree);
 		}
 
 		@Override
@@ -351,6 +354,7 @@ public class PalamodModVariables {
 			last_unlocked_farmer = input.getStringOr("last_unlocked_farmer", "");
 			last_unlocked_hunter = input.getStringOr("last_unlocked_hunter", "");
 			last_unlocked_alchi = input.getStringOr("last_unlocked_alchi", "");
+			id_img_palahelp_tree = input.getDoubleOr("id_img_palahelp_tree", 0);
 		}
 
 		public void markSyncDirty() {

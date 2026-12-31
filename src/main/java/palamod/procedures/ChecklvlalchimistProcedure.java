@@ -4,8 +4,6 @@ import palamod.init.PalamodModItems;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.level.LevelAccessor;
@@ -42,13 +40,13 @@ public class ChecklvlalchimistProcedure {
 		boolean money_getadd = false;
 		com.google.gson.JsonObject main_jobs = new com.google.gson.JsonObject();
 		com.google.gson.JsonObject main_money = new com.google.gson.JsonObject();
-		if (IsgameclientsideProcedure.execute()) {
+		if (IsgameclientsideProcedure.execute(world, x, y, z)) {
 			jobs = ReadjobsclientProcedure.execute(world, entity);
 		} else if (IsgameserversideProcedure.execute()) {
 			jobs = ReadjobsserverProcedure.execute(entity);
 		}
-		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
-		if (jobs.exists() && !(entity instanceof Player _plr4 && _plr4.gameMode() == GameType.CREATIVE) && money.exists()) {
+		money = ReadMoneyFileProcedure.execute(entity);
+		if (jobs.exists() && !(entity instanceof Player _plr1 && _plr1.gameMode() == GameType.CREATIVE) && money.exists()) {
 			{
 				com.google.gson.JsonObject _fm_main_jobs_read = new Object() {
 					public com.google.gson.JsonObject read(File _file) {

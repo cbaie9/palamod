@@ -1,7 +1,7 @@
 package palamod.item;
 
-import palamod.procedures.Upgradepotgv2Procedure;
-import palamod.procedures.TitlepogProcedure;
+import palamod.procedures.Upgradepotgv3Procedure;
+import palamod.procedures.TitlePogv2Procedure;
 import palamod.procedures.MoucepotgProcedure;
 
 import palamod.init.PalamodModItems;
@@ -94,7 +94,7 @@ public class Pickaxeofthegodslv3Item extends Item {
 	@Override
 	public boolean mineBlock(ItemStack itemstack, Level world, BlockState blockstate, BlockPos pos, LivingEntity entity) {
 		itemstack.hurtAndBreak(1, entity, entity.getUsedItemHand().asEquipmentSlot());
-		Upgradepotgv2Procedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), entity);
+		Upgradepotgv3Procedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), entity);
 		return true;
 	}
 
@@ -107,7 +107,7 @@ public class Pickaxeofthegodslv3Item extends Item {
 	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
 		super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
 		Entity entity = PalamodMod.clientPlayer();
-		String hoverText = TitlepogProcedure.execute(entity);
+		String hoverText = TitlePogv2Procedure.execute(itemstack);
 		if (hoverText != null) {
 			for (String line : hoverText.split("\n")) {
 				componentConsumer.accept(Component.literal(line));

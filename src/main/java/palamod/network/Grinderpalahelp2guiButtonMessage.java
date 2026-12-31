@@ -1,9 +1,6 @@
 package palamod.network;
 
-import palamod.procedures.OpenexamplegrinderProcedure;
-import palamod.procedures.MachineconnectpalahelpProcedure;
-import palamod.procedures.CloseguiProcedure;
-import palamod.procedures.BackpalahelpProcedure;
+import palamod.procedures.*;
 
 import palamod.PalamodMod;
 
@@ -23,21 +20,21 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.core.SectionPos;
 
 @EventBusSubscriber
-public record Grinderpalahelp2guiButtonMessage(int buttonID, int x, int y, int z) implements CustomPacketPayload {
-	public static final Type<Grinderpalahelp2guiButtonMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PalamodMod.MODID, "grinderpalahelp_2gui_buttons"));
-	public static final StreamCodec<RegistryFriendlyByteBuf, Grinderpalahelp2guiButtonMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, Grinderpalahelp2guiButtonMessage message) -> {
+public record NewPalahelpGuiIntroButtonMessage(int buttonID, int x, int y, int z) implements CustomPacketPayload {
+	public static final Type<NewPalahelpGuiIntroButtonMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PalamodMod.MODID, "new_palahelp_gui_intro_buttons"));
+	public static final StreamCodec<RegistryFriendlyByteBuf, NewPalahelpGuiIntroButtonMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, NewPalahelpGuiIntroButtonMessage message) -> {
 		buffer.writeInt(message.buttonID);
 		buffer.writeInt(message.x);
 		buffer.writeInt(message.y);
 		buffer.writeInt(message.z);
-	}, (RegistryFriendlyByteBuf buffer) -> new Grinderpalahelp2guiButtonMessage(buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt()));
+	}, (RegistryFriendlyByteBuf buffer) -> new NewPalahelpGuiIntroButtonMessage(buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt()));
 
 	@Override
-	public Type<Grinderpalahelp2guiButtonMessage> type() {
+	public Type<NewPalahelpGuiIntroButtonMessage> type() {
 		return TYPE;
 	}
 
-	public static void handleData(final Grinderpalahelp2guiButtonMessage message, final IPayloadContext context) {
+	public static void handleData(final NewPalahelpGuiIntroButtonMessage message, final IPayloadContext context) {
 		if (context.flow() == PacketFlow.SERVERBOUND) {
 			context.enqueueWork(() -> handleButtonAction(context.player(), message.buttonID, message.x, message.y, message.z)).exceptionally(e -> {
 				context.connection().disconnect(Component.literal(e.getMessage()));
@@ -53,24 +50,48 @@ public record Grinderpalahelp2guiButtonMessage(int buttonID, int x, int y, int z
 			return;
 		if (buttonID == 0) {
 
-			CloseguiProcedure.execute(entity);
+			ConnectnewOreLiquidsPalahelpProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 1) {
 
-			MachineconnectpalahelpProcedure.execute(world, x, y, z, entity);
+			ConnectPalahelpTreeProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 2) {
 
-			BackpalahelpProcedure.execute(world, x, y, z, entity);
+			ConnectarmorpalahelpProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 3) {
 
-			OpenexamplegrinderProcedure.execute(world, x, y, z, entity);
+			ConnectnewOreLiquidsPalahelpProcedure.execute(world, x, y, z, entity);
+		}
+		if (buttonID == 4) {
+
+			ConnectNewPalahelpCommandProcedure.execute(world, x, y, z, entity);
+		}
+		if (buttonID == 5) {
+
+			ConnectPalahelpJobsProcedure.execute(world, x, y, z, entity);
+		}
+		if (buttonID == 6) {
+
+			Connectgrinderpag1Procedure.execute(world, x, y, z, entity);
+		}
+		if (buttonID == 7) {
+
+			ConnectpalamachinepalahelpProcedure.execute(world, x, y, z, entity);
+		}
+		if (buttonID == 8) {
+
+			ConnectpalahelpcrusherProcedure.execute(world, x, y, z, entity);
+		}
+		if (buttonID == 10) {
+
+			BackpalahelpProcedure.execute(world, x, y, z, entity);
 		}
 	}
 
 	@SubscribeEvent
 	public static void registerMessage(FMLCommonSetupEvent event) {
-		PalamodMod.addNetworkMessage(Grinderpalahelp2guiButtonMessage.TYPE, Grinderpalahelp2guiButtonMessage.STREAM_CODEC, Grinderpalahelp2guiButtonMessage::handleData);
+		PalamodMod.addNetworkMessage(NewPalahelpGuiIntroButtonMessage.TYPE, NewPalahelpGuiIntroButtonMessage.STREAM_CODEC, NewPalahelpGuiIntroButtonMessage::handleData);
 	}
 }

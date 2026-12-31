@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "b"
+  ],
+  "key": {
+    "a": "minecraft:redstone",
+    "b": "minecraft:cobweb"
+  },
+  "result": {
+    "id": "palamod:temporaryspiderweb",
+    "count": 1
+  }
+}

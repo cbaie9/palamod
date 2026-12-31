@@ -23,6 +23,9 @@ import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
+import java.util.stream.Collectors;
+import java.util.Arrays;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 public class DownloaderguiScreen extends AbstractContainerScreen<DownloaderguiMenu> implements PalamodModScreens.ScreenAccessor {
@@ -60,16 +63,28 @@ public class DownloaderguiScreen extends AbstractContainerScreen<DownloaderguiMe
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		if (mouseX > leftPos + 113 && mouseX < leftPos + 169 && mouseY > topPos + 60 && mouseY < topPos + 80) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.downloadergui.tooltip_reboot_the_downloader_change_t"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.downloadergui.tooltip_reboot_the_downloader_change_t").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 3 && mouseX < leftPos + 49 && mouseY > topPos + 48 && mouseY < topPos + 67) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.downloadergui.tooltip_link_a_bank_account_who_will_be"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.downloadergui.tooltip_link_a_bank_account_who_will_be").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 4 && mouseX < leftPos + 24 && mouseY > topPos + 4 && mouseY < topPos + 24) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.downloadergui.tooltip_turn_onoff_the_machine"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.downloadergui.tooltip_turn_onoff_the_machine").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 138 && mouseX < leftPos + 170 && mouseY > topPos + 4 && mouseY < topPos + 34) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.downloadergui.tooltip_what_you_will_buy_with_the_machi"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.downloadergui.tooltip_what_you_will_buy_with_the_machi").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
@@ -93,9 +108,36 @@ public class DownloaderguiScreen extends AbstractContainerScreen<DownloaderguiMe
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.downloadergui.label_filter"), 138, 3, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.downloadergui.label_output"), 71, 31, -12829636, false);
-		guiGraphics.text(this.font, Grindertrans0Procedure.execute(), 6, 71, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.downloadergui.label_filter").getString();
+			if (labelText != null) {
+				int lineY = 3;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 138, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.downloadergui.label_output").getString();
+			if (labelText != null) {
+				int lineY = 31;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 71, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Grindertrans0Procedure.execute();
+			if (labelText != null) {
+				int lineY = 71;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

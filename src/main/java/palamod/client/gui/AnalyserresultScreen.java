@@ -89,32 +89,266 @@ public class AnalyserresultScreen extends AbstractContainerScreen<Analyserresult
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_ores"), 40, 40, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_endstone"), 39, 7, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_planks"), 38, 73, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_clay"), 153, 6, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_cobblestone"), 37, 99, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_chests"), 35, 137, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_dirt"), 37, 166, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_logs"), 151, 39, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_wool"), 153, 71, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_bedrock"), 151, 101, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnoresProcedure.execute(), 39, 59, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturndirtProcedure.execute(), 37, 187, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnstoneProcedure.execute(), 268, 22, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnendstoneProcedure.execute(), 40, 19, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnairProcedure.execute(), 152, 148, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnshulkerProcedure.execute(), 152, 178, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnchestProcedure.execute(), 34, 148, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnwoolProcedure.execute(), 153, 84, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnbedrockProcedure.execute(), 152, 112, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturncobbleProcedure.execute(), 25, 111, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnlogsProcedure.execute(), 153, 51, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnplanksProcedure.execute(), 38, 84, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_air"), 151, 130, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_stone"), 267, 9, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserresult.label_shulker"), 151, 165, -12829636, false);
-		guiGraphics.text(this.font, AnalyreturnclayProcedure.execute(), 151, 22, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_ores").getString();
+			if (labelText != null) {
+				int lineY = 40;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 40, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_endstone").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 39, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_planks").getString();
+			if (labelText != null) {
+				int lineY = 73;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 38, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_clay").getString();
+			if (labelText != null) {
+				int lineY = 6;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 153, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_cobblestone").getString();
+			if (labelText != null) {
+				int lineY = 99;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 37, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_chests").getString();
+			if (labelText != null) {
+				int lineY = 137;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 35, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_dirt").getString();
+			if (labelText != null) {
+				int lineY = 166;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 37, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_logs").getString();
+			if (labelText != null) {
+				int lineY = 39;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 151, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_wool").getString();
+			if (labelText != null) {
+				int lineY = 71;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 153, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_bedrock").getString();
+			if (labelText != null) {
+				int lineY = 101;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 151, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnoresProcedure.execute();
+			if (labelText != null) {
+				int lineY = 59;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 39, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturndirtProcedure.execute();
+			if (labelText != null) {
+				int lineY = 187;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 37, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnstoneProcedure.execute();
+			if (labelText != null) {
+				int lineY = 22;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 268, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnendstoneProcedure.execute();
+			if (labelText != null) {
+				int lineY = 19;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 40, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnairProcedure.execute();
+			if (labelText != null) {
+				int lineY = 148;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 152, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnshulkerProcedure.execute();
+			if (labelText != null) {
+				int lineY = 178;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 152, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnchestProcedure.execute();
+			if (labelText != null) {
+				int lineY = 148;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 34, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnwoolProcedure.execute();
+			if (labelText != null) {
+				int lineY = 84;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 153, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnbedrockProcedure.execute();
+			if (labelText != null) {
+				int lineY = 112;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 152, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturncobbleProcedure.execute();
+			if (labelText != null) {
+				int lineY = 111;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 25, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnlogsProcedure.execute();
+			if (labelText != null) {
+				int lineY = 51;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 153, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnplanksProcedure.execute();
+			if (labelText != null) {
+				int lineY = 84;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 38, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_air").getString();
+			if (labelText != null) {
+				int lineY = 130;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 151, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_stone").getString();
+			if (labelText != null) {
+				int lineY = 9;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 267, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserresult.label_shulker").getString();
+			if (labelText != null) {
+				int lineY = 165;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 151, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AnalyreturnclayProcedure.execute();
+			if (labelText != null) {
+				int lineY = 22;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 151, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

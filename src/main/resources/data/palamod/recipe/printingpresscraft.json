@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "eee"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "minecraft:blaze_rod",
+    "c": "#c:wodden_slabs",
+    "d": "minecraft:heavy_weighted_pressure_plate",
+    "e": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "palamod:printingpress",
+    "count": 1
+  }
+}

@@ -65,8 +65,26 @@ public class EndiumchestguiScreen extends AbstractContainerScreen<Endiumchestgui
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.endiumchestgui.label_inventory"), 39, 43, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.endiumchestgui.label_ring"), 208, 64, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.endiumchestgui.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 43;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 39, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.endiumchestgui.label_ring").getString();
+			if (labelText != null) {
+				int lineY = 64;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 208, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

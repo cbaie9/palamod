@@ -1,6 +1,8 @@
 package palamod.block;
 
-import palamod.world.inventory.Palaerror0005Menu;
+import palamod.world.inventory.CustomAnvilMenu;
+
+import net.minecraft.world.inventory.ContainerLevelAccess;
 
 import net.neoforged.neoforge.common.util.DeferredSoundType;
 
@@ -32,20 +34,12 @@ import net.minecraft.util.ARGB;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import io.netty.buffer.Unpooled;
-
 public class AmethystanvilBlock extends FallingBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
-
-	@Override
-	public int getDustColor(BlockState blockstate, BlockGetter world, BlockPos pos) {
-		return blockstate.getMapColor(world, pos).col;
-	}
 
 	public AmethystanvilBlock(BlockBehaviour.Properties properties) {
 		super(properties.mapColor(MapColor.COLOR_MAGENTA)
@@ -62,18 +56,23 @@ public class AmethystanvilBlock extends FallingBlock {
 	}
 
 	@Override
-	public boolean propagatesSkylightDown(BlockState state) {
+	protected boolean propagatesSkylightDown(BlockState state) {
 		return true;
 	}
 
 	@Override
-	public int getLightDampening(BlockState state) {
+	protected int getLightDampening(BlockState state) {
 		return 0;
 	}
 
 	@Override
 	public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
 		return Shapes.empty();
+	}
+
+	@Override
+	public int getDustColor(BlockState blockState, BlockGetter level, BlockPos pos) {
+		return blockState.getMapColor(level, pos).col;
 	}
 
 	@Override
@@ -84,10 +83,7 @@ public class AmethystanvilBlock extends FallingBlock {
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		BlockState state = super.getStateForPlacement(context);
-		if (state == null)
-			return null;
-		return state.setValue(FACING, context.getHorizontalDirection().getOpposite());
+		return super.getStateForPlacement(context).setValue(FACING, context.getHorizontalDirection().getOpposite());
 	}
 
 	public BlockState rotate(BlockState state, Rotation rot) {
@@ -99,21 +95,31 @@ public class AmethystanvilBlock extends FallingBlock {
 	}
 
 	@Override
-	public InteractionResult useWithoutItem(BlockState blockstate, Level world, BlockPos pos, Player entity, BlockHitResult hit) {
-		super.useWithoutItem(blockstate, world, pos, entity, hit);
-		if (entity instanceof ServerPlayer player) {
-			player.openMenu(new MenuProvider() {
-				@Override
-				public Component getDisplayName() {
-					return Component.literal("Amethyst anvil");
-				}
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                        Player player, BlockHitResult hit) {
 
-				@Override
-				public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-					return new Palaerror0005Menu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(pos));
-				}
-			}, pos);
-		}
-		return InteractionResult.SUCCESS;
-	}
+    if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+
+        MenuProvider provider = new MenuProvider() {
+
+            @Override
+            public Component getDisplayName() {
+                return Component.literal("Amethyst Anvil");
+            }
+
+            @Override
+            public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                return new CustomAnvilMenu(
+                        id,
+                        inventory,
+                        ContainerLevelAccess.create(level, pos)
+                );
+            }
+        };
+
+        serverPlayer.openMenu(provider);
+    }
+
+    return InteractionResult.SUCCESS;
+}
 }

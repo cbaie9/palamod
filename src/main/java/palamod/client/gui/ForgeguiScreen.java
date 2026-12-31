@@ -179,8 +179,26 @@ public class ForgeguiScreen extends AbstractContainerScreen<ForgeguiMenu> implem
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.forgegui.label_forge"), 71, 3, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.forgegui.label_inventory"), 6, 72, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.forgegui.label_forge").getString();
+			if (labelText != null) {
+				int lineY = 3;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 71, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.forgegui.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 72;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

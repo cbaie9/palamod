@@ -22,6 +22,9 @@ import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
+import java.util.stream.Collectors;
+import java.util.Arrays;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 public class ExampleuploaderguiScreen extends AbstractContainerScreen<ExampleuploaderguiMenu> implements PalamodModScreens.ScreenAccessor {
@@ -53,13 +56,22 @@ public class ExampleuploaderguiScreen extends AbstractContainerScreen<Exampleupl
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		if (mouseX > leftPos + 63 && mouseX < leftPos + 109 && mouseY > topPos + 5 && mouseY < topPos + 18) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.exampleuploadergui.tooltip_this_interface_need_an_upgrade"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.exampleuploadergui.tooltip_this_interface_need_an_upgrade").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 77 && mouseX < leftPos + 95 && mouseY > topPos + 61 && mouseY < topPos + 79) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.exampleuploadergui.tooltip_money_output"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.exampleuploadergui.tooltip_money_output").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 77 && mouseX < leftPos + 95 && mouseY > topPos + 27 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.exampleuploadergui.tooltip_thing_you_want_to_sell_must_be"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.exampleuploadergui.tooltip_thing_you_want_to_sell_must_be").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
@@ -85,8 +97,26 @@ public class ExampleuploaderguiScreen extends AbstractContainerScreen<Exampleupl
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.exampleuploadergui.label_uploader"), 65, 8, -1, false);
-		guiGraphics.text(this.font, Grindertrans0Procedure.execute(), 3, 71, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.exampleuploadergui.label_uploader").getString();
+			if (labelText != null) {
+				int lineY = 8;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 65, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Grindertrans0Procedure.execute();
+			if (labelText != null) {
+				int lineY = 71;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

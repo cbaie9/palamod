@@ -70,8 +70,26 @@ public class AdminpanelmenuScreen extends AbstractContainerScreen<Adminpanelmenu
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.adminpanelmenu.label_admin_panel"), 52, 5, -65536, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.adminpanelmenu.label_now_money_change"), 17, 57, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.adminpanelmenu.label_admin_panel").getString();
+			if (labelText != null) {
+				int lineY = 5;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 52, lineY, -65536, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.adminpanelmenu.label_now_money_change").getString();
+			if (labelText != null) {
+				int lineY = 57;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 17, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

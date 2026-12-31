@@ -99,7 +99,16 @@ public class ClickerScreen extends AbstractContainerScreen<ClickerMenu> implemen
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, ClickerprintcoinsProcedure.execute(world, entity), 12, 44, -1, false);
+		{
+			String labelText = ClickerprintcoinsProcedure.execute(world, entity);
+			if (labelText != null) {
+				int lineY = 44;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 12, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

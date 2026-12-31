@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "palamod:item/portable_enderchest"
+    "model": "palamod:item/pocketenderchest"
   }
 }

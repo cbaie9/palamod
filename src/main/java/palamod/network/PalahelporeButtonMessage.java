@@ -1,8 +1,8 @@
 package palamod.network;
 
-import palamod.procedures.CloseguiProcedure;
-import palamod.procedures.BlockbackProcedure;
-import palamod.procedures.BackpalahelpProcedure;
+import palamod.procedures.ConnectnewOreLiquidsPalahelpProcedure;
+import palamod.procedures.ConnectPalahelpJobsProcedure;
+import palamod.procedures.ConnectNewPalahelpProcedure;
 
 import palamod.PalamodMod;
 
@@ -22,21 +22,21 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.core.SectionPos;
 
 @EventBusSubscriber
-public record PalahelporeButtonMessage(int buttonID, int x, int y, int z) implements CustomPacketPayload {
-	public static final Type<PalahelporeButtonMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PalamodMod.MODID, "palahelpore_buttons"));
-	public static final StreamCodec<RegistryFriendlyByteBuf, PalahelporeButtonMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, PalahelporeButtonMessage message) -> {
+public record PalahelpnewCommandButtonMessage(int buttonID, int x, int y, int z) implements CustomPacketPayload {
+	public static final Type<PalahelpnewCommandButtonMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PalamodMod.MODID, "palahelpnew_command_buttons"));
+	public static final StreamCodec<RegistryFriendlyByteBuf, PalahelpnewCommandButtonMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, PalahelpnewCommandButtonMessage message) -> {
 		buffer.writeInt(message.buttonID);
 		buffer.writeInt(message.x);
 		buffer.writeInt(message.y);
 		buffer.writeInt(message.z);
-	}, (RegistryFriendlyByteBuf buffer) -> new PalahelporeButtonMessage(buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt()));
+	}, (RegistryFriendlyByteBuf buffer) -> new PalahelpnewCommandButtonMessage(buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt()));
 
 	@Override
-	public Type<PalahelporeButtonMessage> type() {
+	public Type<PalahelpnewCommandButtonMessage> type() {
 		return TYPE;
 	}
 
-	public static void handleData(final PalahelporeButtonMessage message, final IPayloadContext context) {
+	public static void handleData(final PalahelpnewCommandButtonMessage message, final IPayloadContext context) {
 		if (context.flow() == PacketFlow.SERVERBOUND) {
 			context.enqueueWork(() -> handleButtonAction(context.player(), message.buttonID, message.x, message.y, message.z)).exceptionally(e -> {
 				context.connection().disconnect(Component.literal(e.getMessage()));
@@ -52,20 +52,20 @@ public record PalahelporeButtonMessage(int buttonID, int x, int y, int z) implem
 			return;
 		if (buttonID == 0) {
 
-			BackpalahelpProcedure.execute(world, x, y, z, entity);
+			ConnectnewOreLiquidsPalahelpProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 1) {
 
-			BlockbackProcedure.execute(world, x, y, z, entity);
+			ConnectNewPalahelpProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 2) {
 
-			CloseguiProcedure.execute(entity);
+			ConnectPalahelpJobsProcedure.execute(world, x, y, z, entity);
 		}
 	}
 
 	@SubscribeEvent
 	public static void registerMessage(FMLCommonSetupEvent event) {
-		PalamodMod.addNetworkMessage(PalahelporeButtonMessage.TYPE, PalahelporeButtonMessage.STREAM_CODEC, PalahelporeButtonMessage::handleData);
+		PalamodMod.addNetworkMessage(PalahelpnewCommandButtonMessage.TYPE, PalahelpnewCommandButtonMessage.STREAM_CODEC, PalahelpnewCommandButtonMessage::handleData);
 	}
 }

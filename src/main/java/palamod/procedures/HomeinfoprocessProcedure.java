@@ -2,8 +2,6 @@ package palamod.procedures;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.level.LevelAccessor;
@@ -29,7 +27,7 @@ public class HomeinfoprocessProcedure {
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
 		double cycle_loop = 0;
 		File home = new File("");
-		home = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/home/" + entity.getStringUUID()), File.separator + (StringArgumentType.getString(arguments, "home_name") + ".json"));
+		home = ReadHomeFolderProcedure.execute(entity, StringArgumentType.getString(arguments, "home_name"));
 		if (home.exists()) {
 			{
 				com.google.gson.JsonObject _fm_main_read = new Object() {

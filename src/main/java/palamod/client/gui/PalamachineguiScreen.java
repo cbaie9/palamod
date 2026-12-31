@@ -67,8 +67,26 @@ public class PalamachineguiScreen extends AbstractContainerScreen<Palamachinegui
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palamachinegui.label_palamachine"), 3, 3, -3407872, false);
-		guiGraphics.text(this.font, Grindertrans0Procedure.execute(), 4, 84, -4671036, false);
+		{
+			String labelText = Component.translatable("gui.palamod.palamachinegui.label_palamachine").getString();
+			if (labelText != null) {
+				int lineY = 3;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -3407872, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Grindertrans0Procedure.execute();
+			if (labelText != null) {
+				int lineY = 84;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -4671036, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

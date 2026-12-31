@@ -11,8 +11,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.players.NameAndId;
 
 @EventBusSubscriber
 public class CraftCommand {
@@ -30,16 +30,14 @@ public class CraftCommand {
                     try {
                         player = source.getPlayerOrException();
                     } catch (Exception e) {
-                        return 0; // Empêche la console d'utiliser la commande
+                        return 0;
                     }
-					 NameAndId nameAndId = new NameAndId(player.getUUID(), player.getName().getString());
+
                     boolean gameruleAccess = player.level()
                             .getGameRules()
                             .get(PalamodModGameRules.COMMAND_CRAFT_NO_PERM_ACCESS.get());
 
-                    boolean isOp = source.getServer()
-   					 						.getPlayerList()
-    										.isOp(nameAndId);
+                    boolean isOp = source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
 
                     if (gameruleAccess || isOp) {
 
@@ -54,12 +52,12 @@ public class CraftCommand {
                         return 1;
                     }
 
-                    // ❌ Refus d'accès
                     MsgtellrawautosendProcedure.execute(
                             player.level(),
                             player.getX(),
                             player.getY(),
                             player.getZ(),
+                            player,
                             Component.translatable("palamod.procedure.noperm").getString()
                     );
 

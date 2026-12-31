@@ -23,6 +23,9 @@ import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
+import java.util.stream.Collectors;
+import java.util.Arrays;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> implements PalamodModScreens.ScreenAccessor {
@@ -80,22 +83,37 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		if (mouseX > leftPos + 139 && mouseX < leftPos + 155 && mouseY > topPos + 99 && mouseY < topPos + 115) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.crushergui.tooltip_show_percentage_of_getting_a_ing"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.crushergui.tooltip_show_percentage_of_getting_a_ing").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (IscrushercrusherpromodefalseProcedure.execute(world, x, y, z))
 			if (mouseX > leftPos + 179 && mouseX < leftPos + 331 && mouseY > topPos + 121 && mouseY < topPos + 192) {
-				guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.crushergui.tooltip_percentage_of_getting_an_ingot"), mouseX, mouseY);
+				String hoverText = Component.translatable("gui.palamod.crushergui.tooltip_percentage_of_getting_an_ingot").getString();
+				if (hoverText != null) {
+					guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				}
 			}
 		if (mouseX > leftPos + 112 && mouseX < leftPos + 136 && mouseY > topPos + 99 && mouseY < topPos + 115) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.crushergui.tooltip_enabledisable_pro_mode"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.crushergui.tooltip_enabledisable_pro_mode").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (IscrushercrusherpromodefalseProcedure.execute(world, x, y, z))
 			if (mouseX > leftPos + 159 && mouseX < leftPos + 177 && mouseY > topPos + 98 && mouseY < topPos + 116) {
-				guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.crushergui.tooltip_output_slot"), mouseX, mouseY);
+				String hoverText = Component.translatable("gui.palamod.crushergui.tooltip_output_slot").getString();
+				if (hoverText != null) {
+					guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				}
 			}
 		if (IscrushercrusherpromodefalseProcedure.execute(world, x, y, z))
 			if (mouseX > leftPos + 14 && mouseX < leftPos + 34 && mouseY > topPos + 87 && mouseY < topPos + 105) {
-				guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.crushergui.tooltip_show_crusher_crafts"), mouseX, mouseY);
+				String hoverText = Component.translatable("gui.palamod.crushergui.tooltip_show_crusher_crafts").getString();
+				if (hoverText != null) {
+					guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				}
 			}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
@@ -149,19 +167,96 @@ public class CrusherguiScreen extends AbstractContainerScreen<CrusherguiMenu> im
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.crushergui.label_paladium_crusher"), 121, 3, -3407821, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.crushergui.label_inventaire"), 14, 109, -1315861, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.crushergui.label_fuel"), 27, 58, -3394816, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.crushergui.label_fruits"), 26, 24, -3407668, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.crushergui.label_v2004"), 299, 192, -1, false);
-		if (Crushertextad4Procedure.execute(world, x, y, z))
-			guiGraphics.text(this.font, CrushercustominfoameProcedure.execute(world, x, y, z), 101, 38, -1, false);
-		if (Crushertextad3Procedure.execute(world, x, y, z))
-			guiGraphics.text(this.font, CrushercustominfotitaneProcedure.execute(world, x, y, z), 100, 72, -1, false);
-		if (Crushertextad2Procedure.execute(world, x, y, z))
-			guiGraphics.text(this.font, CrushercustominfopaladiumProcedure.execute(world, x, y, z), 220, 38, -1, false);
-		if (CrushertextadProcedure.execute(world, x, y, z))
-			guiGraphics.text(this.font, CrushercustominfoendiumProcedure.execute(world, x, y, z), 221, 72, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.crushergui.label_paladium_crusher").getString();
+			if (labelText != null) {
+				int lineY = 3;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 121, lineY, -3407821, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crushergui.label_inventaire").getString();
+			if (labelText != null) {
+				int lineY = 109;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 14, lineY, -1315861, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crushergui.label_fuel").getString();
+			if (labelText != null) {
+				int lineY = 58;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 27, lineY, -3394816, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crushergui.label_fruits").getString();
+			if (labelText != null) {
+				int lineY = 24;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -3407668, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crushergui.label_v2004").getString();
+			if (labelText != null) {
+				int lineY = 192;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 299, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		if (Crushertextad4Procedure.execute(world, x, y, z)) {
+			String labelText = CrushercustominfoameProcedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 38;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 101, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		if (Crushertextad3Procedure.execute(world, x, y, z)) {
+			String labelText = CrushercustominfotitaneProcedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 72;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 100, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		if (Crushertextad2Procedure.execute(world, x, y, z)) {
+			String labelText = CrushercustominfopaladiumProcedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 38;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 220, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		if (CrushertextadProcedure.execute(world, x, y, z)) {
+			String labelText = CrushercustominfoendiumProcedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 72;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 221, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

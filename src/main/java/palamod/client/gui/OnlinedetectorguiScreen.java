@@ -85,9 +85,36 @@ public class OnlinedetectorguiScreen extends AbstractContainerScreen<Onlinedetec
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.onlinedetectorgui.label_insert_player_to_detect"), 6, 4, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.onlinedetectorgui.label_status"), 63, 37, -12829636, false);
-		guiGraphics.text(this.font, OnlinedetectorgetplayerProcedure.execute(world, x, y, z), 63, 47, -12828690, false);
+		{
+			String labelText = Component.translatable("gui.palamod.onlinedetectorgui.label_insert_player_to_detect").getString();
+			if (labelText != null) {
+				int lineY = 4;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.onlinedetectorgui.label_status").getString();
+			if (labelText != null) {
+				int lineY = 37;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 63, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = OnlinedetectorgetplayerProcedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 47;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 63, lineY, -12828690, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

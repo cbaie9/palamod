@@ -78,14 +78,86 @@ public class XpbushpalahelpguiScreen extends AbstractContainerScreen<Xpbushpalah
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.xpbushpalahelpgui.label_xp_bush"), 4, 7, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.xpbushpalahelpgui.label_xp_bush_est_une_plant_qui_fait_p"), 2, 25, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.xpbushpalahelpgui.label_des_xp_berries_qui_vous_donne_de"), 2, 35, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.xpbushpalahelpgui.label_quand_vous_faites_clique_droit_d"), 2, 46, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.xpbushpalahelpgui.label_vous_pouvez_les_compresser_en"), 2, 56, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.xpbushpalahelpgui.label_compressed_xp_berries"), 2, 67, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.xpbushpalahelpgui.label_xp_berry"), 38, 92, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.xpbushpalahelpgui.label_xp_bush1"), 43, 134, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.xpbushpalahelpgui.label_xp_bush").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.xpbushpalahelpgui.label_xp_bush_est_une_plant_qui_fait_p").getString();
+			if (labelText != null) {
+				int lineY = 25;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 2, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.xpbushpalahelpgui.label_des_xp_berries_qui_vous_donne_de").getString();
+			if (labelText != null) {
+				int lineY = 35;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 2, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.xpbushpalahelpgui.label_quand_vous_faites_clique_droit_d").getString();
+			if (labelText != null) {
+				int lineY = 46;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 2, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.xpbushpalahelpgui.label_vous_pouvez_les_compresser_en").getString();
+			if (labelText != null) {
+				int lineY = 56;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 2, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.xpbushpalahelpgui.label_compressed_xp_berries").getString();
+			if (labelText != null) {
+				int lineY = 67;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 2, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.xpbushpalahelpgui.label_xp_berry").getString();
+			if (labelText != null) {
+				int lineY = 92;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 38, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.xpbushpalahelpgui.label_xp_bush1").getString();
+			if (labelText != null) {
+				int lineY = 134;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 43, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

@@ -63,9 +63,36 @@ public class AlchemycreatorguiScreen extends AbstractContainerScreen<Alchemycrea
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.alchemycreatorgui.label_inventory"), 5, 66, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.alchemycreatorgui.label_dont_work"), 3, 5, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.alchemycreatorgui.label_work_in_progress"), 1, 19, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.alchemycreatorgui.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 66;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.alchemycreatorgui.label_dont_work").getString();
+			if (labelText != null) {
+				int lineY = 5;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.alchemycreatorgui.label_work_in_progress").getString();
+			if (labelText != null) {
+				int lineY = 19;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 1, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

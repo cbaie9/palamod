@@ -73,9 +73,36 @@ public class Palahelpgui1Screen extends AbstractContainerScreen<Palahelpgui1Menu
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelpgui_1.label_palahelp"), 6, 5, -52429, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelpgui_1.label_12"), 6, 147, -16750951, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelpgui_1.label_soon"), 87, 82, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.palahelpgui_1.label_palahelp").getString();
+			if (labelText != null) {
+				int lineY = 5;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -52429, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palahelpgui_1.label_12").getString();
+			if (labelText != null) {
+				int lineY = 147;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -16750951, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palahelpgui_1.label_soon").getString();
+			if (labelText != null) {
+				int lineY = 82;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 87, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

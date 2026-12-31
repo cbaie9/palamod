@@ -4,8 +4,6 @@ import palamod.init.PalamodModItems;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +25,7 @@ public class PalakitprocessProcedure {
 		File money = new File("");
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
 		boolean write = false;
-		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+		money = ReadMoneyFileProcedure.execute(entity);
 		if (money.isFile()) {
 			{
 				com.google.gson.JsonObject _fm_main_read = new Object() {

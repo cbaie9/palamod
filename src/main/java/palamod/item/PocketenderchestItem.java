@@ -8,32 +8,23 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.neoforged.fml.loading.FMLEnvironment;
-
-
+import net.minecraft.world.InteractionHand;
 
 public class PocketenderchestItem extends Item {
+	public PocketenderchestItem(Item.Properties properties) {
+		super(properties.stacksTo(1).rarity(Rarity.EPIC));
+	}
 
-    public PocketenderchestItem(Item.Properties properties) {
-        super(properties.stacksTo(1).rarity(Rarity.EPIC));
-    }
+	@Override
+	public boolean isCorrectToolForDrops(ItemStack itemstack, BlockState state) {
+		return true;
+	}
 
-    @Override
-    public boolean isCorrectToolForDrops(ItemStack itemstack, BlockState state) {
-        return true;
-    }
-
-    @Override
-    public InteractionResult use(Level world, Player player, InteractionHand hand) {
-
-        if (!FMLEnvironment.getDist().isDedicatedServer()) {
-            return InteractionResult.SUCCESS;
-        }
-
-        PocketenderchestopenProcedure.execute(player);
-
-        return InteractionResult.CONSUME;
-    }
+	@Override
+	public InteractionResult use(Level world, Player entity, InteractionHand hand) {
+		InteractionResult ar = super.use(world, entity, hand);
+		PocketenderchestopenProcedure.execute(entity);
+		return ar;
+	}
 }

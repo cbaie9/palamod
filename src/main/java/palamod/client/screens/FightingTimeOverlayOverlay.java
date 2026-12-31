@@ -40,9 +40,16 @@ public class FightingTimeOverlayOverlay {
 
 			event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, 6, 4, Mth.clamp((int) FightimeOverlayGetindexProcedure.execute(entity) * 22, 0, 440), 0, 22, 22, 462, 22);
 
-			event.getGuiGraphics().text(Minecraft.getInstance().font,
-
-					FightingTimeOverlayGetLabelProcedure.execute(entity), 9, 29, -1, false);
+			{
+				String labelText = FightingTimeOverlayGetLabelProcedure.execute(entity);
+				if (labelText != null) {
+					int lineY = 29;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, 9, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
 		}
 	}
 }

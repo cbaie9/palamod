@@ -23,6 +23,9 @@ import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
+import java.util.stream.Collectors;
+import java.util.Arrays;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 public class TrixiumdepositScreen extends AbstractContainerScreen<TrixiumdepositMenu> implements PalamodModScreens.ScreenAccessor {
@@ -55,7 +58,10 @@ public class TrixiumdepositScreen extends AbstractContainerScreen<Trixiumdeposit
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		if (mouseX > leftPos + 78 && mouseX < leftPos + 96 && mouseY > topPos + 41 && mouseY < topPos + 59) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.trixiumdeposit.tooltip_put_trixium_here"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.trixiumdeposit.tooltip_put_trixium_here").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
@@ -81,8 +87,26 @@ public class TrixiumdepositScreen extends AbstractContainerScreen<Trixiumdeposit
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.trixiumdeposit.label_trixium_deposit_menu"), 35, 7, -1, false);
-		guiGraphics.text(this.font, Grindertrans0Procedure.execute(), 5, 71, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.trixiumdeposit.label_trixium_deposit_menu").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 35, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Grindertrans0Procedure.execute();
+			if (labelText != null) {
+				int lineY = 71;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

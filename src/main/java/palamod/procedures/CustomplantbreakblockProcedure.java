@@ -4,9 +4,7 @@ import palamod.init.PalamodModGameRules;
 
 import palamod.PalamodMod;
 
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
-import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.ICancellableEvent;
@@ -45,12 +43,7 @@ public class CustomplantbreakblockProcedure {
 		double lvl = 0;
 		double lvlmin = 0;
 		if (!(world instanceof ServerLevel _serverLevelGR0 && _serverLevelGR0.getGameRules().get(PalamodModGameRules.DISABLEJOBSGAMERULE.get()))) {
-			jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
-				public String getWorldName(LevelAccessor _world) {
-					net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
-					return _server != null ? _server.getWorldData().getLevelName() : "";
-				}
-			}.getWorldName(world)) + "\\jobs\\" + entity.getStringUUID()), File.separator + "jobs.json");
+			jobs = GetjobsfileProcedure.execute(entity);
 			if (jobs.exists()) {
 				{
 					com.google.gson.JsonObject _fm_main_read = new Object() {
@@ -92,8 +85,8 @@ public class CustomplantbreakblockProcedure {
 				} else {
 					lvlmin = -20;
 				}
-				if (world instanceof ServerLevel _serverLevelGR16 && _serverLevelGR16.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()) && lvlmin > lvl) {
-					PalamodMod.LOGGER.debug(("Debug : lvmin - lvl : " + lvlmin + " - " + lvl + " | locked use : " + (world instanceof ServerLevel _serverLevelGR17 && _serverLevelGR17.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))));
+				if (world instanceof ServerLevel _serverLevelGR12 && _serverLevelGR12.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()) && lvlmin > lvl) {
+					PalamodMod.LOGGER.debug(("Debug : lvmin - lvl : " + lvlmin + " - " + lvl + " | locked use : " + (world instanceof ServerLevel _serverLevelGR13 && _serverLevelGR13.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))));
 					if (event instanceof ICancellableEvent _cancellable) {
 						_cancellable.setCanceled(true);
 					}

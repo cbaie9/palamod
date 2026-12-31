@@ -25,11 +25,11 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.Collections;
 
-public class PalamachinepalahelpguiMenu extends AbstractContainerMenu implements PalamodModMenus.MenuAccessor {
+public class PalahelpneworeliquidMenu extends AbstractContainerMenu implements PalamodModMenus.MenuAccessor {
 	public final Map<String, Object> menuState = new HashMap<>() {
 		@Override
 		public Object put(String key, Object value) {
-			if (!this.containsKey(key) && this.size() >= 9)
+			if (!this.containsKey(key) && this.size() >= 37)
 				return null;
 			return super.put(key, value);
 		}
@@ -45,8 +45,8 @@ public class PalamachinepalahelpguiMenu extends AbstractContainerMenu implements
 	private Entity boundEntity = null;
 	private BlockEntity boundBlockEntity = null;
 
-	public PalamachinepalahelpguiMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-		super(PalamodModMenus.PALAMACHINEPALAHELPGUI.get(), id);
+	public PalahelpneworeliquidMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
+		super(PalamodModMenus.PALAHELPNEWORELIQUID.get(), id);
 		this.entity = inv.player;
 		this.world = inv.player.level();
 		this.internal = new ItemStacksResourceHandler(0);

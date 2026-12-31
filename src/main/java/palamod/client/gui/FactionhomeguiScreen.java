@@ -65,9 +65,36 @@ public class FactionhomeguiScreen extends AbstractContainerScreen<Factionhomegui
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.factionhomegui.label_faction_home"), 116, 3, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.factionhomegui.label_empty"), 19, 71, -12829636, false);
-		guiGraphics.text(this.font, Factionhomeguisubprocess1Procedure.execute(world, entity), 4, 25, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.factionhomegui.label_faction_home").getString();
+			if (labelText != null) {
+				int lineY = 3;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 116, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.factionhomegui.label_empty").getString();
+			if (labelText != null) {
+				int lineY = 71;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 19, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Factionhomeguisubprocess1Procedure.execute(world, entity);
+			if (labelText != null) {
+				int lineY = 25;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

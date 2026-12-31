@@ -99,7 +99,7 @@ public class SticknewhelpMenu extends AbstractContainerMenu implements PalamodMo
 				}
 			}
 		}
-		this.customSlots.put(0, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 0, 12, 138) {
+		this.customSlots.put(0, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 0, 49, 159) {
 			private final int slot = 0;
 			private int x = SticknewhelpMenu.this.x;
 			private int y = SticknewhelpMenu.this.y;
@@ -114,7 +114,7 @@ public class SticknewhelpMenu extends AbstractContainerMenu implements PalamodMo
 				return false;
 			}
 		}));
-		this.customSlots.put(1, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 1, 81, 124) {
+		this.customSlots.put(1, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 1, 81, 137) {
 			private final int slot = 1;
 			private int x = SticknewhelpMenu.this.x;
 			private int y = SticknewhelpMenu.this.y;
@@ -129,7 +129,7 @@ public class SticknewhelpMenu extends AbstractContainerMenu implements PalamodMo
 				return false;
 			}
 		}));
-		this.customSlots.put(2, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 2, 148, 138) {
+		this.customSlots.put(2, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 2, 113, 159) {
 			private final int slot = 2;
 			private int x = SticknewhelpMenu.this.x;
 			private int y = SticknewhelpMenu.this.y;
@@ -144,7 +144,7 @@ public class SticknewhelpMenu extends AbstractContainerMenu implements PalamodMo
 				return false;
 			}
 		}));
-		this.customSlots.put(3, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 3, 44, 158) {
+		this.customSlots.put(3, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 3, 56, 191) {
 			private final int slot = 3;
 			private int x = SticknewhelpMenu.this.x;
 			private int y = SticknewhelpMenu.this.y;
@@ -159,7 +159,7 @@ public class SticknewhelpMenu extends AbstractContainerMenu implements PalamodMo
 				return false;
 			}
 		}));
-		this.customSlots.put(4, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 4, 117, 159) {
+		this.customSlots.put(4, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 4, 107, 191) {
 			private final int slot = 4;
 			private int x = SticknewhelpMenu.this.x;
 			private int y = SticknewhelpMenu.this.y;
@@ -174,7 +174,7 @@ public class SticknewhelpMenu extends AbstractContainerMenu implements PalamodMo
 				return false;
 			}
 		}));
-		this.customSlots.put(5, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 5, 81, 188) {
+		this.customSlots.put(5, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 5, 81, 166) {
 			private final int slot = 5;
 			private int x = SticknewhelpMenu.this.x;
 			private int y = SticknewhelpMenu.this.y;

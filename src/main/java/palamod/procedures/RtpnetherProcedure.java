@@ -1,22 +1,20 @@
 package palamod.procedures;
 
+import palamod.init.PalamodModGameRules;
+
 import palamod.PalamodMod;
 
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
-import net.neoforged.fml.loading.FMLPaths;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
-import net.minecraft.server.permissions.LevelBasedPermissionSet;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceKey;
@@ -27,7 +25,6 @@ import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.CommandSource;
 
 import java.util.Set;
 
@@ -50,12 +47,7 @@ public class RtpnetherProcedure {
 		File jobs = new File("");
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
 		if (BoolArgumentType.getBool(arguments, "true")) {
-			jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
-				public String getWorldName(LevelAccessor _world) {
-					net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
-					return _server != null ? _server.getWorldData().getLevelName() : "";
-				}
-			}.getWorldName(world)) + "\\jobs\\" + entity.getStringUUID()), File.separator + "jobs.json");
+			jobs = GetjobsfileProcedure.execute(entity);
 			{
 				com.google.gson.JsonObject _fm_main_read = new Object() {
 					public com.google.gson.JsonObject read(File _file) {
@@ -83,7 +75,7 @@ public class RtpnetherProcedure {
 							}
 						}
 					}.get(main, "lvl_miner");
-					if (lvl >= 12) {
+					if (lvl >= 12 || !(world instanceof ServerLevel _serverLevelGR2 && _serverLevelGR2.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get())) || hasEntityPermissionLevel(entity, 1)) {
 						xrandom = Math.abs(Mth.nextInt(RandomSource.create(), 1, 1000000));
 						zrandom = Math.abs(Mth.nextInt(RandomSource.create(), 1, 1000000));
 						if (!((entity.level().dimension()) == Level.NETHER)) {
@@ -265,10 +257,7 @@ public class RtpnetherProcedure {
 								_serverPlayer.connection.teleport(_tx, _ty, _tz, _ent.getYRot(), _ent.getXRot());
 						}
 					} else {
-						if (world instanceof ServerLevel _level)
-							_level.getServer().getCommands().performPrefixedCommand(
-									new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-									("tellraw @s [\"\",{\"text\":\"[ Palamod ]\",\"color\":\"dark_red\"},{\"text\":\" : " + "" + Component.translatable("palamod.procedure.jobs_miner_err_nel").getString() + "\",\"color\":\"gold\"}]"));
+						MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.jobs_miner_err_nel").getString());
 					}
 				}
 			}
@@ -276,5 +265,18 @@ public class RtpnetherProcedure {
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal("This command is in beta due minecraft generation being extremely slow  | type /nether true to do it anyway"), false);
 		}
+	}
+
+	private static boolean hasEntityPermissionLevel(Entity entity, int permissionLevel) {
+		if (entity instanceof Player _player) {
+			return switch (permissionLevel) {
+				case 0 -> true;
+				case 1 -> _player.permissions().hasPermission(Permissions.COMMANDS_MODERATOR);
+				case 2 -> _player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+				case 3 -> _player.permissions().hasPermission(Permissions.COMMANDS_ADMIN);
+				default -> _player.permissions().hasPermission(Permissions.COMMANDS_OWNER);
+			};
+		}
+		return false;
 	}
 }

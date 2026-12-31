@@ -78,8 +78,26 @@ public class FlowertotemguiScreen extends AbstractContainerScreen<Flowertotemgui
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.flowertotemgui.label_flower_totem"), 3, 3, -65536, false);
-		guiGraphics.text(this.font, GetstringtotemnumProcedure.execute(world, x, y, z), 69, 70, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.flowertotemgui.label_flower_totem").getString();
+			if (labelText != null) {
+				int lineY = 3;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -65536, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetstringtotemnumProcedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 70;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 69, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

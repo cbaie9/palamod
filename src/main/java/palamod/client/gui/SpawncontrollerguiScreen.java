@@ -72,7 +72,16 @@ public class SpawncontrollerguiScreen extends AbstractContainerScreen<Spawncontr
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, SpawnercontrollerguitexttierProcedure.execute(world, x, y, z), 7, 7, -12829636, false);
+		{
+			String labelText = SpawnercontrollerguitexttierProcedure.execute(world, x, y, z);
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 7, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

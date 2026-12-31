@@ -72,11 +72,56 @@ public class JobsserverScreen extends AbstractContainerScreen<JobsserverMenu> im
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsserver.label_jobs"), 161, 5, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsserver.label_miner"), 46, 24, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsserver.label_farmer"), 124, 24, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsserver.label_le_hunter"), 205, 24, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsserver.label_alchimist"), 268, 24, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.jobsserver.label_jobs").getString();
+			if (labelText != null) {
+				int lineY = 5;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 161, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsserver.label_miner").getString();
+			if (labelText != null) {
+				int lineY = 24;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 46, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsserver.label_farmer").getString();
+			if (labelText != null) {
+				int lineY = 24;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 124, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsserver.label_le_hunter").getString();
+			if (labelText != null) {
+				int lineY = 24;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 205, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsserver.label_alchimist").getString();
+			if (labelText != null) {
+				int lineY = 24;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 268, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

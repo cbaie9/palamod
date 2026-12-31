@@ -82,10 +82,46 @@ public class PalahelpnotsupportedScreen extends AbstractContainerScreen<Palahelp
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelpnotsupported.label_an_error_has_been_encountred"), 10, 62, -6750055, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelpnotsupported.label_palahelp_error"), 46, 6, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelpnotsupported.label_your_language_is_not_supported"), 5, 75, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelpnotsupported.label_change_language"), 47, 128, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.palahelpnotsupported.label_an_error_has_been_encountred").getString();
+			if (labelText != null) {
+				int lineY = 62;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 10, lineY, -6750055, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palahelpnotsupported.label_palahelp_error").getString();
+			if (labelText != null) {
+				int lineY = 6;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 46, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palahelpnotsupported.label_your_language_is_not_supported").getString();
+			if (labelText != null) {
+				int lineY = 75;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palahelpnotsupported.label_change_language").getString();
+			if (labelText != null) {
+				int lineY = 128;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 47, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

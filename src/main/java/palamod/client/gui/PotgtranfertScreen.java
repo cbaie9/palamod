@@ -70,9 +70,36 @@ public class PotgtranfertScreen extends AbstractContainerScreen<PotgtranfertMenu
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.potgtranfert.label_potg_transfert_gui"), 4, 3, -12829636, false);
-		guiGraphics.text(this.font, PotgtranfertValueProcedure.execute(entity), 5, 69, -12829636, false);
-		guiGraphics.text(this.font, PotgtransfertvalueentityProcedure.execute(entity), 4, 56, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.potgtranfert.label_potg_transfert_gui").getString();
+			if (labelText != null) {
+				int lineY = 3;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = PotgtranfertValueProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 69;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = PotgtransfertvalueentityProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 56;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

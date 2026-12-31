@@ -64,12 +64,66 @@ public class StockhdvScreen extends AbstractContainerScreen<StockhdvMenu> implem
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.stockhdv.label_0_1_2_3_4_5_6_7_8"), 4, 4, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.stockhdv.label_23_24_25_26_27_28_29_30_31"), 4, 32, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.stockhdv.label_46_47_48_49_50_51_52_53_54"), 8, 59, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.stockhdv.label_inventory"), 246, 142, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.stockhdv.label_stocks_hdv_items_0_10_0"), 248, 131, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.stockhdv.label_69_70_71_72_73_74_75_76_77_7"), 7, 87, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.stockhdv.label_0_1_2_3_4_5_6_7_8").getString();
+			if (labelText != null) {
+				int lineY = 4;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.stockhdv.label_23_24_25_26_27_28_29_30_31").getString();
+			if (labelText != null) {
+				int lineY = 32;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.stockhdv.label_46_47_48_49_50_51_52_53_54").getString();
+			if (labelText != null) {
+				int lineY = 59;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 8, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.stockhdv.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 142;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 246, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.stockhdv.label_stocks_hdv_items_0_10_0").getString();
+			if (labelText != null) {
+				int lineY = 131;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 248, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.stockhdv.label_69_70_71_72_73_74_75_76_77_7").getString();
+			if (labelText != null) {
+				int lineY = 87;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 7, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

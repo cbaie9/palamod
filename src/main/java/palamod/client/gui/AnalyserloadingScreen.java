@@ -61,10 +61,46 @@ public class AnalyserloadingScreen extends AbstractContainerScreen<Analyserloadi
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserloading.label_the_analyser_is_loader"), 13, 6, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserloading.label_lanalyseur_charge"), 13, 17, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserloading.label_please_wait"), 43, 53, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.analyserloading.label_veuiller_attendre"), 26, 64, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.analyserloading.label_the_analyser_is_loader").getString();
+			if (labelText != null) {
+				int lineY = 6;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 13, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserloading.label_lanalyseur_charge").getString();
+			if (labelText != null) {
+				int lineY = 17;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 13, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserloading.label_please_wait").getString();
+			if (labelText != null) {
+				int lineY = 53;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 43, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.analyserloading.label_veuiller_attendre").getString();
+			if (labelText != null) {
+				int lineY = 64;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 26, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

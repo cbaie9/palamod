@@ -31,30 +31,136 @@ public class DynamicorelayerOverlay {
 			z = entity.getZ();
 		}
 		if (MinageprocessdynamicchecknbtProcedure.execute(entity)) {
-			if (DynamiccheckendiumfullverProcedure.execute(world, x, y, z, entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_empty"), w / 2 + -211, h / 2 + -76, -1, false);
-			if (DynamiccechkpaladiumProcedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_paladium_64_15"), w / 2 + -210, h / 2 + -9, -3407872, false);
-			if (DynamiccheckendiumfullverProcedure.execute(world, x, y, z, entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_endium_64_128_customs_p"), w / 2 + -211, h / 2 + -66, -16777114, false);
-			event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_green_paladium_64_128"), w / 2 + -210, h / 2 + -55, -13395712, false);
-			if (DynamicchecktitaneProcedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_titane_64_32"), w / 2 + -210, h / 2 + -20, -10066330, false);
-			if (DynamiccheckamethystProcedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_amethyst_64_80"), w / 2 + -211, h / 2 + -32, -6750055, false);
-			event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_findium_64_150"), w / 2 + -211, h / 2 + -44, -13312, false);
-			if (Dynamicchecksector5Procedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_empty1"), w / 2 + -211, h / 2 + 2, -1, false);
-			if (Dynamicchecksector4Procedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_empty2"), w / 2 + -210, h / 2 + -9, -1, false);
-			if (Dynamicchecksector3Procedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_empty3"), w / 2 + -210, h / 2 + -20, -1, false);
-			if (DynamiccheckendiumfullverenverProcedure.execute(world, x, y, z, entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_empty4"), w / 2 + -212, h / 2 + -68, -1, false);
-			if (Dynamicchecksector1Procedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_empty5"), w / 2 + -210, h / 2 + -45, -1, false);
-			if (Dynamicchecksector2Procedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.dynamicorelayer.label_empty6"), w / 2 + -210, h / 2 + -31, -1, false);
+			if (DynamiccheckendiumfullverProcedure.execute(world, x, y, z, entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_empty").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -76;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -211, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (DynamiccechkpaladiumProcedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_paladium_64_15").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -9;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -210, lineY, -3407872, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (DynamiccheckendiumfullverProcedure.execute(world, x, y, z, entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_endium_64_128_customs_p").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -66;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -211, lineY, -16777114, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			{
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_green_paladium_64_128").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -55;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -210, lineY, -13395712, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (DynamicchecktitaneProcedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_titane_64_32").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -20;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -210, lineY, -10066330, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (DynamiccheckamethystProcedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_amethyst_64_80").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -32;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -211, lineY, -6750055, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			{
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_findium_64_150").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -44;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -211, lineY, -13312, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (Dynamicchecksector5Procedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_empty1").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + 2;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -211, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (Dynamicchecksector4Procedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_empty2").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -9;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -210, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (Dynamicchecksector3Procedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_empty3").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -20;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -210, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (DynamiccheckendiumfullverenverProcedure.execute(world, x, y, z, entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_empty4").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -68;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -212, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (Dynamicchecksector1Procedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_empty5").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -45;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -210, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
+			if (Dynamicchecksector2Procedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.dynamicorelayer.label_empty6").getString();
+				if (labelText != null) {
+					int lineY = h / 2 + -31;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, w / 2 + -210, lineY, -1, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
 		}
 	}
 }

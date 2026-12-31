@@ -61,10 +61,46 @@ public class Palaerror0006Screen extends AbstractContainerScreen<Palaerror0006Me
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palaerror_0006.label_paladium_error_0006"), 39, 5, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palaerror_0006.label_this_part_is_work_in_progress"), 10, 25, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palaerror_0006.label_come_soon_to_have_more"), 27, 52, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palaerror_0006.label_fonction_cb9"), 51, 63, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.palaerror_0006.label_paladium_error_0006").getString();
+			if (labelText != null) {
+				int lineY = 5;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 39, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palaerror_0006.label_this_part_is_work_in_progress").getString();
+			if (labelText != null) {
+				int lineY = 25;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 10, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palaerror_0006.label_come_soon_to_have_more").getString();
+			if (labelText != null) {
+				int lineY = 52;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 27, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.palaerror_0006.label_fonction_cb9").getString();
+			if (labelText != null) {
+				int lineY = 63;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 51, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

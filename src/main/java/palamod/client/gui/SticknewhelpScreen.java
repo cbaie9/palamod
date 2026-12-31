@@ -71,7 +71,7 @@ public class SticknewhelpScreen extends AbstractContainerScreen<SticknewhelpMenu
 		if (mouseX > leftPos + 379 && mouseX < leftPos + 395 && mouseY > topPos + 4 && mouseY < topPos + 20) {
 			String hoverText = ClosetheguitransProcedure.execute();
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
@@ -101,11 +101,56 @@ public class SticknewhelpScreen extends AbstractContainerScreen<SticknewhelpMenu
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.sticknewhelp.label_palahelp_stick"), 158, 8, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.sticknewhelp.label_effect_of_the_stick"), 4, 26, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.sticknewhelp.label_palamachine"), 61, 106, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.sticknewhelp.label_craft"), 3, 83, -12829636, false);
-		guiGraphics.text(this.font, Getlabelnewstick1Procedure.execute(world, entity), 5, 39, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.sticknewhelp.label_palahelp_stick").getString();
+			if (labelText != null) {
+				int lineY = 8;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 158, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.sticknewhelp.label_effect_of_the_stick").getString();
+			if (labelText != null) {
+				int lineY = 26;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.sticknewhelp.label_palamachine").getString();
+			if (labelText != null) {
+				int lineY = 106;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 61, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.sticknewhelp.label_craft").getString();
+			if (labelText != null) {
+				int lineY = 83;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Getlabelnewstick1Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 39;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 5, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

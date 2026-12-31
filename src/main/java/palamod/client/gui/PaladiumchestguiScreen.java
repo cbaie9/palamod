@@ -71,8 +71,26 @@ public class PaladiumchestguiScreen extends AbstractContainerScreen<Paladiumches
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.paladiumchestgui.label_inventory"), 70, 131, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.paladiumchestgui.label_rings"), 250, 150, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.paladiumchestgui.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 131;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 70, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.paladiumchestgui.label_rings").getString();
+			if (labelText != null) {
+				int lineY = 150;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 250, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

@@ -57,7 +57,7 @@ public class TrashguiScreen extends AbstractContainerScreen<TrashguiMenu> implem
 		if (mouseX > leftPos + 155 && mouseX < leftPos + 171 && mouseY > topPos + 3 && mouseY < topPos + 19) {
 			String hoverText = ClosetheguitransProcedure.execute();
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
@@ -83,8 +83,26 @@ public class TrashguiScreen extends AbstractContainerScreen<TrashguiMenu> implem
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.trashgui.label_voidstone_gui_trash_bin"), 17, 4, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.trashgui.label_inventory"), 6, 70, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.trashgui.label_voidstone_gui_trash_bin").getString();
+			if (labelText != null) {
+				int lineY = 4;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 17, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.trashgui.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 70;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

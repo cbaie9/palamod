@@ -91,8 +91,26 @@ public class GolemtreecScreen extends AbstractContainerScreen<GolemtreecMenu> im
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, GetgolempvleveltreeProcedure.execute(), 6, 7, -52429, false);
-		guiGraphics.text(this.font, GetgolemusablepointProcedure.execute(), 6, 18, -16777012, false);
+		{
+			String labelText = GetgolempvleveltreeProcedure.execute();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -52429, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetgolemusablepointProcedure.execute();
+			if (labelText != null) {
+				int lineY = 18;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -16777012, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

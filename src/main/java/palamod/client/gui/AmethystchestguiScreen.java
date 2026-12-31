@@ -65,8 +65,26 @@ public class AmethystchestguiScreen extends AbstractContainerScreen<Amethystches
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.amethystchestgui.label_inventory"), 70, 130, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.amethystchestgui.label_rings"), 255, 149, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.amethystchestgui.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 130;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 70, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.amethystchestgui.label_rings").getString();
+			if (labelText != null) {
+				int lineY = 149;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 255, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

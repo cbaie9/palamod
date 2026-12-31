@@ -10,6 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.Event;
 
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.GameType;
@@ -61,8 +62,10 @@ public class JobsminerbreakblockProcedure {
 		com.google.gson.JsonObject cache_main = new com.google.gson.JsonObject();
 		double money_add = 0;
 		double xp_bloc = 0;
+		double multi_exp = 0;
+		double xpstreak = 0;
 		if (!(world instanceof ServerLevel _serverLevelGR0 && _serverLevelGR0.getGameRules().get(PalamodModGameRules.DISABLEJOBSGAMERULE.get()))) {
-			jobs = ReadjobsserverProcedure.execute(entity);
+			jobs = GetjobsfileProcedure.execute(entity);
 			money = ReadMoneyFileProcedure.execute(entity);
 			cache = ReadcacheProcedure.execute(entity);
 			RecalcJobsXpBaseMultiplierProcedure.execute(world, entity);
@@ -96,7 +99,33 @@ public class JobsminerbreakblockProcedure {
 						}.get(main, "xpstreak_time_miner")) {
 							main.addProperty("xpstreak_miner", 0);
 						}
-						xp_bloc = GetxpminerbreakblockProcedure.execute(entity);
+						xp_bloc = GetxpminerbreakblockProcedure.execute(world, Blocks.AIR.defaultBlockState(), entity, false, new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "lvl_miner"));
+						multi_exp = new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "multi_exp");
+						xpstreak = new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "xpstreak_miner");
 						if (xp_bloc > 0) {
 							if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY)
 									.getEnchantmentLevel(world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, Identifier.parse("palamod:botteled")))) != 0
@@ -105,15 +134,8 @@ public class JobsminerbreakblockProcedure {
 									&& (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == PalamodModItems.XP_BOTTLE.get()) {
 								{
 									final String _tagName = "xp_jobs";
-									final double _tagValue = (xp_bloc * new Object() {
-										public double get(com.google.gson.JsonObject _json, String _name) {
-											try {
-												return _json.get(_name).getAsDouble();
-											} catch (Exception e) {
-												return 0;
-											}
-										}
-									}.get(main, "multi_exp") + (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("xp_jobs", 0));
+									final double _tagValue = (xp_bloc * multi_exp
+											+ (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("xp_jobs", 0));
 									CustomData.update(DataComponents.CUSTOM_DATA, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY), tag -> tag.putDouble(_tagName, _tagValue));
 								}
 								{
@@ -122,15 +144,7 @@ public class JobsminerbreakblockProcedure {
 									CustomData.update(DataComponents.CUSTOM_DATA, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY), tag -> tag.putDouble(_tagName, _tagValue));
 								}
 							} else {
-								main.addProperty("xp_miner", (xp_bloc * new Object() {
-									public double get(com.google.gson.JsonObject _json, String _name) {
-										try {
-											return _json.get(_name).getAsDouble();
-										} catch (Exception e) {
-											return 0;
-										}
-									}
-								}.get(main, "multi_exp") + new Object() {
+								main.addProperty("xp_miner", (xp_bloc * multi_exp + new Object() {
 									public double get(com.google.gson.JsonObject _json, String _name) {
 										try {
 											return _json.get(_name).getAsDouble();
@@ -140,46 +154,19 @@ public class JobsminerbreakblockProcedure {
 									}
 								}.get(main, "xp_miner")));
 							}
-							main.addProperty("xpstreak_miner", (xp_bloc * new Object() {
-								public double get(com.google.gson.JsonObject _json, String _name) {
-									try {
-										return _json.get(_name).getAsDouble();
-									} catch (Exception e) {
-										return 0;
-									}
-								}
-							}.get(main, "multi_exp") + new Object() {
-								public double get(com.google.gson.JsonObject _json, String _name) {
-									try {
-										return _json.get(_name).getAsDouble();
-									} catch (Exception e) {
-										return 0;
-									}
-								}
-							}.get(main, "xpstreak_miner")));
-							main.addProperty("xpstreak_time_miner", ((world instanceof Level _level28 ? _level28.getDefaultClockTime() : 0) + 80));
-							if (entity instanceof ServerPlayer _player)
-								_player.sendSystemMessage(Component.literal((Component.translatable("palamod.procedure.jobswin1").getString() + "" + (xp_bloc * new Object() {
-									public double get(com.google.gson.JsonObject _json, String _name) {
-										try {
-											return _json.get(_name).getAsDouble();
-										} catch (Exception e) {
-											return 0;
-										}
-									}
-								}.get(main, "multi_exp") + new Object() {
-									public double get(com.google.gson.JsonObject _json, String _name) {
-										try {
-											return _json.get(_name).getAsDouble();
-										} catch (Exception e) {
-											return 0;
-										}
-									}
-								}.get(main, "xpstreak_miner")) + Component.translatable("palamod.procedure.jobswin2").getString() + " "
-										+ Component.translatable(((BuiltInRegistries.BLOCK.getKey((world.getBlockState(BlockPos.containing(x, y, z))).getBlock()).toString()).replace("minecraft:",
-												(world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(Identifier.parse("palamod:palablocks"))) ? "block.palamod." : "block.minecraft."))).getString())),
-										true);
+							main.addProperty("xpstreak_miner", (xp_bloc * multi_exp + xpstreak));
+							main.addProperty("xpstreak_time_miner", ((world instanceof Level _level27 ? _level27.getDefaultClockTime() : 0) + 80));
 						}
+						PalamodMod.LOGGER.debug(((("[PalaMod] [Jobsminerbreakblock] Giving %1 Xp In miner to %3, source %2".replace("%2",
+								Component.translatable((((BuiltInRegistries.BLOCK.getKey((world.getBlockState(BlockPos.containing(x, y, z))).getBlock()).toString()).replace("minecraft:", "block.minecraft.")).replace("minecraft:", "block.palamod.")))
+										.getString()))
+								.replace("%3", entity.getDisplayName().getString())).replace("%1", "" + (xp_bloc * multi_exp + xpstreak))));
+						PalamodMod.LOGGER.debug(("[PalaMod] [Jobsminerbreakblock] extend: xpgain -> %1".replace("%1", "" + xp_bloc)));
+						if (entity instanceof ServerPlayer _player)
+							_player.sendSystemMessage(Component.literal((Component.translatable("palamod.procedure.jobswin1").getString() + "" + (xp_bloc * multi_exp + xpstreak) + Component.translatable("palamod.procedure.jobswin2").getString() + " "
+									+ Component.translatable(((BuiltInRegistries.BLOCK.getKey((world.getBlockState(BlockPos.containing(x, y, z))).getBlock()).toString()).replace("minecraft:",
+											(world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(Identifier.parse("palamod:palablocks"))) ? "block.palamod." : "block.minecraft."))).getString())),
+									true);
 					}
 				}
 				try (FileWriter _fmJsonWriter = new FileWriter(jobs, java.nio.charset.StandardCharsets.UTF_8)) {

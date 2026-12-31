@@ -30,6 +30,7 @@ public class AddclickcoinProcedure {
 				return _server != null ? _server.getWorldData().getLevelName() : "";
 			}
 		}.getWorldName(world)) + "\\clicker\\" + entity.getStringUUID()), File.separator + "clicker_info.json");
+		PalamodMod.LOGGER.info("CLICKER ");
 		{
 			com.google.gson.JsonObject _fm_main_read = new Object() {
 				public com.google.gson.JsonObject read(File _file) {

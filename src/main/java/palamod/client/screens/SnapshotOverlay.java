@@ -31,8 +31,16 @@ public class SnapshotOverlay {
 			z = entity.getZ();
 		}
 		if (true) {
-			if (DevchecksnapProcedure.execute(entity))
-				event.getGuiGraphics().text(Minecraft.getInstance().font, Component.translatable("gui.palamod.snapshot.label_paladium_creator_footage_devlopp"), 1, 10, -26368, false);
+			if (DevchecksnapProcedure.execute(entity)) {
+				String labelText = Component.translatable("gui.palamod.snapshot.label_paladium_creator_footage_devlopp").getString();
+				if (labelText != null) {
+					int lineY = 10;
+					for (String line : labelText.split("\\\\n|\\R")) {
+						event.getGuiGraphics().text(Minecraft.getInstance().font, line, 1, lineY, -26368, false);
+						lineY += Minecraft.getInstance().font.lineHeight + 2;
+					}
+				}
+			}
 		}
 	}
 }

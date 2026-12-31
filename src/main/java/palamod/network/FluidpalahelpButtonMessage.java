@@ -1,8 +1,8 @@
 package palamod.network;
 
-import palamod.procedures.CloseguiProcedure;
-import palamod.procedures.BlockbackProcedure;
-import palamod.procedures.BackpalahelpProcedure;
+import palamod.procedures.ConnectPalahelpTreeProcedure;
+import palamod.procedures.ConnectNewPalahelpProcedure;
+import palamod.procedures.ConnectNewPalahelpCommandProcedure;
 
 import palamod.PalamodMod;
 
@@ -22,21 +22,21 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.core.SectionPos;
 
 @EventBusSubscriber
-public record FluidpalahelpButtonMessage(int buttonID, int x, int y, int z) implements CustomPacketPayload {
-	public static final Type<FluidpalahelpButtonMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PalamodMod.MODID, "fluidpalahelp_buttons"));
-	public static final StreamCodec<RegistryFriendlyByteBuf, FluidpalahelpButtonMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, FluidpalahelpButtonMessage message) -> {
+public record PalahelpneworeliquidButtonMessage(int buttonID, int x, int y, int z) implements CustomPacketPayload {
+	public static final Type<PalahelpneworeliquidButtonMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PalamodMod.MODID, "palahelpneworeliquid_buttons"));
+	public static final StreamCodec<RegistryFriendlyByteBuf, PalahelpneworeliquidButtonMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, PalahelpneworeliquidButtonMessage message) -> {
 		buffer.writeInt(message.buttonID);
 		buffer.writeInt(message.x);
 		buffer.writeInt(message.y);
 		buffer.writeInt(message.z);
-	}, (RegistryFriendlyByteBuf buffer) -> new FluidpalahelpButtonMessage(buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt()));
+	}, (RegistryFriendlyByteBuf buffer) -> new PalahelpneworeliquidButtonMessage(buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt()));
 
 	@Override
-	public Type<FluidpalahelpButtonMessage> type() {
+	public Type<PalahelpneworeliquidButtonMessage> type() {
 		return TYPE;
 	}
 
-	public static void handleData(final FluidpalahelpButtonMessage message, final IPayloadContext context) {
+	public static void handleData(final PalahelpneworeliquidButtonMessage message, final IPayloadContext context) {
 		if (context.flow() == PacketFlow.SERVERBOUND) {
 			context.enqueueWork(() -> handleButtonAction(context.player(), message.buttonID, message.x, message.y, message.z)).exceptionally(e -> {
 				context.connection().disconnect(Component.literal(e.getMessage()));
@@ -52,20 +52,20 @@ public record FluidpalahelpButtonMessage(int buttonID, int x, int y, int z) impl
 			return;
 		if (buttonID == 0) {
 
-			CloseguiProcedure.execute(entity);
+			ConnectNewPalahelpProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 1) {
 
-			BlockbackProcedure.execute(world, x, y, z, entity);
+			ConnectPalahelpTreeProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 2) {
 
-			BackpalahelpProcedure.execute(world, x, y, z, entity);
+			ConnectNewPalahelpCommandProcedure.execute(world, x, y, z, entity);
 		}
 	}
 
 	@SubscribeEvent
 	public static void registerMessage(FMLCommonSetupEvent event) {
-		PalamodMod.addNetworkMessage(FluidpalahelpButtonMessage.TYPE, FluidpalahelpButtonMessage.STREAM_CODEC, FluidpalahelpButtonMessage::handleData);
+		PalamodMod.addNetworkMessage(PalahelpneworeliquidButtonMessage.TYPE, PalahelpneworeliquidButtonMessage.STREAM_CODEC, PalahelpneworeliquidButtonMessage::handleData);
 	}
 }

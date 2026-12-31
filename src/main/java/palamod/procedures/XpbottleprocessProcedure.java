@@ -4,8 +4,6 @@ import palamod.init.PalamodModItems;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.component.CustomData;
@@ -44,7 +42,7 @@ public class XpbottleprocessProcedure {
 				jobs_text = "alchi";
 			}
 			jobs = GetjobsfileProcedure.execute(entity);
-			money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+			money = ReadMoneyFileProcedure.execute(entity);
 			if (jobs.exists() && money.exists()) {
 				{
 					com.google.gson.JsonObject _fm_main_read = new Object() {
@@ -64,7 +62,7 @@ public class XpbottleprocessProcedure {
 					}.read(jobs);
 					if (_fm_main_read != null) {
 						main = _fm_main_read;
-						if ((world instanceof Level _level15 ? _level15.getDefaultClockTime() : 0) > new Object() {
+						if ((world instanceof Level _level12 ? _level12.getDefaultClockTime() : 0) > new Object() {
 							public double get(com.google.gson.JsonObject _json, String _name) {
 								try {
 									return _json.get(_name).getAsDouble();
@@ -109,7 +107,7 @@ public class XpbottleprocessProcedure {
 								}
 							}
 						}.get(main, ("xpstreak_" + jobs_text))));
-						main.addProperty(("xpstreak_time_" + jobs_text), ((world instanceof Level _level28 ? _level28.getDefaultClockTime() : 0) + 80));
+						main.addProperty(("xpstreak_time_" + jobs_text), ((world instanceof Level _level25 ? _level25.getDefaultClockTime() : 0) + 80));
 						if (world instanceof ServerLevel _level) {
 							itemstack.hurtAndBreak(1, _level, null, _stkprov -> {
 							});

@@ -68,11 +68,56 @@ public class DownloaderlinkScreen extends AbstractContainerScreen<Downloaderlink
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.downloaderlink.label_this_will_link_your_palamod"), 11, 6, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.downloaderlink.label_money_account_to_this_block"), 14, 18, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.downloaderlink.label_are_your_sure"), 36, 51, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.downloaderlink.label_you_can_unlink_the_account_at"), 9, 121, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.downloaderlink.label_any_time"), 10, 131, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.downloaderlink.label_this_will_link_your_palamod").getString();
+			if (labelText != null) {
+				int lineY = 6;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 11, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.downloaderlink.label_money_account_to_this_block").getString();
+			if (labelText != null) {
+				int lineY = 18;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 14, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.downloaderlink.label_are_your_sure").getString();
+			if (labelText != null) {
+				int lineY = 51;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 36, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.downloaderlink.label_you_can_unlink_the_account_at").getString();
+			if (labelText != null) {
+				int lineY = 121;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 9, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.downloaderlink.label_any_time").getString();
+			if (labelText != null) {
+				int lineY = 131;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 10, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

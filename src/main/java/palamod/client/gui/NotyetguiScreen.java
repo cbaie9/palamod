@@ -61,9 +61,36 @@ public class NotyetguiScreen extends AbstractContainerScreen<NotyetguiMenu> impl
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.notyetgui.label_this_feature_hasnt_been_develop"), 3, 4, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.notyetgui.label_please_wait_or_check_on_the_disc"), 3, 13, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.notyetgui.label_if_there_is_updated_version_of_t"), 2, 22, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.notyetgui.label_this_feature_hasnt_been_develop").getString();
+			if (labelText != null) {
+				int lineY = 4;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.notyetgui.label_please_wait_or_check_on_the_disc").getString();
+			if (labelText != null) {
+				int lineY = 13;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.notyetgui.label_if_there_is_updated_version_of_t").getString();
+			if (labelText != null) {
+				int lineY = 22;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 2, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

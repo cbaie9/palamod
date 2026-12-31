@@ -60,10 +60,10 @@ public class CraftGiveXpJobskillEntityProcedure {
 		String jobs_string = "";
 		String type_of_recipe = "";
 		Entity entity_xp = null;
-		if (!(world instanceof ServerLevel _serverLevelGR0 && _serverLevelGR0.getGameRules().get(PalamodModGameRules.DISABLEJOBSGAMERULE.get()))) {
+		if (!(world instanceof ServerLevel _serverLevelGR0 && _serverLevelGR0.getGameRules().get(PalamodModGameRules.DISABLEJOBSGAMERULE.get())) && !world.isClientSide()) {
 			jobs = ReadjobsserverProcedure.execute(sourceentity);
 			money = ReadMoneyFileProcedure.execute(sourceentity);
-			if (jobs.exists() && !(entity instanceof Player _plr2 && _plr2.gameMode() == GameType.CREATIVE) && money.exists() && (sourceentity instanceof Player || sourceentity instanceof ServerPlayer)) {
+			if (jobs.exists() && !(entity instanceof Player _plr3 && _plr3.gameMode() == GameType.CREATIVE) && money.exists() && (sourceentity instanceof Player || sourceentity instanceof ServerPlayer)) {
 				{
 					com.google.gson.JsonObject _fm_main_read = new Object() {
 						public com.google.gson.JsonObject read(File _file) {
@@ -82,7 +82,7 @@ public class CraftGiveXpJobskillEntityProcedure {
 					}.read(jobs);
 					if (_fm_main_read != null) {
 						main = _fm_main_read;
-						if ((world instanceof Level _level6 ? _level6.getDefaultClockTime() : 0) > new Object() {
+						if ((world instanceof Level _level7 ? _level7.getDefaultClockTime() : 0) > new Object() {
 							public double get(com.google.gson.JsonObject _json, String _name) {
 								try {
 									return _json.get(_name).getAsDouble();
@@ -93,7 +93,7 @@ public class CraftGiveXpJobskillEntityProcedure {
 						}.get(main, "xpstreak_time_miner")) {
 							main.addProperty("xpstreak_miner", 0);
 						}
-						if ((world instanceof Level _level9 ? _level9.getDefaultClockTime() : 0) > new Object() {
+						if ((world instanceof Level _level10 ? _level10.getDefaultClockTime() : 0) > new Object() {
 							public double get(com.google.gson.JsonObject _json, String _name) {
 								try {
 									return _json.get(_name).getAsDouble();
@@ -104,7 +104,7 @@ public class CraftGiveXpJobskillEntityProcedure {
 						}.get(main, "xpstreak_time_farmer")) {
 							main.addProperty("xpstreak_farmer", 0);
 						}
-						if ((world instanceof Level _level12 ? _level12.getDefaultClockTime() : 0) > new Object() {
+						if ((world instanceof Level _level13 ? _level13.getDefaultClockTime() : 0) > new Object() {
 							public double get(com.google.gson.JsonObject _json, String _name) {
 								try {
 									return _json.get(_name).getAsDouble();
@@ -115,7 +115,7 @@ public class CraftGiveXpJobskillEntityProcedure {
 						}.get(main, "xpstreak_time_hunter")) {
 							main.addProperty("xpstreak_hunter", 0);
 						}
-						if ((world instanceof Level _level15 ? _level15.getDefaultClockTime() : 0) > new Object() {
+						if ((world instanceof Level _level16 ? _level16.getDefaultClockTime() : 0) > new Object() {
 							public double get(com.google.gson.JsonObject _json, String _name) {
 								try {
 									return _json.get(_name).getAsDouble();
@@ -126,7 +126,39 @@ public class CraftGiveXpJobskillEntityProcedure {
 						}.get(main, "xpstreak_time_alchi")) {
 							main.addProperty("xpstreak_alchi", 0);
 						}
-						xp_receive = GetXpcraftjobsentityProcedure.execute(entity, sourceentity);
+						xp_receive = GetXpcraftjobsentityProcedure.execute(new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "lvl_alchi"), new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "lvl_farmer"), new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "lvl_hunter"), new Object() {
+							public double get(com.google.gson.JsonObject _json, String _name) {
+								try {
+									return _json.get(_name).getAsDouble();
+								} catch (Exception e) {
+									return 0;
+								}
+							}
+						}.get(main, "lvl_miner"), BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
 						if (0 < xp_receive) {
 							if (entity.is(TagKey.create(Registries.ENTITY_TYPE, Identifier.parse("palamod:farmer_jobs")))) {
 								jobs_string = "farmer";
@@ -139,15 +171,13 @@ public class CraftGiveXpJobskillEntityProcedure {
 								jobs_type_xpbottle = 1;
 							} else if (entity.is(TagKey.create(Registries.ENTITY_TYPE, Identifier.parse("palamod:hunter_jobs_entity")))) {/*hunter*/
 								jobs_string = "hunter";
-								PalamodMod.LOGGER.info("M2");
 								jobs_type_xpbottle = 3;
 							} else {
 								jobs_string = "alchi";
-								PalamodMod.LOGGER.info("M2err");
+								PalamodMod.LOGGER.error("M2err");
 								PalamodMod.LOGGER.error(("[ Palamod ][ from craftgivejobs.java] : error -> Craft with approved xp amount but no attribued jobs | item :  '" + BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString()
 										+ "' , fallback to alchimist"));
 							}
-							PalamodMod.LOGGER.debug(jobs_string);
 							if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY)
 									.getEnchantmentLevel(world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, Identifier.parse("palamod:botteled")))) != 0
 									&& (0 == (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDoubleOr("jobs_type", 0)
@@ -207,7 +237,7 @@ public class CraftGiveXpJobskillEntityProcedure {
 									}
 								}
 							}.get(main, ("xpstreak_" + jobs_string))));
-							main.addProperty(("xpstreak_time_" + jobs_string), ((world instanceof Level _level48 ? _level48.getDefaultClockTime() : 0) + 80));
+							main.addProperty(("xpstreak_time_" + jobs_string), ((world instanceof Level _level52 ? _level52.getDefaultClockTime() : 0) + 80));
 							if (sourceentity instanceof ServerPlayer _player)
 								_player.sendSystemMessage(Component.literal((Component.translatable("palamod.procedure.jobswin1").getString() + "" + (xp_receive * new Object() {
 									public double get(com.google.gson.JsonObject _json, String _name) {

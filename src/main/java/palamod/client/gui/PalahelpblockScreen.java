@@ -65,11 +65,14 @@ public class PalahelpblockScreen extends AbstractContainerScreen<PalahelpblockMe
 		if (mouseX > leftPos + 153 && mouseX < leftPos + 170 && mouseY > topPos + 4 && mouseY < topPos + 21) {
 			String hoverText = ClosetheguitransProcedure.execute();
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		if (mouseX > leftPos + 134 && mouseX < leftPos + 149 && mouseY > topPos + 5 && mouseY < topPos + 20) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.palahelpblock.tooltip_back_to_palahelp_menu"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.palahelpblock.tooltip_back_to_palahelp_menu").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
@@ -96,7 +99,16 @@ public class PalahelpblockScreen extends AbstractContainerScreen<PalahelpblockMe
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.palahelpblock.label_palahelp_block_menu"), 6, 7, -1250068, false);
+		{
+			String labelText = Component.translatable("gui.palamod.palahelpblock.label_palahelp_block_menu").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 6, lineY, -1250068, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override
@@ -112,6 +124,12 @@ public class PalahelpblockScreen extends AbstractContainerScreen<PalahelpblockMe
 		}).bounds(this.leftPos + 96, this.topPos + 31, 40, 20).build();
 		this.addRenderableWidget(button_ore);
 		button_trees = Button.builder(Component.translatable("gui.palamod.palahelpblock.button_trees"), e -> {
+			int x = PalahelpblockScreen.this.x;
+			int y = PalahelpblockScreen.this.y;
+			if (true) {
+				ClientPacketDistributor.sendToServer(new PalahelpblockButtonMessage(1, x, y, z));
+				PalahelpblockButtonMessage.handleButtonAction(entity, 1, x, y, z);
+			}
 		}).bounds(this.leftPos + 96, this.topPos + 56, 50, 20).build();
 		this.addRenderableWidget(button_trees);
 		button_machine = Button.builder(Component.translatable("gui.palamod.palahelpblock.button_machine"), e -> {

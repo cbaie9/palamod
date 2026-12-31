@@ -65,8 +65,26 @@ public class GodvillagerguiScreen extends AbstractContainerScreen<Godvillagergui
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.godvillagergui.label_god_villager"), 65, 8, -1, false);
-		guiGraphics.text(this.font, ReturnusedtradeclickerProcedure.execute(entity), 153, 23, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.godvillagergui.label_god_villager").getString();
+			if (labelText != null) {
+				int lineY = 8;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 65, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = ReturnusedtradeclickerProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 23;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 153, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

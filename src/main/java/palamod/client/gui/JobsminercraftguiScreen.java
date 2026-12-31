@@ -118,140 +118,272 @@ public class JobsminercraftguiScreen extends AbstractContainerScreen<Jobsminercr
 		if (mouseX > leftPos + 277 && mouseX < leftPos + 293 && mouseY > topPos + 4 && mouseY < topPos + 20) {
 			String hoverText = ClosetheguitransProcedure.execute();
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		if (mouseX > leftPos + 10 && mouseX < leftPos + 26 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_endium_pickaxe"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_endium_pickaxe").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 45 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_pickaxe_of_the_gods"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_pickaxe_of_the_gods").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 48 && mouseX < leftPos + 64 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_amethyst_excavator"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_amethyst_excavator").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 67 && mouseX < leftPos + 83 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_titane_excavator"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_titane_excavator").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 86 && mouseX < leftPos + 102 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_paladium_excavator"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_paladium_excavator").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 105 && mouseX < leftPos + 121 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_magical_tool"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_magical_tool").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 124 && mouseX < leftPos + 140 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_voidstone"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_voidstone").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 143 && mouseX < leftPos + 159 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_obsidian_pickaxe"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_obsidian_pickaxe").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 162 && mouseX < leftPos + 178 && mouseY > topPos + 29 && mouseY < topPos + 45) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_obsidian_tnt"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_obsidian_tnt").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 10 && mouseX < leftPos + 26 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_compressed_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_compressed_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 29 && mouseX < leftPos + 45 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_mega_boom_tnt_soon"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_mega_boom_tnt_soon").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 48 && mouseX < leftPos + 64 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_wodden_spike_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_wodden_spike_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 67 && mouseX < leftPos + 83 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_iron_spike_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_iron_spike_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 86 && mouseX < leftPos + 102 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_golden_spike_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_golden_spike_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 105 && mouseX < leftPos + 121 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_diamond_spike_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_diamond_spike_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 124 && mouseX < leftPos + 140 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_amethyst_spike_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_amethyst_spike_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 143 && mouseX < leftPos + 159 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_titane_spike_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_titane_spike_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 162 && mouseX < leftPos + 178 && mouseY > topPos + 48 && mouseY < topPos + 64) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_paladium_spike_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_paladium_spike_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 10 && mouseX < leftPos + 26 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_lava_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_lava_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 29 && mouseX < leftPos + 45 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_fake_water_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_fake_water_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 48 && mouseX < leftPos + 64 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_slime_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_slime_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 67 && mouseX < leftPos + 83 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_poison_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_poison_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 86 && mouseX < leftPos + 102 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cave_block"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cave_block").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 105 && mouseX < leftPos + 121 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_compact_tnt"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_compact_tnt").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 124 && mouseX < leftPos + 140 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_magic_tnt"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_magic_tnt").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 143 && mouseX < leftPos + 159 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_wither_tnt"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_wither_tnt").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 162 && mouseX < leftPos + 178 && mouseY > topPos + 67 && mouseY < topPos + 83) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_sponge_tnt"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_sponge_tnt").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 10 && mouseX < leftPos + 26 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_compressed_sponge"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_compressed_sponge").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 29 && mouseX < leftPos + 45 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_endium_tnt"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_endium_tnt").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 48 && mouseX < leftPos + 64 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_amethyst_builder_wand"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_amethyst_builder_wand").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 67 && mouseX < leftPos + 83 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_titane_builder_wand"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_titane_builder_wand").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 86 && mouseX < leftPos + 102 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_paladium_builder_wand"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_paladium_builder_wand").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 105 && mouseX < leftPos + 121 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_endium_builder_wand"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_endium_builder_wand").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 124 && mouseX < leftPos + 140 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cobblebreaker"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cobblebreaker").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 143 && mouseX < leftPos + 159 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cobblebreaker_amethyst_upgrade"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cobblebreaker_amethyst_upgrade").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 162 && mouseX < leftPos + 178 && mouseY > topPos + 86 && mouseY < topPos + 102) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cobblebreakers_titane_upgrade"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cobblebreakers_titane_upgrade").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 11 && mouseX < leftPos + 26 && mouseY > topPos + 105 && mouseY < topPos + 121) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cobblebreakers_paladium_upgrade"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_cobblebreakers_paladium_upgrade").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 30 && mouseX < leftPos + 45 && mouseY > topPos + 105 && mouseY < topPos + 121) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_minage_voidstone"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_minage_voidstone").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 48 && mouseX < leftPos + 64 && mouseY > topPos + 105 && mouseY < topPos + 121) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_dollard_stone"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_dollard_stone").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 67 && mouseX < leftPos + 83 && mouseY > topPos + 105 && mouseY < topPos + 121) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_sealed_xp_bottle"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_sealed_xp_bottle").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 86 && mouseX < leftPos + 102 && mouseY > topPos + 105 && mouseY < topPos + 121) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_palaforge"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_palaforge").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 105 && mouseX < leftPos + 121 && mouseY > topPos + 105 && mouseY < topPos + 121) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_autocrafter"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_autocrafter").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 124 && mouseX < leftPos + 140 && mouseY > topPos + 105 && mouseY < topPos + 121) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_withered_obsidian"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_withered_obsidian").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 143 && mouseX < leftPos + 159 && mouseY > topPos + 105 && mouseY < topPos + 121) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.jobsminercraftgui.tooltip_green_paladium_excavator"), mouseX, mouseY);
+			String hoverText = Component.translatable("gui.palamod.jobsminercraftgui.tooltip_green_paladium_excavator").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
@@ -293,15 +425,96 @@ public class JobsminercraftguiScreen extends AbstractContainerScreen<Jobsminercr
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsminercraftgui.label_jobs_miner_crafts"), 106, 7, -1, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobsminercraftgui.label_information"), 174, 115, -1, false);
-		guiGraphics.text(this.font, JobsgetinfotextProcedure.execute(entity), 175, 128, -1, false);
-		guiGraphics.text(this.font, JobsgetlvlrequiredProcedure.execute(entity), 177, 193, -16738048, false);
-		guiGraphics.text(this.font, Jobsgetinfotext2Procedure.execute(entity), 175, 139, -1, false);
-		guiGraphics.text(this.font, Jobsgetinfotext3Procedure.execute(entity), 175, 149, -1, false);
-		guiGraphics.text(this.font, JobsgetdurabilityProcedure.execute(entity), 177, 183, -16737895, false);
-		guiGraphics.text(this.font, Jobsgetinfotext4Procedure.execute(entity), 175, 158, -1, false);
-		guiGraphics.text(this.font, Jobsgetinfotext5Procedure.execute(entity), 175, 167, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.jobsminercraftgui.label_jobs_miner_crafts").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 106, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.jobsminercraftgui.label_information").getString();
+			if (labelText != null) {
+				int lineY = 115;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 174, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = JobsgetinfotextProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 128;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 175, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = JobsgetlvlrequiredProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 193;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 177, lineY, -16738048, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Jobsgetinfotext2Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 139;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 175, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Jobsgetinfotext3Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 149;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 175, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = JobsgetdurabilityProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 183;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 177, lineY, -16737895, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Jobsgetinfotext4Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 158;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 175, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Jobsgetinfotext5Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 167;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 175, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

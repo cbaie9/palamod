@@ -5,8 +5,6 @@ import palamod.init.PalamodModGameRules;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
@@ -46,7 +44,7 @@ public class NewadminshopbuyprocessProcedure {
 				return new com.google.gson.JsonObject();
 			}
 		}.parse("{}");
-		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+		money = ReadMoneyFileProcedure.execute(entity);
 		{
 			com.google.gson.JsonObject _fm_main_read = new Object() {
 				public com.google.gson.JsonObject read(File _file) {
@@ -94,7 +92,7 @@ public class NewadminshopbuyprocessProcedure {
 						_player.sendSystemMessage(Component.literal(
 								(Component.translatable("palamod.adminshop_buy_1").getString() + " " + n + " " + item.getDisplayName().getString() + " " + Component.translatable("palamod.adminshop_buy_2").getString() + " " + n * fac_v + " $")),
 								false);
-					if (world instanceof ServerLevel _serverLevelGR14 && _serverLevelGR14.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
+					if (world instanceof ServerLevel _serverLevelGR11 && _serverLevelGR11.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
 						PalamodMod.LOGGER.debug((entity.getDisplayName().getString() + " " + Component.translatable("palamod.adminshop_buy_3").getString() + " " + n + " " + item.getDisplayName().getString() + " "
 								+ Component.translatable("palamod.adminshop_buy_2").getString() + " " + n * fac_v + " $"));
 					}
@@ -104,7 +102,7 @@ public class NewadminshopbuyprocessProcedure {
 					if (0 == n) {
 						if (entity instanceof ServerPlayer _player)
 							_player.sendSystemMessage(Component.literal((Component.translatable("palamod.adminshop_logs0_player").getString())), false);
-						if (world instanceof ServerLevel _serverLevelGR23 && _serverLevelGR23.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
+						if (world instanceof ServerLevel _serverLevelGR20 && _serverLevelGR20.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
 							PalamodMod.LOGGER.debug((entity.getDisplayName().getString() + " " + Component.translatable("palamod.adminshop_logs0").getString() + " " + item.getDisplayName().getString()));
 						}
 					} else {

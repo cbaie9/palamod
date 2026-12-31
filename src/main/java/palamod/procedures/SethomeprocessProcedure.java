@@ -4,8 +4,6 @@ import palamod.init.PalamodModGameRules;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.level.LevelAccessor;
@@ -30,7 +28,7 @@ public class SethomeprocessProcedure {
 			return;
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
 		File home = new File("");
-		home = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/home/" + entity.getStringUUID()), File.separator + (StringArgumentType.getString(arguments, "home_name") + ".json"));
+		home = ReadHomeFolderProcedure.execute(entity, StringArgumentType.getString(arguments, "home_name"));
 		if (home.exists()) {
 			main.addProperty("home_x", x);
 			main.addProperty("home_y", y);
@@ -46,7 +44,7 @@ public class SethomeprocessProcedure {
 				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						("tellraw @p [\"\",{\"text\":\"[ Palamod ] :\",\"color\":\"dark_red\"},{\"text\":\" The home " + "" + StringArgumentType.getString(arguments, "home_name")
 								+ " has been created at your position\",\"color\":\"gold\"},{\"text\":\"\\n \"}]"));
-			if (world instanceof ServerLevel _serverLevelGR14 && _serverLevelGR14.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
+			if (world instanceof ServerLevel _serverLevelGR11 && _serverLevelGR11.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
 				PalamodMod.LOGGER.debug((((((((Component.translatable("palamod.procedure.home.run").getString()).replace("%6", "" + entity.level().dimension())).replace("%5", "" + z)).replace("%4", "" + y)).replace("%3", "" + x)).replace("%2",
 						"'" + StringArgumentType.getString(arguments, "home_name") + "'")).replace("%1", entity.getDisplayName().getString())));
 			}
@@ -61,7 +59,7 @@ public class SethomeprocessProcedure {
 			}
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal(("Creating a file for saving home " + StringArgumentType.getString(arguments, "home_name") + ". . .")), false);
-			if (world instanceof ServerLevel _serverLevelGR23 && _serverLevelGR23.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
+			if (world instanceof ServerLevel _serverLevelGR20 && _serverLevelGR20.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
 				PalamodMod.LOGGER.debug(((((Component.translatable("palamod.procedure.home.createfile").getString()).replace("%3", entity.getDisplayName().getString())).replace("%2", "'" + StringArgumentType.getString(arguments, "home_name") + "'"))
 						.replace("%1", "'" + home.getPath() + "'")));
 			}

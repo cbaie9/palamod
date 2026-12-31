@@ -58,12 +58,7 @@ public class OpenbackpackProcedure {
 				return _server != null ? _server.getWorldData().getLevelName() : "";
 			}
 		}.getWorldName(world)) + "\\backpack\\" + entity.getStringUUID()), File.separator + "backup.json");
-		jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
-			public String getWorldName(LevelAccessor _world) {
-				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
-				return _server != null ? _server.getWorldData().getLevelName() : "";
-			}
-		}.getWorldName(world)) + "\\jobs\\" + entity.getStringUUID()), File.separator + "jobs.json");
+		jobs = GetjobsfileProcedure.execute(entity);
 		if (jobs.exists()) {
 			{
 				com.google.gson.JsonObject _fm_main_jobs_read = new Object() {
@@ -95,7 +90,7 @@ public class OpenbackpackProcedure {
 				}
 			}
 			if (PalamodModItems.AMETHYST_BACKPACK.get() == (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem()) {
-				if (35 <= lvl || !(world instanceof ServerLevel _serverLevelGR13 && _serverLevelGR13.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
+				if (35 <= lvl || !(world instanceof ServerLevel _serverLevelGR9 && _serverLevelGR9.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
 					if (entity instanceof ServerPlayer _ent) {
 						BlockPos _bpos = BlockPos.containing(x, y, z);
 						_ent.openMenu(new MenuProvider() {
@@ -122,7 +117,7 @@ public class OpenbackpackProcedure {
 					MsgdonthavetherequiredlvlProcedure.execute(world, x, y, z, entity);
 				}
 			} else if (PalamodModItems.TITANE_BACKPACK.get() == (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem()) {
-				if (53 <= lvl || !(world instanceof ServerLevel _serverLevelGR17 && _serverLevelGR17.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
+				if (53 <= lvl || !(world instanceof ServerLevel _serverLevelGR13 && _serverLevelGR13.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
 					if (entity instanceof ServerPlayer _ent) {
 						BlockPos _bpos = BlockPos.containing(x, y, z);
 						_ent.openMenu(new MenuProvider() {
@@ -149,7 +144,7 @@ public class OpenbackpackProcedure {
 					MsgdonthavetherequiredlvlProcedure.execute(world, x, y, z, entity);
 				}
 			} else if (PalamodModItems.PALADUM_BACKPACK.get() == (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem()) {
-				if (70 <= lvl || !(world instanceof ServerLevel _serverLevelGR21 && _serverLevelGR21.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
+				if (70 <= lvl || !(world instanceof ServerLevel _serverLevelGR17 && _serverLevelGR17.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
 					if (entity instanceof ServerPlayer _ent) {
 						BlockPos _bpos = BlockPos.containing(x, y, z);
 						_ent.openMenu(new MenuProvider() {
@@ -176,7 +171,7 @@ public class OpenbackpackProcedure {
 					MsgdonthavetherequiredlvlProcedure.execute(world, x, y, z, entity);
 				}
 			} else if (PalamodModItems.ENDIUM_BACKPACK.get() == (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem()) {
-				if (100 <= lvl || !(world instanceof ServerLevel _serverLevelGR25 && _serverLevelGR25.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
+				if (100 <= lvl || !(world instanceof ServerLevel _serverLevelGR21 && _serverLevelGR21.getGameRules().get(PalamodModGameRules.LOCKEDUSE.get()))) {
 					if (entity instanceof ServerPlayer _ent) {
 						BlockPos _bpos = BlockPos.containing(x, y, z);
 						_ent.openMenu(new MenuProvider() {

@@ -84,12 +84,66 @@ public class ForgepalahelpguiScreen extends AbstractContainerScreen<Forgepalahel
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.forgepalahelpgui.label_paladium_forge"), 76, 7, -1, false);
-		guiGraphics.text(this.font, Palahelpforge0Procedure.execute(entity), 3, 55, -12829636, false);
-		guiGraphics.text(this.font, Palahelpforge1Procedure.execute(entity), 4, 68, -12829636, false);
-		guiGraphics.text(this.font, Palahelpforge2Procedure.execute(entity), 3, 81, -12829636, false);
-		guiGraphics.text(this.font, Palahelpforge3Procedure.execute(entity), 3, 94, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.forgepalahelpgui.label_an_example_gui_is_available_next"), 4, 157, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.forgepalahelpgui.label_paladium_forge").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 76, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Palahelpforge0Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 55;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Palahelpforge1Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 68;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Palahelpforge2Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 81;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Palahelpforge3Procedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 94;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 3, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.forgepalahelpgui.label_an_example_gui_is_available_next").getString();
+			if (labelText != null) {
+				int lineY = 157;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 4, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

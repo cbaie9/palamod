@@ -25,11 +25,11 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.Collections;
 
-public class Grinderpalahelp2guiMenu extends AbstractContainerMenu implements PalamodModMenus.MenuAccessor {
+public class NewPalahelpGuiIntroMenu extends AbstractContainerMenu implements PalamodModMenus.MenuAccessor {
 	public final Map<String, Object> menuState = new HashMap<>() {
 		@Override
 		public Object put(String key, Object value) {
-			if (!this.containsKey(key) && this.size() >= 27)
+			if (!this.containsKey(key) && this.size() >= 22)
 				return null;
 			return super.put(key, value);
 		}
@@ -45,8 +45,8 @@ public class Grinderpalahelp2guiMenu extends AbstractContainerMenu implements Pa
 	private Entity boundEntity = null;
 	private BlockEntity boundBlockEntity = null;
 
-	public Grinderpalahelp2guiMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-		super(PalamodModMenus.GRINDERPALAHELP_2GUI.get(), id);
+	public NewPalahelpGuiIntroMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
+		super(PalamodModMenus.NEW_PALAHELP_GUI_INTRO.get(), id);
 		this.entity = inv.player;
 		this.world = inv.player.level();
 		this.internal = new ItemStacksResourceHandler(0);

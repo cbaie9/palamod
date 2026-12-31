@@ -38,6 +38,7 @@ public class JobshunterguiScreen extends AbstractContainerScreen<JobshunterguiMe
 	private boolean menuStateUpdateActive = false;
 	private ImageButton imagebutton_button_gray;
 	private ImageButton imagebutton_cross_no_button;
+	private ImageButton imagebutton_how_button_jobs_v1;
 	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/jobsminergui.png");
 	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/left_gray_line.png");
 	private static final Identifier IMAGE_2 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
@@ -63,7 +64,7 @@ public class JobshunterguiScreen extends AbstractContainerScreen<JobshunterguiMe
 		if (mouseX > leftPos + 14 && mouseX < leftPos + 159 && mouseY > topPos + 26 && mouseY < topPos + 36) {
 			String hoverText = GetxphuntertextProcedure.execute(entity);
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
@@ -90,9 +91,36 @@ public class JobshunterguiScreen extends AbstractContainerScreen<JobshunterguiMe
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.jobshuntergui.label_jobs_miner"), 9, 7, -1, false);
-		guiGraphics.text(this.font, GetxphunterProcedure.execute(entity), 13, 38, -1, false);
-		guiGraphics.text(this.font, GetlevelhunterProcedure.execute(entity), 5, 63, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.jobshuntergui.label_jobs_miner").getString();
+			if (labelText != null) {
+				int lineY = 7;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 9, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetxphunterProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 38;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 14, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetlevelhunterProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 38;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 89, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override
@@ -122,5 +150,20 @@ public class JobshunterguiScreen extends AbstractContainerScreen<JobshunterguiMe
 			}
 		};
 		this.addRenderableWidget(imagebutton_cross_no_button);
+		imagebutton_how_button_jobs_v1 = new ImageButton(this.leftPos + 14, this.topPos + 53, 48, 16,
+				new WidgetSprites(Identifier.parse("palamod:textures/screens/how_button_jobs_v1.png"), Identifier.parse("palamod:textures/screens/how_button_jobs_v1_hover.png")), e -> {
+					int x = JobshunterguiScreen.this.x;
+					int y = JobshunterguiScreen.this.y;
+					if (true) {
+						ClientPacketDistributor.sendToServer(new JobshunterguiButtonMessage(2, x, y, z));
+						JobshunterguiButtonMessage.handleButtonAction(entity, 2, x, y, z);
+					}
+				}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_how_button_jobs_v1);
 	}
 }

@@ -2,7 +2,8 @@ package palamod.client.gui;
 
 import palamod.world.inventory.CrusherpalahelpguiMenu;
 
-import palamod.procedures.*;
+import palamod.procedures.TRADreturntosumarryProcedure;
+import palamod.procedures.ClosetheguitransProcedure;
 
 import palamod.network.CrusherpalahelpguiButtonMessage;
 
@@ -37,13 +38,10 @@ public class CrusherpalahelpguiScreen extends AbstractContainerScreen<Crusherpal
 	private ImageButton imagebutton_arrow_adminshop;
 	private ImageButton imagebutton_home_pixel_adminshop;
 	private ImageButton imagebutton_book_button;
-	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/crusherpalahelpgui.png");
-	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/mid_gray_line.png");
-	private static final Identifier IMAGE_2 = Identifier.parse("palamod:textures/screens/left_gray_line.png");
-	private static final Identifier IMAGE_3 = Identifier.parse("palamod:textures/screens/crusher_front.png");
-	private static final Identifier IMAGE_4 = Identifier.parse("palamod:textures/screens/mid_gray_line.png");
-	private static final Identifier IMAGE_5 = Identifier.parse("palamod:textures/screens/right_gray_line.png");
-	private static final Identifier IMAGE_6 = Identifier.parse("palamod:textures/screens/mid_gray_line.png");
+	private ImageButton imagebutton_sommaire_btn;
+	private ImageButton imagebutton_arrow_palahelp_left_off;
+	private static final Identifier IMAGE_0 = Identifier.parse("palamod:textures/screens/template_livre.png");
+	private static final Identifier IMAGE_1 = Identifier.parse("palamod:textures/screens/crusher_front.png");
 
 	public CrusherpalahelpguiScreen(CrusherpalahelpguiMenu container, Inventory inventory, Component title) {
 		super(container, inventory, title, 420, 200);
@@ -62,13 +60,28 @@ public class CrusherpalahelpguiScreen extends AbstractContainerScreen<Crusherpal
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		if (mouseX > leftPos + 301 && mouseX < leftPos + 321 && mouseY > topPos + 3 && mouseY < topPos + 21) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.palamod.crusherpalahelpgui.tooltip_see_craft_for_crusher"), mouseX, mouseY);
+		if (mouseX > leftPos + 163 && mouseX < leftPos + 183 && mouseY > topPos + 162 && mouseY < topPos + 180) {
+			String hoverText = Component.translatable("gui.palamod.crusherpalahelpgui.tooltip_see_craft_for_crusher").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
 		}
 		if (mouseX > leftPos + 395 && mouseX < leftPos + 411 && mouseY > topPos + 3 && mouseY < topPos + 19) {
 			String hoverText = ClosetheguitransProcedure.execute();
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
+		if (mouseX > leftPos + 224 && mouseX < leftPos + 244 && mouseY > topPos + 19 && mouseY < topPos + 38) {
+			String hoverText = TRADreturntosumarryProcedure.execute();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+			}
+		}
+		if (mouseX > leftPos + 67 && mouseX < leftPos + 103 && mouseY > topPos + 164 && mouseY < topPos + 184) {
+			String hoverText = Component.translatable("gui.palamod.crusherpalahelpgui.tooltip_go_to_palahelp_grinder").getString();
+			if (hoverText != null) {
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
@@ -77,13 +90,8 @@ public class CrusherpalahelpguiScreen extends AbstractContainerScreen<Crusherpal
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -1, this.topPos + 1, 0, 0, 420, 200, 420, 200);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 98, this.topPos + -1, 0, 0, 100, 24, 100, 24);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + -2, this.topPos + -1, 0, 0, 100, 24, 100, 24);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_3, this.leftPos + 5, this.topPos + 3, 0, 0, 16, 16, 16, 16);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_4, this.leftPos + 198, this.topPos + -1, 0, 0, 100, 24, 100, 24);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_5, this.leftPos + 319, this.topPos + -1, 0, 0, 100, 24, 100, 24);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_6, this.leftPos + 275, this.topPos + -1, 0, 0, 100, 24, 100, 24);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + 50, this.topPos + 19, 0, 0, 320, 180, 320, 180);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 68, this.topPos + 28, 0, 0, 16, 16, 16, 16);
 	}
 
 	@Override
@@ -98,19 +106,66 @@ public class CrusherpalahelpguiScreen extends AbstractContainerScreen<Crusherpal
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.crusherpalahelpgui.label_paladium_crusher_wiki"), 134, 4, -1, false);
-		guiGraphics.text(this.font, Palahelpcrusher0Procedure.execute(entity), 4, 28, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher1Procedure.execute(entity), 4, 40, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher2Procedure.execute(entity), 3, 52, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher3Procedure.execute(entity), 4, 64, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher4Procedure.execute(entity), 4, 75, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher6Procedure.execute(entity), 3, 88, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher7Procedure.execute(entity), 3, 101, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher8Procedure.execute(entity), 3, 113, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher9Procedure.execute(entity), 4, 127, -12829636, false);
-		guiGraphics.text(this.font, Palahelpcrusher12Procedure.execute(entity), 5, 150, -26368, false);
-		guiGraphics.text(this.font, Palahelpcrusher13Procedure.execute(entity), 4, 161, -26368, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.crusherpalahelpgui.label_11_v1"), 374, 184, -1, false);
+		{
+			String labelText = Component.translatable("gui.palamod.crusherpalahelpgui.label_paladium_crusher_wiki").getString();
+			if (labelText != null) {
+				int lineY = 32;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 86, lineY, -13421773, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crusherpalahelpgui.label_11_v1").getString();
+			if (labelText != null) {
+				int lineY = 184;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 374, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crusherpalahelpgui.label_this_is_the_crusher_the_machine").getString();
+			if (labelText != null) {
+				int lineY = 45;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 64, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crusherpalahelpgui.label_to_finish_the_creation_of_the_in").getString();
+			if (labelText != null) {
+				int lineY = 38;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 222, lineY, -65536, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crusherpalahelpgui.label_note_its_not_mandatory_to_put").getString();
+			if (labelText != null) {
+				int lineY = 120;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 221, lineY, -26368, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.crusherpalahelpgui.label_you_can_see_all_the_crafts_here").getString();
+			if (labelText != null) {
+				int lineY = 139;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 64, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override
@@ -176,12 +231,27 @@ public class CrusherpalahelpguiScreen extends AbstractContainerScreen<Crusherpal
 			}
 		};
 		this.addRenderableWidget(imagebutton_home_pixel_adminshop);
-		imagebutton_book_button = new ImageButton(this.leftPos + 301, this.topPos + 3, 20, 18, new WidgetSprites(Identifier.parse("palamod:textures/screens/book_button.png"), Identifier.parse("palamod:textures/screens/book_button_hover.png")), e -> {
+		imagebutton_book_button = new ImageButton(this.leftPos + 163, this.topPos + 162, 20, 18, new WidgetSprites(Identifier.parse("palamod:textures/screens/book_button.png"), Identifier.parse("palamod:textures/screens/book_button_hover.png")),
+				e -> {
+					int x = CrusherpalahelpguiScreen.this.x;
+					int y = CrusherpalahelpguiScreen.this.y;
+					if (true) {
+						ClientPacketDistributor.sendToServer(new CrusherpalahelpguiButtonMessage(4, x, y, z));
+						CrusherpalahelpguiButtonMessage.handleButtonAction(entity, 4, x, y, z);
+					}
+				}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_book_button);
+		imagebutton_sommaire_btn = new ImageButton(this.leftPos + 227, this.topPos + 19, 14, 18, new WidgetSprites(Identifier.parse("palamod:textures/screens/sommaire_btn.png"), Identifier.parse("palamod:textures/screens/sommaire_btn.png")), e -> {
 			int x = CrusherpalahelpguiScreen.this.x;
 			int y = CrusherpalahelpguiScreen.this.y;
 			if (true) {
-				ClientPacketDistributor.sendToServer(new CrusherpalahelpguiButtonMessage(4, x, y, z));
-				CrusherpalahelpguiButtonMessage.handleButtonAction(entity, 4, x, y, z);
+				ClientPacketDistributor.sendToServer(new CrusherpalahelpguiButtonMessage(5, x, y, z));
+				CrusherpalahelpguiButtonMessage.handleButtonAction(entity, 5, x, y, z);
 			}
 		}) {
 			@Override
@@ -189,6 +259,21 @@ public class CrusherpalahelpguiScreen extends AbstractContainerScreen<Crusherpal
 				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
 			}
 		};
-		this.addRenderableWidget(imagebutton_book_button);
+		this.addRenderableWidget(imagebutton_sommaire_btn);
+		imagebutton_arrow_palahelp_left_off = new ImageButton(this.leftPos + 67, this.topPos + 164, 41, 20,
+				new WidgetSprites(Identifier.parse("palamod:textures/screens/arrow_palahelp_left_off.png"), Identifier.parse("palamod:textures/screens/arrow_palahelp_left_on.png")), e -> {
+					int x = CrusherpalahelpguiScreen.this.x;
+					int y = CrusherpalahelpguiScreen.this.y;
+					if (true) {
+						ClientPacketDistributor.sendToServer(new CrusherpalahelpguiButtonMessage(6, x, y, z));
+						CrusherpalahelpguiButtonMessage.handleButtonAction(entity, 6, x, y, z);
+					}
+				}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_arrow_palahelp_left_off);
 	}
 }

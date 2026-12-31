@@ -2,12 +2,7 @@ package palamod.procedures;
 
 import palamod.PalamodMod;
 
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
-import net.neoforged.fml.loading.FMLPaths;
-
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.server.level.ServerLevel;
 
 import java.io.IOException;
 import java.io.FileWriter;
@@ -16,18 +11,13 @@ import java.io.File;
 import java.io.BufferedReader;
 
 public class Removemultixp2fileProcedure {
-	public static void execute(LevelAccessor world, Entity entity) {
+	public static void execute(Entity entity) {
 		if (entity == null)
 			return;
 		double lvl = 0;
 		File jobs = new File("");
 		com.google.gson.JsonObject main = new com.google.gson.JsonObject();
-		jobs = new File((FMLPaths.GAMEDIR.get().toString() + "\\saves\\" + (new Object() {
-			public String getWorldName(LevelAccessor _world) {
-				net.minecraft.server.MinecraftServer _server = _world instanceof ServerLevel _serverLevel ? _serverLevel.getServer() : ServerLifecycleHooks.getCurrentServer();
-				return _server != null ? _server.getWorldData().getLevelName() : "";
-			}
-		}.getWorldName(world)) + "\\jobs\\" + entity.getStringUUID()), File.separator + "jobs.json");
+		jobs = GetjobsfileProcedure.execute(entity);
 		if (jobs.exists()) {
 			{
 				com.google.gson.JsonObject _fm_main_read = new Object() {

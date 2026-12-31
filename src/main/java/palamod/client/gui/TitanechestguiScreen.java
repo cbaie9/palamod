@@ -67,8 +67,26 @@ public class TitanechestguiScreen extends AbstractContainerScreen<Titanechestgui
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.titanechestgui.label_inventory"), 70, 132, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.palamod.titanechestgui.label_rings"), 254, 147, -12829636, false);
+		{
+			String labelText = Component.translatable("gui.palamod.titanechestgui.label_inventory").getString();
+			if (labelText != null) {
+				int lineY = 132;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 70, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = Component.translatable("gui.palamod.titanechestgui.label_rings").getString();
+			if (labelText != null) {
+				int lineY = 147;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 254, lineY, -12829636, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override

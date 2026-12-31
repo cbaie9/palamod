@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "experience": 5,
+  "cookingtime": 100,
+  "ingredient": "palamod:amethyst_raw_ore",
+  "result": {
+    "id": "palamod:amethyst_ingot"
+  }
+}

@@ -6,8 +6,6 @@ import palamod.init.PalamodModGameRules;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
@@ -47,7 +45,7 @@ public class AdhoresellexampleProcedure {
 				return new com.google.gson.JsonObject();
 			}
 		}.parse("{}");
-		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+		money = ReadMoneyFileProcedure.execute(entity);
 		{
 			com.google.gson.JsonObject _fm_main_read = new Object() {
 				public com.google.gson.JsonObject read(File _file) {
@@ -71,7 +69,7 @@ public class AdhoresellexampleProcedure {
 						_player.closeContainer();
 					if (entity instanceof ServerPlayer _player)
 						_player.sendSystemMessage(Component.literal("You cannot bought nothing put a number greater than 0 to continue"), false);
-					if (world instanceof ServerLevel _serverLevelGR7 && _serverLevelGR7.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
+					if (world instanceof ServerLevel _serverLevelGR4 && _serverLevelGR4.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
 						PalamodMod.LOGGER.debug((entity.getDisplayName().getString() + " tried to bought 0  " + item.getDisplayName().getString()));
 					}
 				}
@@ -102,7 +100,7 @@ public class AdhoresellexampleProcedure {
 						_player.closeContainer();
 					if (entity instanceof ServerPlayer _player)
 						_player.sendSystemMessage(Component.literal(("You succesfuly bought " + n + " " + item.getDisplayName().getString() + " for a total of " + n * fac_v + " $")), false);
-					if (world instanceof ServerLevel _serverLevelGR18 && _serverLevelGR18.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
+					if (world instanceof ServerLevel _serverLevelGR15 && _serverLevelGR15.getGameRules().get(PalamodModGameRules.LOGSALL.get())) {
 						PalamodMod.LOGGER.debug((entity.getDisplayName().getString() + " bought " + n + " " + item.getDisplayName().getString() + " for a total of " + n * fac_v + " $"));
 					}
 				} else {

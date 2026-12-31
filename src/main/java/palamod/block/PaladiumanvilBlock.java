@@ -1,10 +1,15 @@
 package palamod.block;
 
+import palamod.world.inventory.CustomAnvilMenu;
+
+import net.minecraft.world.inventory.ContainerLevelAccess;
+
 import net.neoforged.neoforge.common.util.DeferredSoundType;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -17,21 +22,24 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.util.ARGB;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
 public class PaladiumanvilBlock extends FallingBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
-
-	@Override
-	public int getDustColor(BlockState blockstate, BlockGetter world, BlockPos pos) {
-		return blockstate.getMapColor(world, pos).col;
-	}
 
 	public PaladiumanvilBlock(BlockBehaviour.Properties properties) {
 		super(properties.mapColor(MapColor.COLOR_RED)
@@ -48,18 +56,23 @@ public class PaladiumanvilBlock extends FallingBlock {
 	}
 
 	@Override
-	public boolean propagatesSkylightDown(BlockState state) {
+	protected boolean propagatesSkylightDown(BlockState state) {
 		return true;
 	}
 
 	@Override
-	public int getLightDampening(BlockState state) {
+	protected int getLightDampening(BlockState state) {
 		return 0;
 	}
 
 	@Override
 	public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
 		return Shapes.empty();
+	}
+
+	@Override
+	public int getDustColor(BlockState blockState, BlockGetter level, BlockPos pos) {
+		return blockState.getMapColor(level, pos).col;
 	}
 
 	@Override
@@ -70,10 +83,7 @@ public class PaladiumanvilBlock extends FallingBlock {
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		BlockState state = super.getStateForPlacement(context);
-		if (state == null)
-			return null;
-		return state.setValue(FACING, context.getHorizontalDirection().getOpposite());
+		return super.getStateForPlacement(context).setValue(FACING, context.getHorizontalDirection().getOpposite());
 	}
 
 	public BlockState rotate(BlockState state, Rotation rot) {
@@ -83,4 +93,33 @@ public class PaladiumanvilBlock extends FallingBlock {
 	public BlockState mirror(BlockState state, Mirror mirrorIn) {
 		return state.rotate(mirrorIn.getRotation(state.getValue(FACING)));
 	}
+
+	@Override
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                        Player player, BlockHitResult hit) {
+
+    if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+
+        MenuProvider provider = new MenuProvider() {
+
+            @Override
+            public Component getDisplayName() {
+                return Component.literal("Paladium Anvil");
+            }
+
+            @Override
+            public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                return new CustomAnvilMenu(
+                        id,
+                        inventory,
+                        ContainerLevelAccess.create(level, pos)
+                );
+            }
+        };
+
+        serverPlayer.openMenu(provider);
+    }
+
+    return InteractionResult.SUCCESS;
+}
 }

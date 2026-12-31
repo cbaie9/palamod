@@ -1,13 +1,10 @@
 package palamod.item;
 
-import palamod.procedures.Upgradepotgv2Procedure;
-import palamod.procedures.TitlepogProcedure;
+import palamod.procedures.Upgradepotgv3Procedure;
 import palamod.procedures.MoucepotgProcedure;
 import palamod.procedures.GetenchantpotgProcedure;
 
 import palamod.init.PalamodModItems;
-
-import palamod.PalamodMod;
 
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.common.ItemAbility;
@@ -18,10 +15,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.BlockTransformers;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemInstance;
@@ -38,7 +33,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.BlockTransformer;
@@ -47,7 +41,6 @@ import net.minecraft.core.BlockPos;
 
 import javax.annotation.Nullable;
 
-import java.util.function.Consumer;
 import java.util.List;
 
 @EventBusSubscriber
@@ -95,25 +88,13 @@ public class Pickaxeofthegodslv15Item extends Item {
 	@Override
 	public boolean mineBlock(ItemStack itemstack, Level world, BlockState blockstate, BlockPos pos, LivingEntity entity) {
 		itemstack.hurtAndBreak(1, entity, entity.getUsedItemHand().asEquipmentSlot());
-		Upgradepotgv2Procedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), entity);
+		Upgradepotgv3Procedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), entity);
 		return true;
 	}
 
 	@Override
 	public void hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		itemstack.hurtAndBreak(2, entity, entity.getUsedItemHand().asEquipmentSlot());
-	}
-
-	@Override
-	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
-		super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
-		Entity entity = PalamodMod.clientPlayer();
-		String hoverText = TitlepogProcedure.execute(entity);
-		if (hoverText != null) {
-			for (String line : hoverText.split("\n")) {
-				componentConsumer.accept(Component.literal(line));
-			}
-		}
 	}
 
 	@Override

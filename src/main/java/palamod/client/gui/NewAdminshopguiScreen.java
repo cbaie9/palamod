@@ -66,13 +66,13 @@ public class NewAdminshopguiScreen extends AbstractContainerScreen<NewAdminshopg
 		if (mouseX > leftPos + 136 && mouseX < leftPos + 151 && mouseY > topPos + 4 && mouseY < topPos + 19) {
 			String hoverText = ReturnadminshoporemenuProcedure.execute();
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		if (mouseX > leftPos + 154 && mouseX < leftPos + 170 && mouseY > topPos + 3 && mouseY < topPos + 19) {
 			String hoverText = ClosetheguitransProcedure.execute();
 			if (hoverText != null) {
-				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\n")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
+				guiGraphics.setComponentTooltipForNextFrame(font, Arrays.stream(hoverText.split("\\\\n|\\R")).map(Component::literal).collect(Collectors.toList()), mouseX, mouseY);
 			}
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
@@ -107,10 +107,46 @@ public class NewAdminshopguiScreen extends AbstractContainerScreen<NewAdminshopg
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, NewadminshopguigettitleProcedure.execute(entity), 37, 9, -1, false);
-		guiGraphics.text(this.font, AdminshoppreviewProcedure.execute(entity), 29, 74, -4671036, false);
-		guiGraphics.text(this.font, GetsellpricetextProcedure.execute(entity), 25, 30, -4671036, false);
-		guiGraphics.text(this.font, GetbuypricetextProcedure.execute(entity), 25, 44, -4671036, false);
+		{
+			String labelText = NewadminshopguigettitleProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 9;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 37, lineY, -1, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = AdminshoppreviewProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 74;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 29, lineY, -4671036, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetsellpricetextProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 30;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 25, lineY, -4671036, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
+		{
+			String labelText = GetbuypricetextProcedure.execute(entity);
+			if (labelText != null) {
+				int lineY = 44;
+				for (String line : labelText.split("\\\\n|\\R")) {
+					guiGraphics.text(this.font, line, 25, lineY, -4671036, false);
+					lineY += this.font.lineHeight + 2;
+				}
+			}
+		}
 	}
 
 	@Override
