@@ -78,6 +78,7 @@ public class PalamodModVariables {
 	public static double analy_air = 0;
 	public static double analy_grass = 0;
 	public static File server_path_cache = new File("");
+	public static String jobs_sync_client_seen = "\"\"";
 
 	@SubscribeEvent
 	public static void init(FMLCommonSetupEvent event) {
@@ -129,6 +130,7 @@ public class PalamodModVariables {
 		clone.last_unlocked_farmer = original.last_unlocked_farmer;
 		clone.last_unlocked_hunter = original.last_unlocked_hunter;
 		clone.id_img_palahelp_tree = original.id_img_palahelp_tree;
+		clone.jobs_sync_json = original.jobs_sync_json;
 		if (!event.isWasDeath()) {
 			clone.buyslot = original.buyslot;
 			clone.last_unlocked_alchi = original.last_unlocked_alchi;
@@ -316,6 +318,7 @@ public class PalamodModVariables {
 		public String last_unlocked_hunter = "\"go farm something\"";
 		public String last_unlocked_alchi = "\"go farm something\"";
 		public double id_img_palahelp_tree = 0;
+		public String jobs_sync_json = "\"\"";
 
 		@Override
 		public void serialize(ValueOutput output) {
@@ -335,6 +338,7 @@ public class PalamodModVariables {
 			output.putString("last_unlocked_hunter", last_unlocked_hunter);
 			output.putString("last_unlocked_alchi", last_unlocked_alchi);
 			output.putDouble("id_img_palahelp_tree", id_img_palahelp_tree);
+			output.putString("jobs_sync_json", jobs_sync_json);
 		}
 
 		@Override
@@ -355,6 +359,7 @@ public class PalamodModVariables {
 			last_unlocked_hunter = input.getStringOr("last_unlocked_hunter", "");
 			last_unlocked_alchi = input.getStringOr("last_unlocked_alchi", "");
 			id_img_palahelp_tree = input.getDoubleOr("id_img_palahelp_tree", 0);
+			jobs_sync_json = input.getStringOr("jobs_sync_json", "");
 		}
 
 		public void markSyncDirty() {

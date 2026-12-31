@@ -23,8 +23,8 @@
         "textureFront": "findium_ore",
         "textureRight": "findium_ore",
         "textureBack": "findium_ore",
-        "renderType": 0,
-        "customModelName": "Normal",
+        "renderType": 11,
+        "customModelName": "Single texture",
         "particleTexture": "",
         "hasCustomBoundingBox": false,
         "boundingBoxes": [],
@@ -45,7 +45,6 @@
     "itemTexture": "",
     "particleTexture": "",
     "blockSetType": "OAK",
-    "pottedPlant": "",
     "leavesParticleChance": 0.0,
     "tintType": "No tint",
     "isItemTinted": false,
@@ -90,9 +89,9 @@
     ],
     "destroyTool": "pickaxe",
     "customDrop": "CUSTOM:Findium",
-    "dropAmount": 1,
+    "dropAmount": 0,
     "xpAmountMin": 0,
-    "xpAmountMax": 0,
+    "xpAmountMax": 5,
     "useLootTableForDrops": false,
     "requiresCorrectTool": true,
     "enchantPowerBonus": 0.0,
@@ -160,7 +159,9 @@
     "onStartToDestroy": "Setblockstateincache",
     "onBlockPlayedBy": "Jobsminerplacetag",
     "generateFeature": true,
-    "restrictionBiomes": [],
+    "restrictionBiomes": [
+      "#minecraft:is_overworld"
+    ],
     "blocksToReplace": [
       "Blocks.DEEPSLATE",
       "Blocks.STONE#0",
@@ -169,9 +170,9 @@
       "Blocks.STONE#5"
     ],
     "generationShape": "UNIFORM",
-    "frequencyPerChunks": 14,
-    "frequencyOnChunk": 1,
+    "frequencyPerChunks": 4,
+    "frequencyOnChunk": 2,
     "minGenerateHeight": 0,
-    "maxGenerateHeight": 150
+    "maxGenerateHeight": 100
   }
 }

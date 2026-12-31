@@ -13,7 +13,7 @@
     "creativeTabs": [
       "CUSTOM:Palamod"
     ],
-    "stackSize": 1,
+    "stackSize": 64,
     "enchantability": 0,
     "useDuration": 0,
     "toolType": 1.0,
@@ -54,7 +54,7 @@
     "isMusicDisc": false,
     "musicDiscMusic": "",
     "musicDiscDescription": "",
-    "musicDiscLengthInTicks": 1,
+    "musicDiscLengthInTicks": 100,
     "musicDiscAnalogOutput": 0,
     "providedBannerPatterns": [],
     "attributeModifiers": []

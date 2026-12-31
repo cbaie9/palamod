@@ -34,7 +34,8 @@
             "value": ""
           },
           "disablePlacement": {
-            "fixedValue": false
+            "fixedValue": false,
+            "name": "CanPutItemInsideFurnace"
           },
           "id": 0,
           "disablePickup": {
@@ -70,7 +71,8 @@
             "value": ""
           },
           "disablePlacement": {
-            "fixedValue": false
+            "fixedValue": false,
+            "name": "IsItemFuelGUIcheck"
           },
           "id": 1,
           "disablePickup": {
@@ -90,6 +92,7 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
+          "onTakenFromSlot": "PaladiumFurnacetakeitem",
           "x": 244,
           "y": 77,
           "locked": false
@@ -99,7 +102,7 @@
         "type": "inputslot",
         "data": {
           "inputLimit": {
-            "value": ""
+            "value": "CUSTOM:Furnaceupgrade"
           },
           "disablePlacement": {
             "fixedValue": false

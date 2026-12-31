@@ -10,8 +10,9 @@ public class ReadjobsserverProcedure {
 	public static File execute(Entity entity) {
 		if (entity == null)
 			return new File("");
-		File money = new File("");
-		File jobs = new File("");
+		if (entity.level() != null && entity.level().isClientSide()) {
+			return new File(FMLPaths.GAMEDIR.get().toString() + "/palamod_client/jobs/" + entity.getStringUUID(), File.separator + "jobs.json");
+		}
 		return new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/" + entity.getStringUUID()), File.separator + "jobs.json");
 	}
 }

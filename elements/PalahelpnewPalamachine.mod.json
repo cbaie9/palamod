@@ -1,0 +1,900 @@
+{
+  "_fv": 92,
+  "_type": "gui",
+  "definition": {
+    "type": 1,
+    "width": 400,
+    "height": 225,
+    "inventoryOffsetX": 1000,
+    "inventoryOffsetY": 0,
+    "renderBgLayer": false,
+    "doesPauseGame": false,
+    "components": [
+      {
+        "type": "image",
+        "data": {
+          "image": "sticknewhelp.png",
+          "use1Xscale": false,
+          "x": 14,
+          "y": 8,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "left_gray_line.png",
+          "use1Xscale": false,
+          "x": 14,
+          "y": 8,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "mid_gray_line.png",
+          "use1Xscale": false,
+          "x": 113,
+          "y": 8,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "mid_gray_line.png",
+          "use1Xscale": false,
+          "x": 213,
+          "y": 8,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "right_gray_line.png",
+          "use1Xscale": false,
+          "x": 314,
+          "y": 8,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_palahelp_stick",
+          "text": {
+            "fixedValue": "Palahelp : Palamachine"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 172,
+          "y": 16,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_cross_no_button",
+          "image": "cross_no_button.png",
+          "hoveredImage": "pointed_cross_no_button.png",
+          "onClick": "Closegui",
+          "x": 393,
+          "y": 12,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_arrow_adminshop",
+          "image": "arrow_adminshop.png",
+          "hoveredImage": "arrow_adminshop_poi.png",
+          "onClick": "Connectitemmenu",
+          "x": 373,
+          "y": 12,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_home_pixel_adminshop",
+          "image": "home_pixel_adminshop.png",
+          "hoveredImage": "pointec_home_pixel_adminshop.png",
+          "onClick": "Backpalahelp",
+          "x": 356,
+          "y": 13,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 0,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 62,
+          "y": 166,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 1,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 69,
+          "y": 198,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 2,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 94,
+          "y": 145,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 3,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 126,
+          "y": 166,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 4,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 120,
+          "y": 198,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 5,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 94,
+          "y": 173,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 6,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 287,
+          "y": 131,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 7,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 287,
+          "y": 149,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 8,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 287,
+          "y": 167,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 9,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 305,
+          "y": 131,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 10,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 305,
+          "y": 149,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 11,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 305,
+          "y": 167,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 12,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 323,
+          "y": 131,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 13,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 323,
+          "y": 149,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 14,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 323,
+          "y": 167,
+          "locked": false
+        }
+      },
+      {
+        "type": "inputslot",
+        "data": {
+          "inputLimit": {
+            "value": ""
+          },
+          "disablePlacement": {
+            "fixedValue": true
+          },
+          "id": 15,
+          "disablePickup": {
+            "fixedValue": true
+          },
+          "dropItemsWhenNotBound": true,
+          "x": 375,
+          "y": 149,
+          "locked": false
+        }
+      },
+      {
+        "type": "sprite",
+        "data": {
+          "sprite": "arrow_right_furnace_sprite.png",
+          "spritesCount": 23,
+          "spriteIndex": {
+            "fixedValue": 0.0
+          },
+          "x": 347,
+          "y": 151,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_effect_of_the_stick",
+          "text": {
+            "fixedValue": "The Palamachine is a block used to make all kind of item useful for craft\\nor by themself. For stick there a special page to know the effects and crafts"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 18,
+          "y": 34,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_palamachine",
+          "text": {
+            "fixedValue": "Palamachine"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 75,
+          "y": 114,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_craft",
+          "text": {
+            "fixedValue": "Crafts"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 19,
+          "y": 96,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_speed_stick",
+          "image": "paladium_small_ring.png",
+          "hoveredImage": "white_small_ring.png",
+          "onClick": "PalahelpPalamachinePaladiumringsmall",
+          "x": 57,
+          "y": 92,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_jump_stick2",
+          "image": "paladium_medium_ring.png",
+          "hoveredImage": "white_medium_ring.png",
+          "onClick": "PalahelpPalamachinePaladiumringmedium",
+          "x": 76,
+          "y": 92,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_hyperjump_stick",
+          "image": "paladium_big_ring.png",
+          "hoveredImage": "white_big_ring.png",
+          "onClick": "PalahelpPalamachinePaladiumringbig",
+          "x": 95,
+          "y": 93,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_heal_stick",
+          "image": "green_paladium_small_ring.png",
+          "hoveredImage": "white_small_ring.png",
+          "onClick": "PalahelpPalamachineGreenPaladiumringsmall",
+          "x": 114,
+          "y": 92,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_damage_stick",
+          "image": "green_paladium_medium_ring.png",
+          "hoveredImage": "white_medium_ring.png",
+          "onClick": "PalahelpPalamachineGreenPaladiumringmedium",
+          "x": 132,
+          "y": 92,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_strenghtstick",
+          "image": "green_paladium_big_ring.png",
+          "hoveredImage": "white_big_ring.png",
+          "onClick": "PalahelpPalamachineGreenPaladiumringbig",
+          "x": 151,
+          "y": 93,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_stickofgod",
+          "image": "endium_small_ring.png",
+          "hoveredImage": "white_small_ring.png",
+          "onClick": "PalahelpPalamachineEndiumringsmall",
+          "x": 170,
+          "y": 92,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "mid_gray_line.png",
+          "use1Xscale": false,
+          "x": 274,
+          "y": 8,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_proc_closetheguitrans",
+          "text": {
+            "fixedValue": "",
+            "name": "Closetheguitrans"
+          },
+          "width": 16,
+          "height": 16,
+          "x": 393,
+          "y": 12,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_work_in_progress_build",
+          "text": {
+            "fixedValue": "Work in Progress Build",
+            "name": "GetDescriptionPalamachinePalahelp"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 18,
+          "y": 67,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_endium_medium_ring",
+          "image": "endium_medium_ring.png",
+          "hoveredImage": "white_medium_ring.png",
+          "onClick": "PalahelpPalamachineEndiumringmedium",
+          "x": 189,
+          "y": 92,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_endium_big_ring",
+          "image": "endium_big_ring.png",
+          "hoveredImage": "white_big_ring.png",
+          "onClick": "PalahelpPalamachineEndiumringbig",
+          "x": 208,
+          "y": 93,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_unclaimfinder",
+          "image": "unclaimfinder.png",
+          "hoveredImage": "white_unclaim_finder.png",
+          "onClick": "PalahelpPalamachineGreenUnclaimFinder",
+          "x": 227,
+          "y": 90,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_unclaimfinder_orange",
+          "image": "unclaimfinder_orange.png",
+          "hoveredImage": "white_unclaim_finder.png",
+          "onClick": "PalahelpPalamachineOrangeUnclaimFinder",
+          "x": 245,
+          "y": 90,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_unclaimfinder_red",
+          "image": "unclaimfinder_red.png",
+          "hoveredImage": "white_unclaim_finder.png",
+          "onClick": "PalahelpPalamachineRedUnclaimFinder",
+          "x": 263,
+          "y": 90,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_unclaimfinder_precise",
+          "image": "unclaimfinder_precise.png",
+          "hoveredImage": "white_unclaim_finder.png",
+          "onClick": "PalahelpPalamachineBlueUnclaimFinder",
+          "x": 281,
+          "y": 90,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_heal_stick1",
+          "image": "heal_stick.png",
+          "hoveredImage": "heal_stick_hover_poi.png",
+          "onClick": "Opennewstickgui",
+          "x": 298,
+          "y": 90,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_go_to_palahelp",
+          "text": {
+            "fixedValue": "Go to Palahelp"
+          },
+          "width": 17,
+          "height": 17,
+          "x": 298,
+          "y": 89,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_paladium_small_ring",
+          "text": {
+            "fixedValue": "Paladium Small Ring"
+          },
+          "width": 18,
+          "height": 12,
+          "x": 56,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_paladium_medium_ring",
+          "text": {
+            "fixedValue": "Paladium medium ring"
+          },
+          "width": 18,
+          "height": 12,
+          "x": 75,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_paladium_big_ring",
+          "text": {
+            "fixedValue": "Paladium big ring"
+          },
+          "width": 18,
+          "height": 12,
+          "x": 94,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_green_paladium_small_ring",
+          "text": {
+            "fixedValue": "Green paladium small ring"
+          },
+          "width": 17,
+          "height": 12,
+          "x": 113,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_green_paladium_medium_ring",
+          "text": {
+            "fixedValue": "Green Paladium medium ring"
+          },
+          "width": 18,
+          "height": 12,
+          "x": 131,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_green_paladium_big_ring",
+          "text": {
+            "fixedValue": "Green paladium big ring"
+          },
+          "width": 18,
+          "height": 12,
+          "x": 150,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_endium_small_ring",
+          "text": {
+            "fixedValue": "Endium small ring"
+          },
+          "width": 18,
+          "height": 12,
+          "x": 169,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_endium_medium_ring",
+          "text": {
+            "fixedValue": "Endium medium ring"
+          },
+          "width": 18,
+          "height": 12,
+          "x": 188,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_endium_big_ring",
+          "text": {
+            "fixedValue": "Endium big ring"
+          },
+          "width": 18,
+          "height": 12,
+          "x": 207,
+          "y": 94,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_green_unclaim_finder",
+          "text": {
+            "fixedValue": "Green Unclaim Finder"
+          },
+          "width": 17,
+          "height": 17,
+          "x": 226,
+          "y": 89,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_orange_unclaim_finder",
+          "text": {
+            "fixedValue": "Orange unclaim finder"
+          },
+          "width": 17,
+          "height": 17,
+          "x": 244,
+          "y": 89,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_red_unclaim_finder",
+          "text": {
+            "fixedValue": "Red unclaim finder"
+          },
+          "width": 17,
+          "height": 17,
+          "x": 262,
+          "y": 89,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_blue_unclaim_finder",
+          "text": {
+            "fixedValue": "Blue Unclaim Finder"
+          },
+          "width": 17,
+          "height": 17,
+          "x": 280,
+          "y": 89,
+          "locked": false
+        }
+      }
+    ],
+    "gridSettings": {
+      "spacingX": 9,
+      "spacingY": 9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "snapOnGrid": false
+    }
+  }
+}

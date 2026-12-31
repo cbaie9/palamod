@@ -6,7 +6,6 @@ import net.neoforged.neoforge.transfer.item.ItemUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.LevelAccessor;
@@ -34,7 +33,7 @@ public class MoulastoneprocessProcedure {
 		double count = 0;
 		double lvl = 0;
 		double money_old = 0;
-		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+		money = ReadMoneyFileProcedure.execute(entity);
 		if (money.exists()) {
 			{
 				com.google.gson.JsonObject _fm_main_read = new Object() {

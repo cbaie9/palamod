@@ -62,8 +62,8 @@
             "falpha": 0.0
           },
           "hasShadow": false,
-          "x": 139,
-          "y": 118,
+          "x": 141,
+          "y": 117,
           "locked": false
         }
       },
@@ -141,8 +141,20 @@
             "falpha": 0.0
           },
           "hasShadow": false,
-          "x": 131,
-          "y": 143,
+          "x": 214,
+          "y": 117,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_how_button_jobs_v1",
+          "image": "how_button_jobs_v1.png",
+          "hoveredImage": "how_button_jobs_v1_hover.png",
+          "onClick": "ConnectPalahelpJobsXpgain",
+          "x": 140,
+          "y": 133,
           "locked": false
         }
       }

@@ -8,7 +8,6 @@ import net.neoforged.neoforge.transfer.item.ItemUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.fml.loading.FMLPaths;
 
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
@@ -48,7 +47,7 @@ public class AdhtruesellexampleProcedure {
 				return new com.google.gson.JsonObject();
 			}
 		}.parse("{}");
-		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+		money = ReadMoneyFileProcedure.execute(entity);
 		{
 			com.google.gson.JsonObject _fm_main_read = new Object() {
 				public com.google.gson.JsonObject read(File _file) {
@@ -81,7 +80,7 @@ public class AdhtruesellexampleProcedure {
 						}
 					}
 				}
-				if (((entity instanceof Player _entity12 && _entity12.containerMenu instanceof PalamodModMenus.MenuAccessor _menu12) ? _menu12.getMenuState(0, "number_buy", "") : "").equals("max")) {
+				if (((entity instanceof Player _entity9 && _entity9.containerMenu instanceof PalamodModMenus.MenuAccessor _menu9) ? _menu9.getMenuState(0, "number_buy", "") : "").equals("max")) {
 					if (entity instanceof Player _player) {
 						ItemStack _stktoremove = item;
 						_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), false, (int) n2, _player.inventoryMenu.getCraftSlots());

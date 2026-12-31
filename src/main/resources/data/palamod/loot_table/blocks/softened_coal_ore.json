@@ -1,18 +1,4 @@
 {
   "type": "minecraft:block",
-  "random_sequence": "palamod:blocks/softened_coal_ore",
-  "pools": [
-    {
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:coal"
-        }
-      ]
-    }
-  ]
+  "random_sequence": "palamod:blocks/softened_coal_ore"
 }

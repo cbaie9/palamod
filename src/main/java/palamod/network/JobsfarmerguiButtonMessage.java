@@ -1,6 +1,7 @@
 package palamod.network;
 
 import palamod.procedures.ConnectfarmercraftguiProcedure;
+import palamod.procedures.ConnectPalahelpJobsXpgainProcedure;
 import palamod.procedures.CloseguiProcedure;
 
 import palamod.PalamodMod;
@@ -56,6 +57,10 @@ public record JobsfarmerguiButtonMessage(int buttonID, int x, int y, int z) impl
 		if (buttonID == 1) {
 
 			CloseguiProcedure.execute(entity);
+		}
+		if (buttonID == 2) {
+
+			ConnectPalahelpJobsXpgainProcedure.execute(world, x, y, z, entity);
 		}
 	}
 

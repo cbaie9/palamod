@@ -54,7 +54,7 @@ public class CobblebreakergivexpdiamondProcedure {
 				_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.experience_orb.pickup")), SoundSource.BLOCKS, 1, 1, false);
 			}
 		}
-		if (IsgameclientsideProcedure.execute()) {
+		if (IsgameclientsideProcedure.execute(world, x, y, z)) {
 			jobs = GetjobsfileProcedure.execute(entity);
 			if (jobs.exists()) {
 				{

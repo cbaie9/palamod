@@ -37,7 +37,7 @@ public class PayprocessProcedure {
 		double money_pl1 = 0;
 		double money_player2 = 0;
 		money = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + ((commandParameterEntity(arguments, "player")).getStringUUID() + ".json"));
-		file_player2 = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+		file_player2 = GetjobsfileProcedure.execute(entity);
 		{
 			com.google.gson.JsonObject _fm_main_money_read = new Object() {
 				public com.google.gson.JsonObject read(File _file) {

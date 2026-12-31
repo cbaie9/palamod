@@ -34,15 +34,11 @@ public class PalamodModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<Palahelpgui1Menu>> PALAHELPGUI_1 = REGISTRY.register("palahelpgui_1", () -> IMenuTypeExtension.create(Palahelpgui1Menu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<PalahelpblockMenu>> PALAHELPBLOCK = REGISTRY.register("palahelpblock", () -> IMenuTypeExtension.create(PalahelpblockMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ForgeguiMenu>> FORGEGUI = REGISTRY.register("forgegui", () -> IMenuTypeExtension.create(ForgeguiMenu::new));
-	public static final DeferredHolder<MenuType<?>, MenuType<PalahelporeMenu>> PALAHELPORE = REGISTRY.register("palahelpore", () -> IMenuTypeExtension.create(PalahelporeMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<PalahelptreeMenu>> PALAHELPTREE = REGISTRY.register("palahelptree", () -> IMenuTypeExtension.create(PalahelptreeMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<PalahelpmachineMenu>> PALAHELPMACHINE = REGISTRY.register("palahelpmachine", () -> IMenuTypeExtension.create(PalahelpmachineMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<GrinderpalahelpguiMenu>> GRINDERPALAHELPGUI = REGISTRY.register("grinderpalahelpgui", () -> IMenuTypeExtension.create(GrinderpalahelpguiMenu::new));
-	public static final DeferredHolder<MenuType<?>, MenuType<Grinderpalahelp2guiMenu>> GRINDERPALAHELP_2GUI = REGISTRY.register("grinderpalahelp_2gui", () -> IMenuTypeExtension.create(Grinderpalahelp2guiMenu::new));
-	public static final DeferredHolder<MenuType<?>, MenuType<PalamachinepalahelpguiMenu>> PALAMACHINEPALAHELPGUI = REGISTRY.register("palamachinepalahelpgui", () -> IMenuTypeExtension.create(PalamachinepalahelpguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<CrusherpalahelpguiMenu>> CRUSHERPALAHELPGUI = REGISTRY.register("crusherpalahelpgui", () -> IMenuTypeExtension.create(CrusherpalahelpguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ForgepalahelpguiMenu>> FORGEPALAHELPGUI = REGISTRY.register("forgepalahelpgui", () -> IMenuTypeExtension.create(ForgepalahelpguiMenu::new));
-	public static final DeferredHolder<MenuType<?>, MenuType<FluidpalahelpMenu>> FLUIDPALAHELP = REGISTRY.register("fluidpalahelp", () -> IMenuTypeExtension.create(FluidpalahelpMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ItemmenupalahelpMenu>> ITEMMENUPALAHELP = REGISTRY.register("itemmenupalahelp", () -> IMenuTypeExtension.create(ItemmenupalahelpMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<LegendarystonepalahelpMenu>> LEGENDARYSTONEPALAHELP = REGISTRY.register("legendarystonepalahelp", () -> IMenuTypeExtension.create(LegendarystonepalahelpMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ArmorpalahelpguiMenu>> ARMORPALAHELPGUI = REGISTRY.register("armorpalahelpgui", () -> IMenuTypeExtension.create(ArmorpalahelpguiMenu::new));
@@ -110,6 +106,12 @@ public class PalamodModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<CrushercraftpalahelpguiMenu>> CRUSHERCRAFTPALAHELPGUI = REGISTRY.register("crushercraftpalahelpgui", () -> IMenuTypeExtension.create(CrushercraftpalahelpguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<JobshunterguiMenu>> JOBSHUNTERGUI = REGISTRY.register("jobshuntergui", () -> IMenuTypeExtension.create(JobshunterguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<JobsalchiguiMenu>> JOBSALCHIGUI = REGISTRY.register("jobsalchigui", () -> IMenuTypeExtension.create(JobsalchiguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<NewPalahelpGuiIntroMenu>> NEW_PALAHELP_GUI_INTRO = REGISTRY.register("new_palahelp_gui_intro", () -> IMenuTypeExtension.create(NewPalahelpGuiIntroMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<PalahelpneworeliquidMenu>> PALAHELPNEWORELIQUID = REGISTRY.register("palahelpneworeliquid", () -> IMenuTypeExtension.create(PalahelpneworeliquidMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<PalahelpnewCommandMenu>> PALAHELPNEW_COMMAND = REGISTRY.register("palahelpnew_command", () -> IMenuTypeExtension.create(PalahelpnewCommandMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<PalahelpJobsMenu>> PALAHELP_JOBS = REGISTRY.register("palahelp_jobs", () -> IMenuTypeExtension.create(PalahelpJobsMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<PalahelpJobsxpgainMenu>> PALAHELP_JOBSXPGAIN = REGISTRY.register("palahelp_jobsxpgain", () -> IMenuTypeExtension.create(PalahelpJobsxpgainMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<PalahelpnewPalamachineMenu>> PALAHELPNEW_PALAMACHINE = REGISTRY.register("palahelpnew_palamachine", () -> IMenuTypeExtension.create(PalahelpnewPalamachineMenu::new));
 
 	public interface MenuAccessor {
 		Map<String, Object> getMenuState();

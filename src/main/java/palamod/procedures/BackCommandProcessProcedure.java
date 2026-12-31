@@ -2,8 +2,6 @@ package palamod.procedures;
 
 import palamod.PalamodMod;
 
-import net.neoforged.fml.loading.FMLPaths;
-
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
@@ -31,7 +29,7 @@ public class BackCommandProcessProcedure {
 			xpos = x;
 			ypos = y;
 			zpos = z;
-			backfile = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/back/"), File.separator + (entity.getStringUUID() + ".json"));
+			backfile = GetBackLogFileProcedure.execute(entity);
 			if (backfile.exists()) {
 				{
 					com.google.gson.JsonObject _fm_readmain_read = new Object() {
@@ -95,7 +93,7 @@ public class BackCommandProcessProcedure {
 					PalamodMod.LOGGER.error("Failed to write JSON file " + backfile, e);
 				}
 				PalamodMod.LOGGER.info((((((Component.translatable("palamod.procedure.back.logontp").getString()).replace("%4", "" + zpos)).replace("%3", "" + ypos)).replace("%2", "" + xpos)).replace("%1", entity.getDisplayName().getString())));
-				MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.procedure.back.tp").getString());
+				MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.back.tp").getString());
 			}
 		}
 	}

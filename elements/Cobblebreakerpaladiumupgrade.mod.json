@@ -56,7 +56,7 @@
     "isMusicDisc": false,
     "musicDiscMusic": "",
     "musicDiscDescription": "",
-    "musicDiscLengthInTicks": 1,
+    "musicDiscLengthInTicks": 100,
     "musicDiscAnalogOutput": 0,
     "providedBannerPatterns": [],
     "attributeModifiers": []

@@ -40,7 +40,7 @@ public class PaycommandprocessProcedure {
 		double money_count_p2 = 0;
 		if (!(world instanceof ServerLevel _serverLevelGR0 && _serverLevelGR0.getGameRules().get(PalamodModGameRules.DISABLEMONEYGAMERULE.get()))) {
 			if (!((null) == (commandParameterEntity(arguments, "player2")))) {
-				money_p1 = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + (entity.getStringUUID() + ".json"));
+				money_p1 = ReadMoneyFileProcedure.execute(entity);
 				money_p2 = new File((FMLPaths.GAMEDIR.get().toString() + "/serverconfig/palamod/money/"), File.separator + ((commandParameterEntity(arguments, "player2")).getStringUUID() + ".json"));
 				{
 					com.google.gson.JsonObject _fm_main_p1_read = new Object() {
@@ -113,7 +113,7 @@ public class PaycommandprocessProcedure {
 					} catch (IOException e) {
 						PalamodMod.LOGGER.error("Failed to write JSON file " + money_p2, e);
 					}
-					MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.procedure.pay1").getString() + "" + DoubleArgumentType.getDouble(arguments, "amount") + "$ "
+					MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.pay1").getString() + "" + DoubleArgumentType.getDouble(arguments, "amount") + "$ "
 							+ Component.translatable("palamod.procedure.pay2").getString() + " " + (commandParameterEntity(arguments, "player2")).getDisplayName().getString());
 					if (world instanceof ServerLevel _level)
 						_level.getServer().getCommands().performPrefixedCommand(
@@ -122,13 +122,13 @@ public class PaycommandprocessProcedure {
 										+ Component.translatable("palamod.procedure.pay4").getString() + entity + ", " + Component.translatable("palamod.procedure.pay5").getString() + " " + StringArgumentType.getString(arguments, "reason")
 										+ "\",\"color\":\"green\"}"));
 				} else {
-					MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.procedure.pay_not_enough_money").getString());
+					MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.pay_not_enough_money").getString());
 				}
 			} else {
-				MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.procedure.pay_entity_null").getString());
+				MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.pay_entity_null").getString());
 			}
 		} else {
-			MsgtellrawautosendProcedure.execute(world, x, y, z, Component.translatable("palamod.procedure.gamerule_disable_money").getString());
+			MsgtellrawautosendProcedure.execute(world, x, y, z, entity, Component.translatable("palamod.procedure.gamerule_disable_money").getString());
 		}
 	}
 

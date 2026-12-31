@@ -1,24 +1,4 @@
 {
   "type": "minecraft:block",
-  "random_sequence": "palamod:blocks/softened_redstone_ore",
-  "pools": [
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:redstone",
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            },
-            {
-              "type": "minecraft:explosion_decay"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "random_sequence": "palamod:blocks/softened_redstone_ore"
 }

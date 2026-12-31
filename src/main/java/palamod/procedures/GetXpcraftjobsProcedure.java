@@ -5,20 +5,17 @@ import palamod.init.PalamodModBlocks;
 
 import palamod.PalamodMod;
 
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.resources.Identifier;
 
-import java.io.IOException;
-import java.io.FileReader;
 import java.io.File;
-import java.io.BufferedReader;
 
 public class GetXpcraftjobsProcedure {
-	public static double execute(Entity entity, ItemStack item_craft, String recipe) {
-		if (entity == null || recipe == null)
+	public static double execute(ItemStack item_craft, double level_alchimist, double level_farmer, double level_hunter, double level_miner, String recipe) {
+		if (recipe == null)
 			return 0;
 		File jobs = new File("");
 		com.google.gson.JsonObject jobs_main = new com.google.gson.JsonObject();
@@ -29,64 +26,11 @@ public class GetXpcraftjobsProcedure {
 		double lvl_hunter = 0;
 		double lvl_alchi = 0;
 		item = item_craft.copy();
-		jobs = GetjobsfileProcedure.execute(entity);
-		if (jobs.exists()) {
-			{
-				com.google.gson.JsonObject _fm_jobs_main_read = new Object() {
-					public com.google.gson.JsonObject read(File _file) {
-						try (BufferedReader _reader = new BufferedReader(new FileReader(_file, java.nio.charset.StandardCharsets.UTF_8))) {
-							com.google.gson.JsonElement _element = com.google.gson.JsonParser.parseReader(_reader);
-							if (_element.isJsonObject())
-								return _element.getAsJsonObject();
-							if (_element.isJsonNull())
-								return new com.google.gson.JsonObject();
-							PalamodMod.LOGGER.error("JSON file " + _file + " does not contain a JSON object");
-						} catch (IOException | RuntimeException e) {
-							PalamodMod.LOGGER.error("Failed to read JSON file " + _file, e);
-						}
-						return null;
-					}
-				}.read(jobs);
-				if (_fm_jobs_main_read != null) {
-					jobs_main = _fm_jobs_main_read;
-					lvl = new Object() {
-						public double get(com.google.gson.JsonObject _json, String _name) {
-							try {
-								return _json.get(_name).getAsDouble();
-							} catch (Exception e) {
-								return 0;
-							}
-						}
-					}.get(jobs_main, "lvl_miner");
-					lvl_farmer = new Object() {
-						public double get(com.google.gson.JsonObject _json, String _name) {
-							try {
-								return _json.get(_name).getAsDouble();
-							} catch (Exception e) {
-								return 0;
-							}
-						}
-					}.get(jobs_main, "lvl_farmer");
-					lvl_hunter = new Object() {
-						public double get(com.google.gson.JsonObject _json, String _name) {
-							try {
-								return _json.get(_name).getAsDouble();
-							} catch (Exception e) {
-								return 0;
-							}
-						}
-					}.get(jobs_main, "lvl_hunter");
-					lvl_alchi = new Object() {
-						public double get(com.google.gson.JsonObject _json, String _name) {
-							try {
-								return _json.get(_name).getAsDouble();
-							} catch (Exception e) {
-								return 0;
-							}
-						}
-					}.get(jobs_main, "lvl_alchi");
-				}
-			}
+		if (!(item.getItem() == Blocks.AIR.asItem())) {
+			lvl = level_miner;
+			lvl_farmer = level_farmer;
+			lvl_hunter = level_hunter;
+			lvl_alchi = level_alchimist;
 			if (("craft").equals(recipe)) {
 				if (item.getItem() == PalamodModItems.FLASK.get()) {
 					output = 0.2;
@@ -124,8 +68,8 @@ public class GetXpcraftjobsProcedure {
 					output = 15;
 				}
 			}
+			PalamodMod.LOGGER.debug(("[Palamod] [GetXpCraftJobs] return : " + output + " | " + item + " | mode : " + recipe));
 		}
-		PalamodMod.LOGGER.info(("[Palamod] [GetXpCraftJobs] return : " + output + " | " + item + " | mode : " + recipe));
 		return output;
 	}
 }

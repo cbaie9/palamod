@@ -57,7 +57,7 @@ public class Luckyprocessv1Procedure {
 				if (world instanceof Level _level)
 					_level.sendBlockUpdated(_bp, _bs, _bs, 3);
 			}
-			Random = Mth.nextDouble(RandomSource.create(), 1, 198300);
+			Random = Mth.nextInt(RandomSource.create(), 1, 198300);
 			if (Random >= 1 && Random <= 11600) {
 				PalamodModVariables.lucky_name = "0 + 0 = La tete a Toto";
 				PalamodMod.queueServerWork(100, () -> {

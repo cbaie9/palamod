@@ -1,0 +1,342 @@
+{
+  "_fv": 92,
+  "_type": "gui",
+  "definition": {
+    "type": 0,
+    "width": 320,
+    "height": 180,
+    "inventoryOffsetX": 0,
+    "inventoryOffsetY": 0,
+    "renderBgLayer": false,
+    "doesPauseGame": false,
+    "components": [
+      {
+        "type": "label",
+        "data": {
+          "name": "label_palahelp",
+          "text": {
+            "fixedValue": "Welcome to Palamod Renew"
+          },
+          "color": {
+            "value": -52480,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 71,
+          "y": 40,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_thanks_for_install_my_mod",
+          "text": {
+            "fixedValue": "Thanks for installing"
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 69,
+          "y": 51,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_this_is_an_intern_wiki_for_the_m",
+          "text": {
+            "fixedValue": "This is an intern wiki "
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 71,
+          "y": 172,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_for_the_mod",
+          "text": {
+            "fixedValue": "for the mod : Palahelp"
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 70,
+          "y": 185,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_summary",
+          "text": {
+            "fixedValue": "Summary"
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 272,
+          "y": 44,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_ores",
+          "text": "Ores",
+          "isUndecorated": false,
+          "onClick": "ConnectnewOreLiquidsPalahelp",
+          "width": 50,
+          "height": 20,
+          "x": 242,
+          "y": 60,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_trees",
+          "text": "Trees",
+          "isUndecorated": false,
+          "onClick": "ConnectPalahelpTree",
+          "width": 50,
+          "height": 20,
+          "x": 242,
+          "y": 84,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_armors",
+          "text": "Armors",
+          "isUndecorated": false,
+          "onClick": "Connectarmorpalahelp",
+          "width": 61,
+          "height": 20,
+          "x": 296,
+          "y": 60,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_liquids",
+          "text": "Liquids",
+          "isUndecorated": false,
+          "onClick": "ConnectnewOreLiquidsPalahelp",
+          "width": 61,
+          "height": 20,
+          "x": 296,
+          "y": 84,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_commands",
+          "text": "Commands",
+          "isUndecorated": false,
+          "onClick": "ConnectNewPalahelpCommand",
+          "width": 50,
+          "height": 20,
+          "x": 242,
+          "y": 106,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_jobs",
+          "text": "Jobs",
+          "isUndecorated": false,
+          "onClick": "ConnectPalahelpJobs",
+          "width": 61,
+          "height": 20,
+          "x": 296,
+          "y": 106,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_machines",
+          "text": {
+            "fixedValue": "Machines"
+          },
+          "color": {
+            "value": -16777063,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 241,
+          "y": 129,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_grinder",
+          "text": "Grinder",
+          "isUndecorated": false,
+          "onClick": "Connectgrinderpag1",
+          "width": 50,
+          "height": 20,
+          "x": 242,
+          "y": 143,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_palamachine",
+          "text": "PalaMachine",
+          "isUndecorated": false,
+          "onClick": "Connectpalamachinepalahelp",
+          "width": 61,
+          "height": 20,
+          "x": 296,
+          "y": 143,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_crusher",
+          "text": "Crusher",
+          "isUndecorated": false,
+          "onClick": "Connectpalahelpcrusher",
+          "width": 50,
+          "height": 20,
+          "x": 242,
+          "y": 165,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_more",
+          "text": "More",
+          "isUndecorated": false,
+          "width": 61,
+          "height": 20,
+          "x": 296,
+          "y": 164,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "template_livre.png",
+          "use1Xscale": false,
+          "x": 55,
+          "y": 28,
+          "locked": true
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_can_also_be_accessible_by_the_co",
+          "text": {
+            "fixedValue": "Can also be accessible by the command /palahelp"
+          },
+          "width": 50,
+          "height": 12,
+          "x": 142,
+          "y": 185,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_my_mod",
+          "text": {
+            "fixedValue": "my mod"
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 71,
+          "y": 60,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_legacy_palahelp",
+          "text": "Legacy Palahelp",
+          "isUndecorated": false,
+          "onClick": "Backpalahelp",
+          "width": 100,
+          "height": 20,
+          "x": 71,
+          "y": 151,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_old_palahelp_because_this_versio",
+          "text": {
+            "fixedValue": "Old Palahelp because this version is still in developpement,\\nSome Pages of the old Palahelp may redirect to the newer version of same pages"
+          },
+          "width": 100,
+          "height": 20,
+          "x": 71,
+          "y": 151,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "paladium_block_photo.png",
+          "use1Xscale": true,
+          "x": 114,
+          "y": 62,
+          "locked": false
+        }
+      }
+    ],
+    "gridSettings": {
+      "spacingX": 9,
+      "spacingY": 9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "snapOnGrid": false
+    }
+  }
+}

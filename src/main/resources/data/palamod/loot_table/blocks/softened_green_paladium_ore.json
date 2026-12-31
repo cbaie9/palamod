@@ -1,18 +1,4 @@
 {
   "type": "minecraft:block",
-  "random_sequence": "palamod:blocks/softened_green_paladium_ore",
-  "pools": [
-    {
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "palamod:green_paladium_raw_ore"
-        }
-      ]
-    }
-  ]
+  "random_sequence": "palamod:blocks/softened_green_paladium_ore"
 }
